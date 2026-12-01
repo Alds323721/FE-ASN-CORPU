@@ -123,6 +123,38 @@ export const getUserRole = () => {
   return getActiveRole();
 };
 
+export const ROLE_DISPLAY_NAMES = {
+  root: 'Admin System (Root)',
+  admin_bkpsdm: 'Admin BKPSDM',
+  admin_komunitas: 'Admin Komunitas',
+  peserta: 'Peserta Pembelajaran',
+};
+
+/**
+ * Mengembalikan label nama peran resmi sesuai peran yang sedang dipilih.
+ * @param {string|null|undefined} role
+ * @returns {string}
+ */
+export const getRoleLabel = (role) => {
+  return ROLE_DISPLAY_NAMES[role] || role || 'Peserta Pembelajaran';
+};
+
+/**
+ * Mengembalikan nama tampilan profil sesuai peran aktif.
+ * Nama akun generik/kosong ("Admin Sistem") dipetakan ke nama peran yang sedang dipilih
+ * agar label tidak tertukar ke peran lain (mis. tetap Admin BKPSDM saat berada di peran Peserta).
+ * @param {string|null|undefined} role
+ * @param {string|null|undefined} namaLengkap
+ * @returns {string}
+ */
+export const getRoleAwareDisplayName = (role, namaLengkap) => {
+  const trimmed = (namaLengkap || '').trim();
+  if (!trimmed || trimmed.toLowerCase() === 'admin sistem') {
+    return getRoleLabel(role);
+  }
+  return trimmed;
+};
+
 /**
  * Cek apakah user sedang login dan memiliki token valid
  */

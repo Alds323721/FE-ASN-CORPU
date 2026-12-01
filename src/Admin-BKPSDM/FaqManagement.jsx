@@ -1,26 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import api from '../api/axios';
-import Swal from 'sweetalert2';
+import { adminSwalFire, createAdminToast } from './utils/adminAlerts';
 import AdminLoadingSkeleton from '../components/AdminLoadingSkeleton';
 import AdminBkpsdmProfile from '../components/AdminBkpsdmProfile';
 import { logout } from '../utils/auth';
+import { getCachedAdminData, setCachedAdminData } from './utils/adminPageCache';
+import dashboardBg from '../assets/dashboard_bg.webp';
+import logoBuleleng from '../assets/logo-removebg-preview 1.png';
+import asnCorpuLogo from '../assets/ASN-CORPU.png';
 import {
   Users, LayoutDashboard, ShieldCheck, BarChart3, LogOut,
-  Search, ChevronRight, Menu, X, Plus, Layers, Edit, Trash2,
-  HelpCircle, AlertCircle, RefreshCw, Tag, ListOrdered
+  Search, ChevronRight, ChevronLeft, Menu, X, Plus, Layers, Edit, Trash2,
+  HelpCircle, AlertCircle, RefreshCw, Tag, ListOrdered, Sparkles, BookOpen
 } from 'lucide-react';
 
-const Toast = Swal.mixin({
-  toast: true,
-  position: 'top-end',
-  showConfirmButton: false,
-  timer: 3000,
-  timerProgressBar: true,
-  didOpen: (toast) => {
-    toast.addEventListener('mouseenter', Swal.stopTimer);
-    toast.addEventListener('mouseleave', Swal.resumeTimer);
-  }
-});
+const Toast = createAdminToast();
 
 const DEFAULT_FAQ_CATEGORIES = [
   'Umum',
@@ -31,9 +25,17 @@ const DEFAULT_FAQ_CATEGORIES = [
   'Kendala Teknis',
 ];
 
-const AdminSidebar = ({ activeMenu = 'faq-management', onNavigate, onLogout, isOpen, setIsOpen }) => {
+const AdminSidebar = ({
+  activeMenu = 'faq-management',
+  onNavigate,
+  onLogout,
+  isOpen,
+  setIsOpen,
+  isCollapsed = true,
+  setIsCollapsed
+}) => {
   const menuItems = [
-    { id: 'admin', label: 'Dasbor', icon: LayoutDashboard },
+    { id: 'admin', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'user-management', label: 'Manajemen Pengguna', icon: Users },
     { id: 'community-management', label: 'Manajemen Komunitas', icon: Users },
     { id: 'category-management', label: 'Kategori Kursus', icon: Layers },
@@ -42,108 +44,316 @@ const AdminSidebar = ({ activeMenu = 'faq-management', onNavigate, onLogout, isO
     { id: 'faq-management', label: 'Kelola FAQ', icon: HelpCircle },
   ];
 
+  const handleClose = () => {
+    if (typeof setIsOpen === 'function') {
+      setIsOpen(false);
+    }
+  };
+
   return (
     <>
+      {/* Mobile Backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 bg-black/70 backdrop-blur-md z-40 lg:hidden"
+          onClick={handleClose}
         />
       )}
-      <div className={`w-64 bg-white border-r border-gray-200 h-screen fixed left-0 top-0 flex flex-col z-50 transition-transform duration-300 ${isOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
-        <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-2">
-          <div className="flex-1 min-w-0">
+
+      {/* Floating Glass Dock Sidebar */}
+      <aside
+        className={`fixed left-0 top-0 lg:my-3 lg:ml-4 z-50 h-screen lg:h-[calc(100vh-1.5rem)] flex flex-col transition-all duration-300 ease-out backdrop-blur-[16px] bg-slate-900/65 hover:bg-slate-900/75 border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.45)] ${isOpen ? 'translate-x-0' : '-translate-x-full'
+          } lg:translate-x-0 ${isCollapsed ? 'w-64 lg:w-20 rounded-r-3xl lg:rounded-3xl' : 'w-64 rounded-r-3xl lg:rounded-3xl'
+          }`}
+      >
+        {/* Desktop Collapse / Expand Toggle Button in vertical center of sidebar */}
+        <button
+          type="button"
+          onClick={() => setIsCollapsed(!isCollapsed)}
+          className="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full backdrop-blur-xl bg-slate-900/80 border border-white/30 text-white hover:bg-slate-800 hover:border-teal-400/50 hover:text-teal-300 items-center justify-center shadow-2xl transition-all duration-200 hover:scale-115 cursor-pointer z-30"
+          title={isCollapsed ? 'Buka Sidebar' : 'Ciutkan Sidebar'}
+          aria-label={isCollapsed ? 'Buka Sidebar' : 'Ciutkan Sidebar'}
+        >
+          {isCollapsed ? (
+            <ChevronRight className="w-3.5 h-3.5" />
+          ) : (
+            <ChevronLeft className="w-3.5 h-3.5" />
+          )}
+        </button>
+
+        {/* Header / Profile & Collapse Toggle */}
+        <div className="p-4 border-b border-white/[0.08] flex items-center justify-between gap-2 relative">
+          <div className={`flex-1 min-w-0 ${isCollapsed ? 'lg:hidden' : 'block'}`}>
             <AdminBkpsdmProfile onNavigate={onNavigate} variant="sidebar" />
           </div>
-          <button type="button" onClick={() => setIsOpen(false)} className="lg:hidden text-gray-500 hover:text-gray-700 p-1 cursor-pointer">
+
+          {/* Mini Logo Icon when collapsed on desktop */}
+          {isCollapsed && (
+            <div className="hidden lg:flex w-11 h-11 mx-auto rounded-2xl bg-teal-500/15 border border-teal-500/30 items-center justify-center text-teal-300 shadow-md">
+              <HelpCircle className="w-5 h-5" />
+            </div>
+          )}
+
+          {/* Mobile close button */}
+          <button
+            type="button"
+            onClick={handleClose}
+            className="lg:hidden text-slate-400 hover:text-white p-1 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Tutup Menu"
+          >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="flex-1 py-6 px-4 space-y-1 overflow-y-auto">
+        {/* Navigation Items */}
+        <nav
+          className={`flex-1 py-4 px-3 space-y-2 scrollbar-none transition-all duration-200 ${isCollapsed ? 'overflow-visible' : 'overflow-y-auto overflow-x-hidden'
+            }`}
+          aria-label="Navigasi Menu Admin BKPSDM"
+        >
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeMenu === item.id;
             return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  if (onNavigate) onNavigate(item.id);
-                  if (window.innerWidth < 1024) setIsOpen(false);
-                }}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-                  isActive
-                    ? 'bg-teal-700 text-white shadow-md'
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-                }`}
-              >
-                <Icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-white' : 'text-gray-400'}`} />
-                <span className="text-left truncate leading-tight">{item.label}</span>
-              </button>
+              <div key={item.id} className="relative group">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onNavigate) onNavigate(item.id);
+                    if (window.innerWidth < 1024) handleClose();
+                  }}
+                  className={`w-full flex items-center rounded-2xl text-xs font-semibold font-urbanist transition-all duration-200 cursor-pointer ${isCollapsed
+                    ? 'justify-center p-3 hover:scale-105 active:scale-95'
+                    : 'gap-3 px-3.5 py-3 hover:translate-x-1.5'
+                    } ${isActive
+                      ? 'bg-gradient-to-r from-teal-500/30 to-teal-500/15 text-white border border-teal-400/50 shadow-lg shadow-teal-500/25'
+                      : 'text-slate-200 hover:text-white hover:bg-white/[0.14] hover:border-white/20 border border-transparent'
+                    }`}
+                  aria-label={item.label}
+                >
+                  <div
+                    className={`p-1.5 rounded-xl transition-all duration-200 ${isActive
+                      ? 'bg-teal-500/20 text-teal-300 group-hover:scale-110 group-hover:bg-teal-500/30 group-hover:shadow-[0_0_12px_rgba(45,212,191,0.4)]'
+                      : 'text-slate-400 group-hover:text-teal-300 group-hover:bg-white/[0.1] group-hover:scale-115 group-hover:shadow-[0_0_12px_rgba(45,212,191,0.25)]'
+                      }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:rotate-[6deg]" />
+                  </div>
+
+                  {/* Text Label (shown when not collapsed) */}
+                  <span
+                    className={`text-left truncate leading-tight tracking-wide transition-all duration-200 group-hover:translate-x-0.5 ${isCollapsed ? 'lg:hidden' : 'block'
+                      }`}
+                  >
+                    {item.label}
+                  </span>
+
+                  {/* Active Indicator dot */}
+                  {isActive && (
+                    <span
+                      className={`ml-auto w-1.5 h-1.5 rounded-full bg-teal-400 shadow-[0_0_10px_rgba(45,212,191,0.9)] ${isCollapsed ? 'hidden' : 'block'
+                        }`}
+                    />
+                  )}
+
+                  {/* Hover indicator arrow for inactive item when expanded */}
+                  {!isCollapsed && !isActive && (
+                    <ChevronRight className="w-3.5 h-3.5 ml-auto text-teal-400/80 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
+                  )}
+                </button>
+
+                {/* Floating Interactive Tooltip & Page Name in Collapsed Mode */}
+                {isCollapsed && (
+                  <div className="hidden lg:flex absolute left-full ml-3.5 top-1/2 -translate-y-1/2 items-center pointer-events-none z-[70] opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 ease-out">
+                    {/* Pointer Arrow facing left */}
+                    <div className="w-0 h-0 border-y-[5px] border-y-transparent border-r-[6px] border-r-slate-900/95 drop-shadow-md -mr-[1px] z-10" />
+
+                    {/* Tooltip Card */}
+                    <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl backdrop-blur-2xl bg-slate-900/95 border border-teal-500/40 text-white text-xs font-semibold font-urbanist whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.55),0_0_15px_rgba(45,212,191,0.15)]">
+                      <span className={`w-2 h-2 rounded-full ${isActive ? 'bg-teal-400 shadow-[0_0_8px_rgba(45,212,191,1)]' : 'bg-slate-400'}`} />
+                      <span className="tracking-wide text-slate-100">{item.label}</span>
+                    </div>
+                  </div>
+                )}
+              </div>
             );
           })}
-        </div>
+        </nav>
 
-        <div className="p-4 border-t border-gray-100 space-y-2">
-          <button
-            type="button"
-            onClick={() => {
-              if (typeof onLogout === 'function') {
-                onLogout();
-              } else {
-                logout(() => {
-                  if (typeof onNavigate === 'function') {
-                    onNavigate('portal');
-                  } else {
-                    window.location.href = '/';
-                  }
-                });
-              }
-            }}
-            className="w-full flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg text-sm font-medium transition-colors cursor-pointer"
-          >
-            <LogOut className="w-5 h-5 text-gray-400 shrink-0" />
-            <span>Keluar</span>
-          </button>
+        {/* Footer Actions */}
+        <div className="p-3 border-t border-white/15 space-y-1.5 mt-auto">
+          <div className="relative group">
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof onLogout === 'function') {
+                  onLogout();
+                } else {
+                  logout(() => {
+                    if (typeof onNavigate === 'function') {
+                      onNavigate('portal');
+                    } else {
+                      window.location.assign('/');
+                    }
+                  });
+                }
+              }}
+              className={`w-full flex items-center rounded-2xl text-xs font-semibold font-urbanist text-slate-200 hover:text-rose-200 hover:bg-rose-500/20 border border-transparent hover:border-rose-400/40 transition-all duration-200 cursor-pointer ${isCollapsed ? 'justify-center p-3 hover:scale-105 active:scale-95' : 'gap-3 px-3.5 py-2.5 hover:translate-x-1'
+                }`}
+              title="Keluar"
+              aria-label="Keluar"
+            >
+              <div className="p-1.5 rounded-xl transition-all duration-200 group-hover:scale-115 group-hover:text-rose-300 group-hover:bg-rose-500/20">
+                <LogOut className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:-translate-x-0.5" />
+              </div>
+              <span className={isCollapsed ? 'lg:hidden' : 'block'}>Keluar</span>
+            </button>
+
+            {/* Floating Interactive Tooltip in Collapsed Mode for Logout */}
+            {isCollapsed && (
+              <div className="hidden lg:flex absolute left-full ml-3.5 top-1/2 -translate-y-1/2 items-center pointer-events-none z-[70] opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-200 ease-out">
+                <div className="w-0 h-0 border-y-[5px] border-y-transparent border-r-[6px] border-r-slate-900/95 drop-shadow-md -mr-[1px] z-10" />
+                <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl backdrop-blur-2xl bg-slate-900/95 border border-rose-500/40 text-rose-300 text-xs font-semibold font-urbanist whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,0.55),0_0_15px_rgba(244,63,94,0.15)]">
+                  <span className="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(244,63,94,1)]" />
+                  <span className="tracking-wide">Keluar Platform</span>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      </aside>
     </>
   );
 };
 
 const AdminHeader = ({ setIsOpen, searchTerm, setSearchTerm, onNavigate }) => {
   return (
-    <div className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 lg:px-8 sticky top-0 z-10">
-      <div className="flex items-center gap-2 sm:gap-4">
-        <button type="button" onClick={() => setIsOpen(true)} className="p-2 -ml-2 text-gray-600 hover:bg-gray-100 rounded-lg lg:hidden cursor-pointer">
+    <header className="backdrop-blur-[16px] bg-slate-900/65 border-b border-white/[0.08] h-16 flex items-center justify-between px-4 lg:px-8 sticky top-0 z-30 transition-all shadow-sm">
+      <div className="flex items-center gap-3 sm:gap-4">
+        <button
+          type="button"
+          onClick={() => typeof setIsOpen === 'function' && setIsOpen(true)}
+          className="p-2 -ml-2 text-slate-300 hover:text-white hover:bg-white/[0.1] rounded-2xl lg:hidden transition-colors cursor-pointer"
+          aria-label="Buka Menu"
+        >
           <Menu className="w-5 h-5" />
         </button>
-        <div className="relative w-40 sm:w-64 md:w-96">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <Search className="h-4 w-4 text-gray-400" />
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <h1 className="text-xs sm:text-sm md:text-base font-bold text-white tracking-wider font-stretch-pro">
+            Kelola FAQ
+          </h1>
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <img src={logoBuleleng} alt="Logo Pemkab Buleleng" className="w-6 h-6 sm:w-7 sm:h-7 object-contain drop-shadow" />
+            <img src={asnCorpuLogo} alt="Logo ASN CORPU" className="w-6 h-6 sm:w-7 sm:h-7 object-contain drop-shadow" />
+          </div>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-3 sm:gap-4">
+        {/* Search input in Header matching user layout preferences */}
+        <div className="relative w-40 sm:w-64 md:w-80">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+            <Search className="h-4 w-4 text-slate-400" />
           </div>
           <input
             type="text"
             value={searchTerm || ''}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Cari pertanyaan atau jawaban FAQ..."
-            className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
+            placeholder="Cari FAQ..."
+            className="w-full pl-10 pr-4 py-2 backdrop-blur-[16px] bg-slate-950/55 hover:bg-slate-950/70 focus:bg-slate-950/85 border border-white/[0.08] rounded-2xl text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:border-teal-400/50 transition-all"
           />
         </div>
-      </div>
 
-      <div className="flex items-center gap-3">
         <AdminBkpsdmProfile onNavigate={onNavigate} variant="header" />
+      </div>
+    </header>
+  );
+};
+
+const AnimatedCounter = ({ end, duration = 600, delay = 0, suffix = '', prefix = '' }) => {
+  const [count, setCount] = useState(0);
+  const target = Number(end) || 0;
+  const prevCountRef = useRef(0);
+
+  useEffect(() => {
+    let startTime = null;
+    let animationFrameId = null;
+    let timeoutId = null;
+    const startVal = prevCountRef.current;
+
+    timeoutId = setTimeout(() => {
+      const step = (timestamp) => {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        const easeOutQuad = 1 - (1 - progress) * (1 - progress);
+        const currentCount = Math.floor(startVal + (target - startVal) * easeOutQuad);
+        setCount(currentCount);
+
+        if (progress < 1) {
+          animationFrameId = requestAnimationFrame(step);
+        } else {
+          setCount(target);
+          prevCountRef.current = target;
+        }
+      };
+      animationFrameId = requestAnimationFrame(step);
+    }, delay);
+
+    return () => {
+      clearTimeout(timeoutId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+    };
+  }, [target, duration, delay]);
+
+  return (
+    <span>
+      {prefix}
+      {count.toLocaleString('id-ID')}
+      {suffix}
+    </span>
+  );
+};
+
+const StatCard = ({
+  icon: Icon,
+  title,
+  value,
+  subtitle,
+  delay = 0,
+  gradient = 'from-teal-500/20 to-teal-500/5',
+  borderColor = 'border-teal-500/30',
+  textColor = 'text-teal-300'
+}) => {
+  return (
+    <div
+      style={{ '--enter-delay': `${delay}ms` }}
+      className="admin-motion-enter backdrop-blur-[16px] bg-slate-900/65 hover:bg-slate-900/75 p-5 rounded-3xl border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-1 group relative overflow-hidden flex items-center gap-4"
+    >
+      <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${gradient} border ${borderColor} flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+        <Icon className={`w-7 h-7 ${textColor}`} aria-hidden="true" />
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2">
+          <p className="text-xs font-semibold text-slate-300 font-urbanist uppercase tracking-wider">{title}</p>
+          <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+        </div>
+        <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-0.5 tracking-tight font-urbanist">
+          <AnimatedCounter end={value} delay={delay} />
+        </h3>
+        <p className="text-xs text-slate-300 mt-0.5 truncate">{subtitle}</p>
       </div>
     </div>
   );
 };
 
 export default function FaqManagement({ onNavigate, onLogout }) {
+  const [cachedFaqs] = useState(() => getCachedAdminData('faq-management'));
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [faqs, setFaqs] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
+  const [hasEntered, setHasEntered] = useState(false);
+
+  const [faqs, setFaqs] = useState(cachedFaqs || []);
+  const [loading, setLoading] = useState(!cachedFaqs);
   const [fetchError, setFetchError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedKategori, setSelectedKategori] = useState('');
@@ -159,12 +369,21 @@ export default function FaqManagement({ onNavigate, onLogout }) {
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const fetchFaqs = async () => {
+  useEffect(() => {
+    if (!loading) {
+      const raf = requestAnimationFrame(() => setHasEntered(true));
+      return () => cancelAnimationFrame(raf);
+    }
+  }, [loading]);
+
+  const fetchFaqs = async ({ silent = false } = {}) => {
     try {
-      setLoading(true);
+      if (!silent) setLoading(true);
       setFetchError('');
       const res = await api.get('/admin-bkpsdm/faq');
-      setFaqs(res.data?.data || []);
+      const list = res.data?.data || [];
+      setFaqs(list);
+      setCachedAdminData('faq-management', list);
     } catch (err) {
       console.error('Error fetching FAQs:', err);
       setFetchError(err.response?.data?.message || 'Gagal memuat daftar FAQ.');
@@ -174,7 +393,7 @@ export default function FaqManagement({ onNavigate, onLogout }) {
   };
 
   useEffect(() => {
-    fetchFaqs();
+    fetchFaqs({ silent: Boolean(cachedFaqs) });
   }, []);
 
   useEffect(() => {
@@ -288,13 +507,12 @@ export default function FaqManagement({ onNavigate, onLogout }) {
   };
 
   const handleDelete = (faq) => {
-    Swal.fire({
+    adminSwalFire({
       title: 'Hapus FAQ?',
       text: `FAQ "${faq.pertanyaan}" akan dihapus dari Pusat Bantuan peserta dan admin komunitas.`,
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#ef4444',
-      cancelButtonColor: '#6b7280',
+      confirmTone: 'danger',
       confirmButtonText: 'Ya, Hapus',
       cancelButtonText: 'Batal',
     }).then(async (result) => {
@@ -307,11 +525,10 @@ export default function FaqManagement({ onNavigate, onLogout }) {
           });
           fetchFaqs();
         } catch (err) {
-          Swal.fire({
+          adminSwalFire({
             title: 'Gagal',
             text: err.response?.data?.message || 'Gagal menghapus FAQ.',
             icon: 'error',
-            confirmButtonColor: '#0f766e',
           });
         }
       }
@@ -323,16 +540,29 @@ export default function FaqManagement({ onNavigate, onLogout }) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="admin-dashboard-container relative min-h-screen text-slate-100 font-sk-modernist flex overflow-x-hidden selection:bg-teal-500/30 selection:text-teal-200">
+      {/* Background Wallpaper Layer (Full visibility without cropping or blur) */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-slate-950">
+        <img
+          src={dashboardBg}
+          alt="Ambient Background"
+          className="w-full h-full object-fill"
+        />
+      </div>
+
+      {/* Floating Glass Dock Sidebar */}
       <AdminSidebar
         activeMenu="faq-management"
         onNavigate={onNavigate}
         onLogout={onLogout}
         isOpen={sidebarOpen}
         setIsOpen={setSidebarOpen}
+        isCollapsed={isSidebarCollapsed}
+        setIsCollapsed={setIsSidebarCollapsed}
       />
 
-      <div className="flex-1 lg:ml-64 flex flex-col min-h-screen">
+      {/* Main Content Area */}
+      <div className={`relative z-10 flex-1 w-full min-w-0 transition-all duration-300 ${isSidebarCollapsed ? 'lg:ml-28' : 'lg:ml-72'} flex flex-col min-h-screen`}>
         <AdminHeader
           setIsOpen={setSidebarOpen}
           searchTerm={searchTerm}
@@ -341,34 +571,28 @@ export default function FaqManagement({ onNavigate, onLogout }) {
         />
 
         <main className="flex-1 p-4 lg:p-8 space-y-6">
-          {/* Header section */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 text-xs text-gray-500 mb-1">
-                <span>Admin BKPSDM</span>
-                <ChevronRight className="w-3 h-3" />
-                <span className="text-teal-700 font-medium">Kelola FAQ</span>
-              </div>
-              <h1 className="text-2xl font-bold text-gray-900">Manajemen FAQ Pusat Bantuan</h1>
-              <p className="text-sm text-gray-500 mt-0.5">
+          {/* Subheader Hero card */}
+          <div style={{ '--enter-delay': '0ms' }} className="admin-motion-enter backdrop-blur-[16px] bg-slate-900/65 p-5 sm:p-6 rounded-3xl border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
+            <div className="min-w-0 flex-1 relative z-10">
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-urbanist">
                 Tambah, ubah, dan hapus pertanyaan yang tampil di Pusat Bantuan Peserta dan Admin Komunitas.
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5 relative z-10">
               <button
                 type="button"
-                onClick={fetchFaqs}
+                onClick={() => fetchFaqs()}
                 title="Muat Ulang"
                 aria-label="Muat ulang daftar FAQ"
-                className="p-2.5 text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors shadow-sm cursor-pointer"
+                className="p-3 text-slate-300 backdrop-blur-[16px] bg-slate-950/50 hover:bg-slate-900/80 border border-white/[0.08] hover:text-white rounded-2xl transition-all shadow-md cursor-pointer hover:scale-105 active:scale-95"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={handleOpenAddModal}
-                className="flex items-center gap-2 px-4 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-lg text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+                className="flex items-center gap-2 px-5 py-3 bg-teal-500 hover:bg-teal-400 text-slate-950 rounded-2xl text-xs sm:text-sm font-bold shadow-[0_0_20px_rgba(20,184,166,0.4)] transition-all cursor-pointer hover:scale-105 active:scale-95 font-urbanist"
               >
                 <Plus className="w-4 h-4" aria-hidden="true" />
                 <span>Tambah FAQ</span>
@@ -378,60 +602,58 @@ export default function FaqManagement({ onNavigate, onLogout }) {
 
           {/* Metric cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
-              <div className="w-12 h-12 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
-                <HelpCircle className="w-6 h-6" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-xs font-medium text-gray-500">Total FAQ Aktif</p>
-                <h3 className="text-2xl font-bold text-gray-800 mt-0.5">{faqs.length}</h3>
-                <p className="text-xs text-teal-600 mt-0.5">Tampil di Pusat Bantuan</p>
-              </div>
-            </div>
-
-            <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
-              <div className="w-12 h-12 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                <Tag className="w-6 h-6" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-xs font-medium text-gray-500">Kategori FAQ</p>
-                <h3 className="text-2xl font-bold text-gray-800 mt-0.5">{availableCategories.length}</h3>
-                <p className="text-xs text-blue-600 mt-0.5">Kelompok topik bantuan</p>
-              </div>
-            </div>
-
-            <div className="bg-white p-5 rounded-xl border border-gray-200 shadow-sm flex items-center gap-4">
-              <div className="w-12 h-12 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                <ListOrdered className="w-6 h-6" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-xs font-medium text-gray-500">Hasil Tampil</p>
-                <h3 className="text-2xl font-bold text-gray-800 mt-0.5">{filteredFaqs.length}</h3>
-                <p className="text-xs text-emerald-600 mt-0.5">Sesuai filter saat ini</p>
-              </div>
-            </div>
+            <StatCard
+              icon={HelpCircle}
+              title="Total FAQ Aktif"
+              value={faqs.length}
+              subtitle="Tampil di Pusat Bantuan"
+              delay={40}
+              gradient="from-teal-500/20 to-teal-500/5"
+              borderColor="border-teal-500/30"
+              textColor="text-teal-300"
+            />
+            <StatCard
+              icon={Tag}
+              title="Kategori FAQ"
+              value={availableCategories.length}
+              subtitle="Kelompok topik bantuan"
+              delay={80}
+              gradient="from-sky-500/20 to-sky-500/5"
+              borderColor="border-sky-500/30"
+              textColor="text-sky-300"
+            />
+            <StatCard
+              icon={ListOrdered}
+              title="Hasil Tampil"
+              value={filteredFaqs.length}
+              subtitle="Sesuai filter saat ini"
+              delay={120}
+              gradient="from-emerald-500/20 to-emerald-500/5"
+              borderColor="border-emerald-500/30"
+              textColor="text-emerald-300"
+            />
           </div>
 
           {/* FAQ Table Card */}
-          <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-            <div className="p-4 sm:p-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div style={{ '--enter-delay': '160ms' }} className="admin-motion-enter backdrop-blur-[16px] bg-slate-900/65 rounded-3xl border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.45)] overflow-hidden">
+            <div className="p-5 sm:p-6 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-base font-bold text-gray-900">Daftar FAQ</h2>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <h2 className="text-base sm:text-lg font-bold text-white font-urbanist">Daftar FAQ</h2>
+                <p className="text-xs text-slate-300 mt-0.5">
                   Menampilkan {filteredFaqs.length} dari {faqs.length} FAQ (diurutkan berdasarkan nomor urutan)
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <select
                   aria-label="Filter kategori FAQ"
                   value={selectedKategori}
                   onChange={(e) => setSelectedKategori(e.target.value)}
-                  className="border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
+                  className="border border-white/20 rounded-xl px-3.5 py-2 text-xs text-white bg-[#1e293b] focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer shadow-sm"
                 >
-                  <option value="">Semua Kategori</option>
+                  <option value="" className="bg-[#1e293b] text-white">Semua Kategori</option>
                   {availableCategories.map((kat) => (
-                    <option key={kat} value={kat}>{kat}</option>
+                    <option key={kat} value={kat} className="bg-[#1e293b] text-white">{kat}</option>
                   ))}
                 </select>
                 {(searchTerm || selectedKategori) && (
@@ -441,7 +663,7 @@ export default function FaqManagement({ onNavigate, onLogout }) {
                       setSearchTerm('');
                       setSelectedKategori('');
                     }}
-                    className="text-xs text-teal-700 hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-xs text-teal-300 hover:text-white flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 transition-colors cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Reset Filter</span>
@@ -451,14 +673,14 @@ export default function FaqManagement({ onNavigate, onLogout }) {
             </div>
 
             {fetchError ? (
-              <div role="alert" className="p-10 text-center space-y-2">
-                <AlertCircle className="w-8 h-8 text-red-600 mx-auto" aria-hidden="true" />
-                <p className="font-semibold text-gray-800 text-sm">Gagal Memuat Data FAQ</p>
-                <p className="text-xs text-gray-500">{fetchError}</p>
+              <div role="alert" className="p-10 text-center space-y-3">
+                <AlertCircle className="w-10 h-10 text-rose-400 mx-auto" aria-hidden="true" />
+                <p className="font-semibold text-white text-sm">Gagal Memuat Data FAQ</p>
+                <p className="text-xs text-slate-400 max-w-md mx-auto">{fetchError}</p>
                 <button
                   type="button"
                   onClick={fetchFaqs}
-                  className="mt-2 px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-lg text-xs font-semibold cursor-pointer"
+                  className="mt-2 px-5 py-2 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded-xl text-xs transition-all shadow-[0_0_15px_rgba(20,184,166,0.3)] cursor-pointer"
                 >
                   Coba Lagi
                 </button>
@@ -467,21 +689,21 @@ export default function FaqManagement({ onNavigate, onLogout }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-gray-50/75 border-b border-gray-200 text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                      <th className="py-3.5 px-4 w-20 text-center">Urutan</th>
-                      <th className="py-3.5 px-4">Pertanyaan & Jawaban</th>
-                      <th className="py-3.5 px-4 hidden md:table-cell w-44">Kategori</th>
-                      <th className="py-3.5 px-4 hidden lg:table-cell w-36">Dibuat</th>
-                      <th className="py-3.5 px-4 text-right w-28">Aksi</th>
+                    <tr className="bg-slate-950/45 border-b border-white/[0.08] text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                      <th className="py-4 px-4 w-20 text-center">Urutan</th>
+                      <th className="py-4 px-4">Pertanyaan & Jawaban</th>
+                      <th className="py-4 px-4 hidden md:table-cell w-44">Kategori</th>
+                      <th className="py-4 px-4 hidden lg:table-cell w-36">Dibuat</th>
+                      <th className="py-4 px-4 text-right w-28">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100 text-sm">
+                  <tbody className="divide-y divide-white/[0.08] text-sm">
                     {filteredFaqs.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="py-12 text-center text-gray-400">
-                          <HelpCircle className="w-10 h-10 mx-auto text-gray-300 mb-2" aria-hidden="true" />
-                          <p className="font-medium text-gray-600">Belum ada FAQ ditemukan</p>
-                          <p className="text-xs text-gray-400 mt-0.5">
+                        <td colSpan={5} className="py-14 text-center text-slate-400">
+                          <HelpCircle className="w-10 h-10 mx-auto text-slate-500 mb-2.5 opacity-60" aria-hidden="true" />
+                          <p className="font-semibold text-slate-200">Belum ada FAQ ditemukan</p>
+                          <p className="text-xs text-slate-400 mt-1">
                             {searchTerm || selectedKategori
                               ? 'Coba ubah kata kunci atau filter kategori.'
                               : 'Klik tombol "Tambah FAQ" untuk membuat pertanyaan pertama.'}
@@ -490,37 +712,37 @@ export default function FaqManagement({ onNavigate, onLogout }) {
                       </tr>
                     ) : (
                       filteredFaqs.map((faq) => (
-                        <tr key={faq.faq_id} className="hover:bg-gray-50/80 transition-colors align-top">
+                        <tr key={faq.faq_id} className="hover:bg-white/[0.04] transition-colors align-top">
                           <td className="py-4 px-4 text-center">
-                            <span className="inline-flex items-center justify-center min-w-7 h-7 px-2 rounded-md bg-gray-100 text-gray-700 text-xs font-bold">
+                            <span className="inline-flex items-center justify-center min-w-7 h-7 px-2 rounded-xl bg-white/10 border border-white/15 text-teal-300 text-xs font-bold font-mono">
                               {faq.urutan ?? 0}
                             </span>
                           </td>
                           <td className="py-4 px-4">
-                            <p className="font-semibold text-gray-900 mb-1">{faq.pertanyaan}</p>
-                            <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed">{faq.jawaban}</p>
+                            <p className="font-semibold text-white mb-1 leading-snug">{faq.pertanyaan}</p>
+                            <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">{faq.jawaban}</p>
                             {faq.kategori && (
-                              <span className="inline-block md:hidden mt-2 px-2 py-0.5 bg-teal-50 text-teal-700 border border-teal-200 rounded text-[11px] font-semibold">
+                              <span className="inline-block md:hidden mt-2 px-2.5 py-0.5 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-full text-[11px] font-semibold">
                                 {faq.kategori}
                               </span>
                             )}
                           </td>
                           <td className="py-4 px-4 hidden md:table-cell">
                             {faq.kategori ? (
-                              <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">
+                              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/20 text-teal-300 border border-teal-500/30">
                                 {faq.kategori}
                               </span>
                             ) : (
-                              <span className="text-xs text-gray-400 italic">Tanpa kategori</span>
+                              <span className="text-xs text-slate-500 italic">Tanpa kategori</span>
                             )}
                           </td>
-                          <td className="py-4 px-4 text-xs text-gray-500 hidden lg:table-cell whitespace-nowrap">
+                          <td className="py-4 px-4 text-xs text-slate-400 font-mono hidden lg:table-cell whitespace-nowrap">
                             {faq.dibuat_pada
                               ? new Date(faq.dibuat_pada).toLocaleDateString('id-ID', {
-                                  day: 'numeric',
-                                  month: 'short',
-                                  year: 'numeric',
-                                })
+                                day: 'numeric',
+                                month: 'short',
+                                year: 'numeric',
+                              })
                               : '-'}
                           </td>
                           <td className="py-4 px-4 text-right">
@@ -530,7 +752,7 @@ export default function FaqManagement({ onNavigate, onLogout }) {
                                 onClick={() => handleOpenEditModal(faq)}
                                 title="Edit FAQ"
                                 aria-label={`Edit FAQ ${faq.pertanyaan}`}
-                                className="p-1.5 text-gray-500 hover:text-teal-700 hover:bg-teal-50 rounded-lg transition-colors cursor-pointer"
+                                className="p-2 text-slate-400 hover:text-teal-300 hover:bg-teal-500/15 rounded-xl border border-transparent hover:border-teal-500/30 transition-all cursor-pointer"
                               >
                                 <Edit className="w-4 h-4" aria-hidden="true" />
                               </button>
@@ -539,7 +761,7 @@ export default function FaqManagement({ onNavigate, onLogout }) {
                                 onClick={() => handleDelete(faq)}
                                 title="Hapus FAQ"
                                 aria-label={`Hapus FAQ ${faq.pertanyaan}`}
-                                className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                                className="p-2 text-slate-400 hover:text-rose-400 hover:bg-rose-500/15 rounded-xl border border-transparent hover:border-rose-500/30 transition-all cursor-pointer"
                               >
                                 <Trash2 className="w-4 h-4" aria-hidden="true" />
                               </button>
@@ -559,26 +781,26 @@ export default function FaqManagement({ onNavigate, onLogout }) {
       {/* Modal Add / Edit FAQ */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/55 backdrop-blur-md animate-in fade-in duration-200"
           onClick={() => !submitting && setIsModalOpen(false)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="faq-modal-title"
-            className="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-gray-100 overflow-hidden"
+            className="ios-glass-modal rounded-[28px] max-w-lg w-full overflow-hidden text-slate-100 font-urbanist animate-in fade-in zoom-in duration-200"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 bg-teal-800 flex items-center justify-between border-b border-teal-900/30">
+            <div className="px-6 py-4 bg-white/[0.04] flex items-center justify-between border-b border-white/[0.1]">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-teal-700/60 border border-teal-600/40 flex items-center justify-center text-teal-100 shrink-0">
-                  <HelpCircle className="w-4 h-4 text-teal-200" aria-hidden="true" />
+                <div className="w-9 h-9 rounded-2xl bg-teal-400/20 border border-teal-300/30 flex items-center justify-center text-teal-300 shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+                  <HelpCircle className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 id="faq-modal-title" className="font-bold text-base !text-white leading-tight">
+                  <h3 id="faq-modal-title" className="font-bold text-base text-white leading-tight font-urbanist tracking-tight">
                     {editingFaq ? 'Edit FAQ' : 'Tambah FAQ Baru'}
                   </h3>
-                  <p className="text-xs !text-teal-100/90 font-normal mt-0.5">
+                  <p className="text-xs text-slate-300/80 font-normal mt-0.5">
                     Perubahan akan langsung tampil di Pusat Bantuan Peserta & Admin Komunitas
                   </p>
                 </div>
@@ -587,7 +809,7 @@ export default function FaqManagement({ onNavigate, onLogout }) {
                 type="button"
                 onClick={() => !submitting && setIsModalOpen(false)}
                 aria-label="Tutup modal FAQ"
-                className="p-1.5 rounded-lg text-teal-100 hover:!text-white hover:bg-teal-700/60 transition-colors cursor-pointer"
+                className="p-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.08] text-slate-300 hover:text-white transition-all cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -595,15 +817,15 @@ export default function FaqManagement({ onNavigate, onLogout }) {
 
             <form onSubmit={handleFormSubmit} className="p-6 space-y-4">
               {errorMsg && (
-                <div role="alert" className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-xs flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <div role="alert" className="p-3 bg-rose-500/15 border border-rose-400/30 text-rose-200 rounded-2xl text-xs flex items-start gap-2 backdrop-blur-md">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-300" aria-hidden="true" />
                   <span>{errorMsg}</span>
                 </div>
               )}
 
               <div>
-                <label htmlFor="faq-pertanyaan-input" className="block text-xs font-semibold text-gray-700 mb-1">
-                  Pertanyaan <span className="text-red-500">*</span>
+                <label htmlFor="faq-pertanyaan-input" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  Pertanyaan <span className="text-rose-400">*</span>
                 </label>
                 <input
                   id="faq-pertanyaan-input"
@@ -613,13 +835,13 @@ export default function FaqManagement({ onNavigate, onLogout }) {
                   value={formData.pertanyaan}
                   onChange={(e) => setFormData({ ...formData, pertanyaan: e.target.value })}
                   placeholder="Contoh: Bagaimana cara mengunduh sertifikat pelatihan?"
-                  className="w-full px-3.5 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent"
+                  className="w-full px-3.5 py-2.5 text-sm text-white bg-white/[0.06] hover:bg-white/[0.09] focus:bg-white/[0.12] border border-white/[0.12] rounded-2xl focus:outline-none focus:border-teal-400/70 focus:ring-2 focus:ring-teal-400/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] placeholder:text-slate-400/80 transition-all"
                 />
               </div>
 
               <div>
-                <label htmlFor="faq-jawaban-input" className="block text-xs font-semibold text-gray-700 mb-1">
-                  Jawaban <span className="text-red-500">*</span>
+                <label htmlFor="faq-jawaban-input" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  Jawaban <span className="text-rose-400">*</span>
                 </label>
                 <textarea
                   id="faq-jawaban-input"
@@ -628,13 +850,13 @@ export default function FaqManagement({ onNavigate, onLogout }) {
                   value={formData.jawaban}
                   onChange={(e) => setFormData({ ...formData, jawaban: e.target.value })}
                   placeholder="Tuliskan penjelasan atau langkah-langkah penyelesaian secara jelas..."
-                  className="w-full px-3.5 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent resize-y"
+                  className="w-full px-3.5 py-2.5 text-sm text-white bg-white/[0.06] hover:bg-white/[0.09] focus:bg-white/[0.12] border border-white/[0.12] rounded-2xl focus:outline-none focus:border-teal-400/70 focus:ring-2 focus:ring-teal-400/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] placeholder:text-slate-400/80 resize-y transition-all"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="faq-kategori-input" className="block text-xs font-semibold text-gray-700 mb-1">
+                  <label htmlFor="faq-kategori-input" className="block text-xs font-semibold text-slate-300 mb-1.5">
                     Kategori (Opsional)
                   </label>
                   <input
@@ -645,7 +867,7 @@ export default function FaqManagement({ onNavigate, onLogout }) {
                     value={formData.kategori}
                     onChange={(e) => setFormData({ ...formData, kategori: e.target.value })}
                     placeholder="Contoh: Sertifikat"
-                    className="w-full px-3.5 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent"
+                    className="w-full px-3.5 py-2.5 text-sm text-white bg-white/[0.06] hover:bg-white/[0.09] focus:bg-white/[0.12] border border-white/[0.12] rounded-2xl focus:outline-none focus:border-teal-400/70 focus:ring-2 focus:ring-teal-400/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] placeholder:text-slate-400/80 transition-all"
                   />
                   <datalist id="faq-category-suggestions">
                     {DEFAULT_FAQ_CATEGORIES.map((cat) => (
@@ -655,7 +877,7 @@ export default function FaqManagement({ onNavigate, onLogout }) {
                 </div>
 
                 <div>
-                  <label htmlFor="faq-urutan-input" className="block text-xs font-semibold text-gray-700 mb-1">
+                  <label htmlFor="faq-urutan-input" className="block text-xs font-semibold text-slate-300 mb-1.5">
                     Urutan Tampil
                   </label>
                   <input
@@ -665,27 +887,27 @@ export default function FaqManagement({ onNavigate, onLogout }) {
                     step="1"
                     value={formData.urutan}
                     onChange={(e) => setFormData({ ...formData, urutan: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-transparent"
+                    className="w-full px-3.5 py-2.5 text-sm text-white bg-white/[0.06] hover:bg-white/[0.09] focus:bg-white/[0.12] border border-white/[0.12] rounded-2xl focus:outline-none focus:border-teal-400/70 focus:ring-2 focus:ring-teal-400/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] placeholder:text-slate-400/80 transition-all"
                   />
                 </div>
               </div>
 
-              <div className="pt-3 flex items-center justify-end gap-2 border-t border-gray-100">
+              <div className="pt-4 flex items-center justify-end gap-2.5 border-t border-white/[0.1]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
                   disabled={submitting}
-                  className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.12] text-slate-200 hover:text-white rounded-2xl text-sm font-semibold transition-all cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 bg-teal-700 hover:bg-teal-800 !text-white rounded-lg text-sm font-semibold shadow-sm transition-colors flex items-center gap-2 disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2.5 bg-gradient-to-b from-teal-400/90 to-teal-500/90 hover:from-teal-300 hover:to-teal-400 text-slate-950 border border-teal-300/40 rounded-2xl text-sm font-bold shadow-[0_8px_24px_rgba(20,184,166,0.3),inset_0_1px_0_rgba(255,255,255,0.35)] hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
-                  {submitting && <RefreshCw className="w-4 h-4 animate-spin text-white" aria-hidden="true" />}
-                  <span className="!text-white">{editingFaq ? 'Simpan Perubahan' : 'Tambah FAQ'}</span>
+                  {submitting && <RefreshCw className="w-4 h-4 animate-spin text-slate-950" aria-hidden="true" />}
+                  <span>{editingFaq ? 'Simpan Perubahan' : 'Tambah FAQ'}</span>
                 </button>
               </div>
             </form>

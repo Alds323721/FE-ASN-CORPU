@@ -39,26 +39,27 @@ const formatRelativeTime = (isoString) => {
   }
 };
 
-const getTypeIcon = (type) => {
+const getTypeIcon = (type, isDark = false) => {
   switch (type) {
     case 'module_approved':
     case 'access_approved':
-      return <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />;
+      return <CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-emerald-300' : 'text-emerald-700'}`} aria-hidden="true" />;
     case 'module_rejected':
     case 'access_rejected':
-      return <XCircle className="w-4 h-4 text-red-700 shrink-0" aria-hidden="true" />;
+      return <XCircle className={`w-4 h-4 shrink-0 ${isDark ? 'text-rose-300' : 'text-red-700'}`} aria-hidden="true" />;
     case 'certificate_issued':
-      return <Award className="w-4 h-4 text-amber-700 shrink-0" aria-hidden="true" />;
+      return <Award className={`w-4 h-4 shrink-0 ${isDark ? 'text-amber-300' : 'text-amber-700'}`} aria-hidden="true" />;
     case 'course_published':
     case 'module_submitted':
-      return <BookOpen className="w-4 h-4 text-teal-700 shrink-0" aria-hidden="true" />;
+      return <BookOpen className={`w-4 h-4 shrink-0 ${isDark ? 'text-teal-300' : 'text-teal-700'}`} aria-hidden="true" />;
     default:
-      return <Info className="w-4 h-4 text-[#1D315F] shrink-0" aria-hidden="true" />;
+      return <Info className={`w-4 h-4 shrink-0 ${isDark ? 'text-sky-300' : 'text-[#1D315F]'}`} aria-hidden="true" />;
   }
 };
 
 export default function NotificationDropdown({
   id,
+  isDark = false,
   notifications,
   unreadCount,
   loading,
@@ -87,16 +88,35 @@ export default function NotificationDropdown({
       role="dialog"
       aria-modal="false"
       aria-labelledby={headingId}
-      className="fixed inset-x-3 top-[4.25rem] sm:inset-x-auto sm:absolute sm:right-0 sm:top-full sm:mt-2.5 sm:w-[420px] sm:max-w-[calc(100vw-2rem)] bg-white rounded-xl shadow-xl border border-gray-200 z-[80] overflow-hidden"
+      className={`fixed inset-x-3 top-[4.25rem] sm:inset-x-auto sm:absolute sm:right-0 sm:top-full sm:mt-2.5 sm:w-[420px] sm:max-w-[calc(100vw-2rem)] rounded-[24px] z-[80] overflow-hidden overscroll-contain animate-in fade-in slide-in-from-top-2 duration-200 ${
+        isDark ? 'ios-glass-modal text-slate-100' : 'ios-glass-modal-light text-slate-900'
+      }`}
     >
-      <div className="px-4 py-3 bg-[#F4F8FB] border-b border-gray-200">
+      <div
+        className={`px-4 py-3.5 border-b ${
+          isDark
+            ? 'bg-white/[0.04] border-white/[0.1]'
+            : 'bg-white/40 border-slate-900/[0.08]'
+        }`}
+      >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <h3 id={headingId} className="text-sm font-bold text-[#1D315F]">
+            <h3
+              id={headingId}
+              className={`text-sm font-bold tracking-tight ${
+                isDark ? 'text-white' : 'text-[#1D315F]'
+              }`}
+            >
               Notifikasi
             </h3>
             {unreadCount > 0 && (
-              <span className="inline-flex items-center px-2.5 py-0.5 text-[11px] font-bold bg-[#006A63] text-white rounded-full shrink-0">
+              <span
+                className={`inline-flex items-center px-2.5 py-0.5 text-[11px] font-bold rounded-full shrink-0 ${
+                  isDark
+                    ? 'bg-teal-400/20 text-teal-200 border border-teal-300/35'
+                    : 'bg-[#006A63]/90 text-white shadow-sm'
+                }`}
+              >
                 {unreadCount > 99 ? '99+' : unreadCount} Baru
               </span>
             )}
@@ -108,7 +128,11 @@ export default function NotificationDropdown({
               onClick={onClose}
               aria-label="Tutup panel notifikasi"
               title="Tutup"
-              className="min-h-11 min-w-11 lg:min-h-8 lg:min-w-8 inline-flex items-center justify-center rounded-lg text-gray-600 hover:text-[#1D315F] hover:bg-gray-200/70 active:bg-gray-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A63] shrink-0"
+              className={`min-h-11 min-w-11 lg:min-h-8 lg:min-w-8 inline-flex items-center justify-center rounded-full border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 shrink-0 cursor-pointer ${
+                isDark
+                  ? 'bg-white/[0.06] hover:bg-white/[0.14] border-white/[0.08] text-slate-300 hover:text-white'
+                  : 'bg-slate-900/[0.05] hover:bg-slate-900/[0.1] border-slate-900/[0.08] text-slate-600 hover:text-[#1D315F]'
+              }`}
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -116,12 +140,20 @@ export default function NotificationDropdown({
         </div>
 
         {hasBulkActions && (
-          <div className="flex flex-wrap items-center justify-between gap-2 mt-2 pt-2 border-t border-gray-200/80">
+          <div
+            className={`flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2.5 border-t ${
+              isDark ? 'border-white/[0.08]' : 'border-slate-900/[0.08]'
+            }`}
+          >
             {unreadCount > 0 && (
               <button
                 type="button"
                 onClick={onMarkAllAsRead}
-                className="min-h-11 lg:min-h-8 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#006A63] hover:text-[#00534D] hover:bg-teal-50 active:bg-teal-100 inline-flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A63]"
+                className={`min-h-11 lg:min-h-8 px-2.5 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 cursor-pointer ${
+                  isDark
+                    ? 'text-teal-300 hover:text-teal-200 hover:bg-teal-400/15 active:bg-teal-400/25'
+                    : 'text-[#006A63] hover:text-[#00534D] hover:bg-teal-500/10 active:bg-teal-500/20'
+                }`}
               >
                 <CheckCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Tandai semua dibaca</span>
@@ -133,7 +165,11 @@ export default function NotificationDropdown({
                 type="button"
                 onClick={onDeleteAllNotifications}
                 aria-label="Hapus semua notifikasi"
-                className="min-h-11 lg:min-h-8 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-gray-600 hover:text-red-700 hover:bg-red-50 active:bg-red-100 inline-flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ml-auto"
+                className={`min-h-11 lg:min-h-8 px-2.5 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 ml-auto cursor-pointer ${
+                  isDark
+                    ? 'text-slate-300 hover:text-rose-300 hover:bg-rose-400/15 active:bg-rose-400/25'
+                    : 'text-slate-600 hover:text-red-700 hover:bg-red-500/10 active:bg-red-500/20'
+                }`}
               >
                 <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Hapus semua</span>
@@ -144,10 +180,25 @@ export default function NotificationDropdown({
       </div>
 
       {permissionState === 'default' && (
-        <div className="px-4 py-3 bg-teal-50/80 border-b border-teal-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div
+          className={`px-4 py-3 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 backdrop-blur-md ${
+            isDark
+              ? 'bg-teal-400/10 border-white/[0.1]'
+              : 'bg-teal-500/[0.08] border-teal-500/20'
+          }`}
+        >
           <div className="flex items-start gap-2.5 min-w-0">
-            <BellRing className="w-4 h-4 text-[#006A63] shrink-0 mt-0.5" aria-hidden="true" />
-            <p className="text-xs text-teal-900 leading-snug font-medium">
+            <BellRing
+              className={`w-4 h-4 shrink-0 mt-0.5 ${
+                isDark ? 'text-teal-300' : 'text-[#006A63]'
+              }`}
+              aria-hidden="true"
+            />
+            <p
+              className={`text-xs leading-snug font-medium ${
+                isDark ? 'text-slate-200' : 'text-teal-950'
+              }`}
+            >
               Aktifkan notifikasi browser agar info persetujuan modul & sertifikat langsung muncul di perangkat Anda.
             </p>
           </div>
@@ -155,7 +206,11 @@ export default function NotificationDropdown({
             type="button"
             onClick={onEnablePush}
             disabled={enablingPush}
-            className="min-h-11 lg:min-h-9 w-full sm:w-auto px-3 py-2 bg-[#006A63] hover:bg-[#00534D] active:bg-[#00443F] disabled:opacity-60 text-white text-xs font-bold rounded-lg shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A63] focus-visible:ring-offset-2"
+            className={`min-h-11 lg:min-h-9 w-full sm:w-auto px-3.5 py-2 text-xs font-bold rounded-xl shrink-0 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 disabled:opacity-60 cursor-pointer ${
+              isDark
+                ? 'bg-gradient-to-b from-teal-400/90 to-teal-500/90 hover:from-teal-300 hover:to-teal-400 text-slate-950 border border-teal-300/40 shadow-[0_6px_18px_rgba(20,184,166,0.3),inset_0_1px_0_rgba(255,255,255,0.35)] hover:scale-[1.02] active:scale-[0.98]'
+                : 'bg-gradient-to-b from-[#007a72] to-[#006A63] hover:from-[#006A63] hover:to-[#00534D] text-white border border-white/20 shadow-[0_6px_16px_rgba(0,106,99,0.28),inset_0_1px_0_rgba(255,255,255,0.25)]'
+            }`}
           >
             {enablingPush ? 'Memproses...' : 'Aktifkan Notifikasi'}
           </button>
@@ -163,30 +218,58 @@ export default function NotificationDropdown({
       )}
 
       {permissionState === 'denied' && (
-        <div className="px-4 py-2.5 bg-amber-50 border-b border-amber-200 text-xs text-amber-800">
+        <div
+          className={`px-4 py-2.5 border-b text-xs backdrop-blur-md ${
+            isDark
+              ? 'bg-amber-400/15 border-amber-300/25 text-amber-200'
+              : 'bg-amber-500/10 border-amber-500/25 text-amber-900'
+          }`}
+        >
           Izin Web Push diblokir di browser. Notifikasi tetap tersimpan dan dapat dilihat pada daftar di bawah.
         </div>
       )}
 
-      <div className="max-h-[min(24rem,calc(100dvh-13rem))] overflow-y-auto">
+      <div
+        className={`max-h-[min(24rem,calc(100dvh-13rem))] overflow-y-auto overscroll-contain ${
+          isDark ? 'ios-glass-scroll' : 'ios-glass-scroll-light'
+        }`}
+      >
         {loading ? (
           <div
             role="status"
-            className="p-6 text-center text-xs text-gray-600 font-medium flex items-center justify-center gap-2"
+            className={`p-6 text-center text-xs font-medium flex items-center justify-center gap-2 ${
+              isDark ? 'text-slate-300' : 'text-slate-600'
+            }`}
           >
-            <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none text-[#006A63]" aria-hidden="true" />
+            <Loader2
+              className={`w-4 h-4 animate-spin motion-reduce:animate-none ${
+                isDark ? 'text-teal-300' : 'text-[#006A63]'
+              }`}
+              aria-hidden="true"
+            />
             <span>Memuat riwayat notifikasi...</span>
           </div>
         ) : error ? (
           <div role="alert" className="p-6 text-center flex flex-col items-center justify-center gap-2">
-            <AlertCircle className="w-8 h-8 text-red-700" aria-hidden="true" />
-            <p className="text-xs font-semibold text-gray-800">Gagal memuat notifikasi</p>
-            <p className="text-xs text-gray-600 leading-relaxed">{error}</p>
+            <AlertCircle
+              className={`w-8 h-8 ${isDark ? 'text-rose-400' : 'text-red-700'}`}
+              aria-hidden="true"
+            />
+            <p className={`text-xs font-semibold ${isDark ? 'text-white' : 'text-slate-800'}`}>
+              Gagal memuat notifikasi
+            </p>
+            <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+              {error}
+            </p>
             {onRetry && (
               <button
                 type="button"
                 onClick={onRetry}
-                className="mt-1 min-h-11 lg:min-h-9 px-3.5 py-2 rounded-lg bg-[#006A63] hover:bg-[#00534D] active:bg-[#00443F] text-white text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A63] focus-visible:ring-offset-2"
+                className={`mt-1 min-h-11 lg:min-h-9 px-4 py-2 rounded-xl text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 cursor-pointer ${
+                  isDark
+                    ? 'bg-gradient-to-b from-teal-400/90 to-teal-500/90 hover:from-teal-300 hover:to-teal-400 text-slate-950 border border-teal-300/40 shadow-[0_6px_18px_rgba(20,184,166,0.3)]'
+                    : 'bg-[#006A63] hover:bg-[#00534D] active:bg-[#00443F] text-white shadow-sm'
+                }`}
               >
                 Coba Lagi
               </button>
@@ -194,26 +277,55 @@ export default function NotificationDropdown({
           </div>
         ) : notifications.length === 0 ? (
           <div className="p-8 text-center flex flex-col items-center justify-center">
-            <Bell className="w-9 h-9 mb-2 text-gray-500" aria-hidden="true" />
-            <p className="text-xs font-semibold text-gray-700">Belum ada notifikasi</p>
-            <p className="text-xs text-gray-600 mt-1 leading-relaxed">
+            <div
+              className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-3 border ${
+                isDark
+                  ? 'bg-white/[0.06] border-white/[0.1] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'
+                  : 'bg-slate-900/[0.04] border-slate-900/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'
+              }`}
+            >
+              <Bell
+                className={`w-6 h-6 ${isDark ? 'text-slate-300' : 'text-slate-500'}`}
+                aria-hidden="true"
+              />
+            </div>
+            <p className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-800'}`}>
+              Belum ada notifikasi
+            </p>
+            <p
+              className={`text-xs mt-1 leading-relaxed max-w-[260px] ${
+                isDark ? 'text-slate-300/80' : 'text-slate-600'
+              }`}
+            >
               Pemberitahuan kursus, persetujuan modul, dan sertifikat akan tampil di sini.
             </p>
           </div>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className={`divide-y ${isDark ? 'divide-white/[0.08]' : 'divide-slate-900/[0.06]'}`}>
             {notifications.map((item) => {
               const isUnread = !item.read_at;
               return (
                 <li
                   key={item.id}
-                  className={`px-4 py-3 transition-colors ${
-                    isUnread ? 'bg-teal-50/40 hover:bg-teal-50/80' : 'bg-white hover:bg-gray-50'
+                  className={`px-4 py-3.5 transition-colors ${
+                    isDark
+                      ? isUnread
+                        ? 'bg-teal-400/[0.08] hover:bg-teal-400/[0.14]'
+                        : 'bg-transparent hover:bg-white/[0.05]'
+                      : isUnread
+                        ? 'bg-teal-500/[0.07] hover:bg-teal-500/[0.12]'
+                        : 'bg-transparent hover:bg-slate-900/[0.03]'
                   }`}
                 >
                   <div className="flex items-start gap-3">
-                    <div className="mt-0.5 p-1.5 rounded-lg bg-white border border-gray-200 shrink-0">
-                      {getTypeIcon(item.type)}
+                    <div
+                      className={`mt-0.5 p-2 rounded-xl border shrink-0 ${
+                        isDark
+                          ? 'bg-white/[0.07] border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
+                          : 'bg-white/80 border-slate-900/[0.08] shadow-xs'
+                      }`}
+                    >
+                      {getTypeIcon(item.type, isDark)}
                     </div>
 
                     <div className="flex-1 min-w-0">
@@ -221,16 +333,26 @@ export default function NotificationDropdown({
                         <button
                           type="button"
                           onClick={() => onSelectNotification(item)}
-                          className="text-left flex-1 min-w-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A63] focus-visible:ring-offset-1 group"
+                          className="text-left flex-1 min-w-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-1 group cursor-pointer"
                         >
                           <span
                             className={`block text-xs leading-snug group-hover:underline ${
-                              isUnread ? 'font-bold text-[#1D315F]' : 'font-semibold text-gray-800'
+                              isDark
+                                ? isUnread
+                                  ? 'font-bold text-white'
+                                  : 'font-semibold text-slate-200'
+                                : isUnread
+                                  ? 'font-bold text-[#1D315F]'
+                                  : 'font-semibold text-slate-800'
                             }`}
                           >
                             {item.title}
                           </span>
-                          <span className="block text-xs text-gray-700 mt-1 leading-relaxed line-clamp-3 font-normal">
+                          <span
+                            className={`block text-xs mt-1 leading-relaxed line-clamp-3 font-normal ${
+                              isDark ? 'text-slate-300/90' : 'text-slate-700'
+                            }`}
+                          >
                             {item.body}
                           </span>
                         </button>
@@ -238,7 +360,11 @@ export default function NotificationDropdown({
                         <div className="flex items-center gap-1 shrink-0 -mt-1">
                           {isUnread && (
                             <span
-                              className="w-2 h-2 rounded-full bg-[#006A63] shrink-0"
+                              className={`w-2 h-2 rounded-full shrink-0 ${
+                                isDark
+                                  ? 'bg-teal-400 shadow-[0_0_8px_rgba(45,212,191,0.85)]'
+                                  : 'bg-[#006A63]'
+                              }`}
                               title="Belum dibaca"
                             >
                               <span className="sr-only">Belum dibaca</span>
@@ -248,13 +374,19 @@ export default function NotificationDropdown({
                             type="button"
                             disabled={deletingId === item.id}
                             onClick={() => onDeleteNotification(item.id)}
-                            className="min-h-11 min-w-11 lg:min-h-8 lg:min-w-8 inline-flex items-center justify-center text-gray-600 hover:text-red-700 disabled:opacity-40 rounded-md hover:bg-red-50 active:bg-red-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+                            className={`min-h-11 min-w-11 lg:min-h-8 lg:min-w-8 inline-flex items-center justify-center disabled:opacity-40 rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 cursor-pointer ${
+                              isDark
+                                ? 'text-slate-400 hover:text-rose-300 hover:bg-rose-400/15 active:bg-rose-400/25'
+                                : 'text-slate-500 hover:text-red-700 hover:bg-red-500/10 active:bg-red-500/20'
+                            }`}
                             title="Hapus notifikasi ini"
                             aria-label={`Hapus notifikasi ${item.title || ''}`.trim()}
                           >
                             {deletingId === item.id ? (
                               <Loader2
-                                className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none text-red-700"
+                                className={`w-3.5 h-3.5 animate-spin motion-reduce:animate-none ${
+                                  isDark ? 'text-rose-300' : 'text-red-700'
+                                }`}
                                 aria-hidden="true"
                               />
                             ) : (
@@ -265,7 +397,11 @@ export default function NotificationDropdown({
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
-                        <span className="inline-flex items-center gap-1 text-[11px] text-gray-600 font-medium">
+                        <span
+                          className={`inline-flex items-center gap-1 text-[11px] font-medium ${
+                            isDark ? 'text-slate-400' : 'text-slate-600'
+                          }`}
+                        >
                           <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
                           {formatRelativeTime(item.created_at)}
                         </span>
@@ -275,7 +411,11 @@ export default function NotificationDropdown({
                             <button
                               type="button"
                               onClick={() => onMarkAsRead(item.id)}
-                              className="min-h-11 lg:min-h-7 px-2 py-1 rounded-md text-[11px] font-semibold text-[#006A63] hover:text-[#00534D] hover:bg-teal-50 active:bg-teal-100 inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A63]"
+                              className={`min-h-11 lg:min-h-7 px-2.5 py-1 rounded-xl text-[11px] font-semibold inline-flex items-center gap-1 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 cursor-pointer ${
+                                isDark
+                                  ? 'text-teal-300 hover:text-teal-200 hover:bg-teal-400/15 active:bg-teal-400/25'
+                                  : 'text-[#006A63] hover:text-[#00534D] hover:bg-teal-500/10 active:bg-teal-500/20'
+                              }`}
                               title="Tandai sudah dibaca"
                             >
                               <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -286,7 +426,11 @@ export default function NotificationDropdown({
                             <button
                               type="button"
                               onClick={() => onSelectNotification(item)}
-                              className="min-h-11 lg:min-h-7 px-2 py-1 rounded-md text-[11px] font-semibold text-[#1D315F] hover:text-[#006A63] hover:bg-gray-100 active:bg-gray-200 inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A63]"
+                              className={`min-h-11 lg:min-h-7 px-2.5 py-1 rounded-xl text-[11px] font-semibold inline-flex items-center gap-1 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 cursor-pointer ${
+                                isDark
+                                  ? 'text-slate-200 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08]'
+                                  : 'text-[#1D315F] hover:text-[#006A63] hover:bg-slate-900/[0.06] active:bg-slate-900/[0.12]'
+                              }`}
                             >
                               <span>Buka</span>
                               <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -304,12 +448,22 @@ export default function NotificationDropdown({
       </div>
 
       {hasMore && (
-        <div className="px-4 py-2 bg-gray-50 border-t border-gray-200 text-center">
+        <div
+          className={`px-4 py-2.5 border-t text-center ${
+            isDark
+              ? 'bg-white/[0.03] border-white/[0.1]'
+              : 'bg-white/40 border-slate-900/[0.08]'
+          }`}
+        >
           <button
             type="button"
             onClick={onLoadMore}
             disabled={loadingMore}
-            className="min-h-11 lg:min-h-9 w-full rounded-lg text-xs font-bold text-[#006A63] hover:text-[#00534D] hover:bg-teal-50 active:bg-teal-100 disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A63]"
+            className={`min-h-11 lg:min-h-9 w-full rounded-xl text-xs font-bold disabled:opacity-50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 cursor-pointer ${
+              isDark
+                ? 'bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-teal-300 hover:text-teal-200'
+                : 'text-[#006A63] hover:text-[#00534D] hover:bg-teal-500/10 active:bg-teal-500/20'
+            }`}
           >
             {loadingMore ? 'Memuat...' : 'Muat Lebih Banyak'}
           </button>

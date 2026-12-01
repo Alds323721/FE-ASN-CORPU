@@ -1,5 +1,40 @@
-@import url('https://fonts.googleapis.com/css2?family=Courgette&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Courgette&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://db.onlinewebfonts.com/c/97386c1d7bdb684478ab36ec4e1129c8?family=Sk-Modernist');
+@import url('https://db.onlinewebfonts.com/c/bdfb9509197f3e9d0e05e3c1ed2cbafd?family=Stretch+Pro');
 @import "tailwindcss";
+
+@font-face {
+  font-family: 'Stretch Pro';
+  src: local('Stretch Pro'), local('StretchPro'), local('StertchPro'),
+       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff2') format('woff2'),
+       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff') format('woff'),
+       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'StretchPro';
+  src: local('Stretch Pro'), local('StretchPro'), local('StertchPro'),
+       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff2') format('woff2'),
+       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff') format('woff'),
+       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'StertchPro';
+  src: local('Stretch Pro'), local('StretchPro'), local('StertchPro'),
+       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff2') format('woff2'),
+       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff') format('woff'),
+       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 @theme {
   --color-primary: #3FCDC1;
@@ -9,21 +44,71 @@
   --color-text-secondary: #6B7280;
   --color-border: #E5E7EB;
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: "Outfit", "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-heading: "Outfit", "Plus Jakarta Sans", sans-serif;
   --font-courgette: "Courgette", cursive, sans-serif;
+  --font-urbanist: "Urbanist", "Sk-Modernist", sans-serif;
+  --font-sk-modernist: "Sk-Modernist", "Urbanist", system-ui, sans-serif;
+  --font-stretch-pro: "Stretch Pro", "StretchPro", "StertchPro", "Urbanist", sans-serif;
 }
 
 .font-courgette {
   font-family: 'Courgette', cursive, sans-serif !important;
 }
 
+/* Dashboard Admin BKPSDM: Urbanist (Headings/Metrics) + Sk-Modernist (Body/Interface) */
+.admin-dashboard-container,
+.admin-dashboard-container * {
+  font-family: 'Sk-Modernist', 'Urbanist', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.admin-dashboard-container h1,
+.admin-dashboard-container h2,
+.admin-dashboard-container h3,
+.admin-dashboard-container h4,
+.admin-dashboard-container h5,
+.admin-dashboard-container h6,
+.admin-dashboard-container .font-urbanist,
+.admin-dashboard-container [class*="font-urbanist"],
+.admin-dashboard-container .font-heading,
+.admin-dashboard-container .metric-value,
+.admin-dashboard-container .stat-number,
+.admin-dashboard-container th {
+  font-family: 'Urbanist', 'Sk-Modernist', system-ui, -apple-system, sans-serif !important;
+  letter-spacing: -0.015em;
+}
+
+.admin-dashboard-container .font-sk-modernist,
+.admin-dashboard-container p,
+.admin-dashboard-container span,
+.admin-dashboard-container td,
+.admin-dashboard-container input {
+  font-family: 'Sk-Modernist', 'Urbanist', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.admin-dashboard-container .font-stretch-pro,
+.admin-dashboard-container [class*="font-stretch-pro"],
+.font-stretch-pro {
+  font-family: 'Stretch Pro', 'StretchPro', 'StertchPro', 'Urbanist', sans-serif !important;
+  letter-spacing: 0.04em !important;
+}
+
 @layer base {
-  *:not(.font-courgette):not([class*="font-courgette"]) {
-    font-family: "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  html {
+    font-family: "Outfit", "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
   body {
-    @apply bg-white text-text-primary font-semibold;
+    @apply bg-white text-text-primary font-normal antialiased;
+    font-family: "Outfit", "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  *:not(.font-courgette):not([class*="font-courgette"]):not(.admin-dashboard-container):not(.admin-dashboard-container *) {
+    font-family: "Outfit", "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   }
 
   h1,
@@ -32,7 +117,9 @@
   h4,
   h5,
   h6 {
-    @apply text-secondary font-semibold;
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    letter-spacing: -0.025em;
   }
 
   button:not(:disabled),
@@ -679,5 +766,316 @@
   .animate-dash-flow,
   .animate-dash-flow-reverse {
     animation: none !important;
+  }
+}
+
+/* Apple iOS-inspired Dark Glassmorphism Modal Utilities */
+.ios-glass-modal {
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.56) 0%, rgba(15, 23, 42, 0.68) 100%);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 30px 70px -15px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.ios-glass-modal,
+.ios-glass-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.ios-glass-modal::-webkit-scrollbar,
+.ios-glass-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.ios-glass-modal::-webkit-scrollbar-track,
+.ios-glass-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 14px 0;
+}
+
+.ios-glass-modal::-webkit-scrollbar-thumb,
+.ios-glass-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+
+.ios-glass-modal::-webkit-scrollbar-thumb:hover,
+.ios-glass-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+/* Apple iOS-inspired Light Glassmorphism Modal & Scrollbar Utilities */
+.ios-glass-modal-light {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 250, 252, 0.9) 100%);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 24px 60px -16px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.ios-glass-scroll-light {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.18) transparent;
+}
+
+.ios-glass-scroll-light::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.ios-glass-scroll-light::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 12px 0;
+}
+
+.ios-glass-scroll-light::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 9999px;
+}
+
+.ios-glass-scroll-light::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+/* Apple iOS Dark Glassmorphism for SweetAlert2 Modals & Toasts inside Admin BKPSDM */
+body:has(.admin-dashboard-container) .swal2-container:not(.system-swal-container),
+.admin-swal-container.swal2-container,
+.admin-swal-toast-container.swal2-container {
+  --swal2-background: transparent;
+  --swal2-backdrop: transparent;
+}
+
+body:has(.admin-dashboard-container) .swal2-container:not(.system-swal-container)::backdrop,
+.admin-swal-container.swal2-container::backdrop,
+.admin-swal-toast-container.swal2-container::backdrop {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-container:not(.system-swal-container):not(.swal2-backdrop-hide):has(> .swal2-popup:not(.swal2-toast)),
+.admin-swal-container.swal2-container:not(.swal2-backdrop-hide):has(> .swal2-popup:not(.swal2-toast)) {
+  background: rgba(2, 6, 23, 0.55) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-container:not(.system-swal-container):has(> .swal2-toast),
+body:has(.admin-dashboard-container) .swal2-container:not(.system-swal-container).swal2-backdrop-hide,
+.admin-swal-toast-container.swal2-container {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  height: auto !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup):not(.swal2-toast),
+.admin-swal-popup.swal2-popup {
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.62) 0%, rgba(15, 23, 42, 0.74) 100%) !important;
+  backdrop-filter: blur(28px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 28px !important;
+  box-shadow:
+    0 30px 70px -15px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22) !important;
+  color: #f1f5f9 !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup.swal2-toast:not(.system-swal-toast),
+.admin-swal-toast.swal2-popup.swal2-toast {
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.74) 0%, rgba(15, 23, 42, 0.84) 100%) !important;
+  backdrop-filter: blur(24px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 20px 45px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
+  color: #f8fafc !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-success-circular-line-left,
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-success-circular-line-right,
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-success-fix,
+.admin-swal-popup .swal2-success-circular-line-left,
+.admin-swal-popup .swal2-success-circular-line-right,
+.admin-swal-popup .swal2-success-fix,
+.admin-swal-toast .swal2-success-circular-line-left,
+.admin-swal-toast .swal2-success-circular-line-right,
+.admin-swal-toast .swal2-success-fix {
+  background-color: transparent !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-title,
+.admin-swal-popup .swal2-title,
+.admin-swal-toast .swal2-title {
+  color: #ffffff !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-html-container,
+.admin-swal-popup .swal2-html-container,
+.admin-swal-toast .swal2-html-container {
+  color: #cbd5e1 !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-input,
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-textarea,
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-select,
+.admin-swal-popup .swal2-input,
+.admin-swal-popup .swal2-textarea,
+.admin-swal-popup .swal2-select {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  color: #f8fafc !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-input-label,
+.admin-swal-popup .swal2-input-label {
+  color: #cbd5e1 !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-close,
+.admin-swal-popup .swal2-close {
+  color: #cbd5e1 !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-close:hover,
+.admin-swal-popup .swal2-close:hover {
+  color: #ffffff !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-confirm,
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-cancel,
+.admin-swal-confirm,
+.admin-swal-confirm-danger,
+.admin-swal-cancel {
+  border-radius: 14px !important;
+  font-weight: 700 !important;
+  font-size: 0.875rem !important;
+  padding: 0.625rem 1.25rem !important;
+  margin: 0.25rem !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-confirm,
+.admin-swal-confirm {
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.92), rgba(20, 184, 166, 0.92)) !important;
+  color: #020617 !important;
+  border: 1px solid rgba(94, 234, 212, 0.45) !important;
+  box-shadow:
+    0 8px 22px rgba(20, 184, 166, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+.admin-swal-confirm-danger {
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.92), rgba(225, 29, 72, 0.92)) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(253, 164, 175, 0.35) !important;
+  box-shadow:
+    0 8px 22px rgba(244, 63, 94, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-cancel,
+.admin-swal-cancel {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-cancel:hover,
+.admin-swal-cancel:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+}
+
+body:has(.admin-dashboard-container) .swal2-popup.swal2-toast:not(.system-swal-toast) .swal2-timer-progress-bar,
+.admin-swal-toast .swal2-timer-progress-bar {
+  background: rgba(45, 212, 191, 0.85) !important;
+}
+
+/* Admin BKPSDM Page Switch Component Motion & Snappy Skeleton Pulse */
+@keyframes adminComponentEnter {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes adminHeaderEnter {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes adminReducedFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes adminSkeletonPulse {
+  0%, 100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.admin-motion-enter {
+  animation: adminComponentEnter 300ms cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) backwards;
+}
+
+.admin-motion-header {
+  animation: adminHeaderEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.admin-motion-tab {
+  animation: adminComponentEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.admin-skeleton-shell {
+  animation: adminReducedFade 100ms ease-out backwards;
+}
+
+.admin-skeleton-pulse {
+  animation: adminSkeletonPulse 0.85s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-motion-enter,
+  .admin-motion-header,
+  .admin-motion-tab,
+  .admin-skeleton-shell {
+    animation: adminReducedFade 120ms ease-out backwards;
+  }
+
+  .admin-skeleton-pulse {
+    animation-duration: 2.2s;
   }
 }

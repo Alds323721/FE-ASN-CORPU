@@ -2,7 +2,16 @@ import { useState, useRef, useEffect } from 'react';
 import { LogOut, X, Lock, Eye, EyeOff, ArrowLeftRight, Check, Shield } from 'lucide-react';
 import api from '../api/axios';
 import userImg from '../assets/user.png';
-import { logout, getUser, getUserRoles, getActiveRole, setActiveRole, canSwitchRole } from '../utils/auth';
+import {
+  logout,
+  getUser,
+  getUserRoles,
+  getActiveRole,
+  setActiveRole,
+  canSwitchRole,
+  getRoleLabel,
+  getRoleAwareDisplayName,
+} from '../utils/auth';
 import { useLanguage } from '../context/LanguageContext';
 import { PasswordRequirementsList, validatePasswordStrict } from './PasswordRequirements';
 import NotificationBell from './NotificationBell';
@@ -19,7 +28,8 @@ const ProfileDropdown = ({ onLogout, onNavigate }) => {
    const user = getUser() || {};
    const userRoles = getUserRoles();
    const hasMultipleRoles = canSwitchRole();
-   const currentActiveRole = getActiveRole();
+   const currentActiveRole = getActiveRole() || user?.active_role || user?.peran || 'peserta';
+   const displayName = getRoleAwareDisplayName(currentActiveRole, user?.nama_lengkap);
    const avatarUrl = user?.foto_profil_url || user?.avatar || userImg;
 
    const roleLabels = {
@@ -115,15 +125,15 @@ const ProfileDropdown = ({ onLogout, onNavigate }) => {
           <div className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
             <div className="px-4 py-3 border-b border-gray-100">
               <p className="text-sm font-bold text-[#1D315F] truncate">
-                {user.nama_lengkap || JSON.parse(localStorage.getItem('user') || '{}').nama_lengkap || 'Budi Santoso'}
+                {displayName}
               </p>
               <p className="text-xs text-gray-500">
-                NIP: {user.nip || JSON.parse(localStorage.getItem('user') || '{}').nip || '-'}
+                NIP: {user.nip || '-'}
               </p>
               <div className="mt-2">
                 <span className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full border ${roleLabels[currentActiveRole]?.badge || 'bg-gray-100 text-gray-700 border-gray-200'}`}>
                   <Shield className="w-3 h-3" />
-                  Peran: {roleLabels[currentActiveRole]?.label || currentActiveRole}
+                  Peran: {roleLabels[currentActiveRole]?.label || getRoleLabel(currentActiveRole)}
                 </span>
               </div>
             </div>

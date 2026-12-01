@@ -18,7 +18,7 @@ import {
 } from '../services/pushNotificationService';
 import { isAuthenticated } from '../utils/auth';
 
-export default function NotificationBell({ onNavigate }) {
+export default function NotificationBell({ onNavigate, isDark = false }) {
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -404,7 +404,11 @@ export default function NotificationBell({ onNavigate }) {
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         aria-controls={isOpen ? dropdownId : undefined}
-        className="relative min-h-11 min-w-11 inline-flex items-center justify-center p-2.5 text-gray-700 hover:text-[#006A63] hover:bg-gray-100 active:bg-gray-200 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A63] focus-visible:ring-offset-2 cursor-pointer"
+        className={`relative min-h-11 min-w-11 inline-flex items-center justify-center p-2.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A63] focus-visible:ring-offset-2 cursor-pointer ${
+          isDark
+            ? 'text-slate-200 hover:text-teal-300 hover:bg-white/10 active:bg-white/15'
+            : 'text-gray-700 hover:text-[#006A63] hover:bg-gray-100 active:bg-gray-200'
+        }`}
         title="Notifikasi"
         aria-label={unreadCount > 0 ? `Notifikasi (${unreadCount} belum dibaca)` : 'Notifikasi'}
       >
@@ -412,7 +416,9 @@ export default function NotificationBell({ onNavigate }) {
         {unreadCount > 0 && (
           <span
             aria-hidden="true"
-            className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white"
+            className={`absolute top-1 right-1 min-w-[18px] h-[18px] px-1 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 ${
+              isDark ? 'border-slate-900/90' : 'border-white'
+            }`}
           >
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
@@ -422,6 +428,7 @@ export default function NotificationBell({ onNavigate }) {
       {isOpen && (
         <NotificationDropdown
           id={dropdownId}
+          isDark={isDark}
           notifications={notifications}
           unreadCount={unreadCount}
           loading={loading}

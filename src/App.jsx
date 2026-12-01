@@ -15,6 +15,7 @@ import Certificates from './pages/Certificates'
 import PublicCertificateVerification from './pages/PublicCertificateVerification'
 import LoadingSkeleton from './components/LoadingSkeleton'
 import AdminLoadingSkeleton from './components/AdminLoadingSkeleton'
+import CourseReviewSkeleton from './components/CourseReviewSkeleton'
 import AdminDashboard from './Admin-BKPSDM/AdminDashboard'
 import UserManagement from './Admin-BKPSDM/UserManagement'
 import CommunityManagement from './Admin-BKPSDM/CommunityManagement'
@@ -237,7 +238,7 @@ function App() {
 
     const timer = setTimeout(() => {
       setIsLoading(false)
-    }, 100)
+    }, 40)
 
     // Logika Keamanan: Cegah tombol Back browser kembali ke halaman login saat sudah login
     const handlePopState = (event) => {
@@ -455,7 +456,10 @@ function App() {
     if (currentRoute === 'admin-komunitas' || currentRoute === 'pelatihan-saya' || currentRoute === 'laporan-progress' || currentRoute === 'katalog-kursus' || currentRoute === 'detail-kursus' || currentRoute === 'bank-soal' || currentRoute === 'pusat-bantuan') {
       return <AdminKomunitasSkeleton />
     }
-    if (currentRoute === 'admin' || currentRoute === 'user-management' || currentRoute === 'community-management' || currentRoute === 'category-management' || currentRoute === 'course-validation' || currentRoute === 'course-review' || currentRoute === 'monitoring-reports') {
+    if (currentRoute === 'course-review') {
+      return <CourseReviewSkeleton />
+    }
+    if (currentRoute === 'admin' || currentRoute === 'user-management' || currentRoute === 'community-management' || currentRoute === 'category-management' || currentRoute === 'course-validation' || currentRoute === 'monitoring-reports' || currentRoute === 'faq-management') {
       return <AdminLoadingSkeleton />
     }
     return <LoadingSkeleton />
