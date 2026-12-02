@@ -57,7 +57,7 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
       showCancelButton: true,
       confirmButtonText: 'Ya, Setujui Akses',
       cancelButtonText: 'Batal',
-      confirmButtonColor: '#0F766E',
+      confirmButtonColor: '#1D4ED8',
       cancelButtonColor: '#6B7280'
     });
 
@@ -154,7 +154,7 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
       showCancelButton: true,
       confirmButtonText: `Ya, Setujui Semua (${pendingCount})`,
       cancelButtonText: 'Batal',
-      confirmButtonColor: '#0F766E',
+      confirmButtonColor: '#1D4ED8',
       cancelButtonColor: '#6B7280'
     });
 
@@ -185,23 +185,23 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
   };
 
   return (
-    <section className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+    <section className="ui-clean-card overflow-hidden">
       {/* Header */}
-      <div className="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="px-6 py-4 border-b border-slate-200/70 bg-white/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-teal-50 text-[#0F766E] border border-teal-200/60 flex items-center justify-center shrink-0">
-            <UserCheck className="w-5 h-5" />
+          <div className="w-9 h-9 rounded-[12px] bg-blue-50/90 text-[#1D4ED8] border border-blue-200/80 flex items-center justify-center shrink-0">
+            <UserCheck className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="font-bold text-gray-900 text-base">Permintaan Akses Peserta</h2>
+              <h2 className="font-bold text-[#1E293B] text-base">Permintaan Akses Peserta</h2>
               {counts.menunggu > 0 && (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 animate-pulse">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
                   {counts.menunggu} Menunggu
                 </span>
               )}
             </div>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-[#475569]">
               {course.butuh_persetujuan 
                 ? 'Validasi dan berikan izin bagi peserta sebelum mereka dapat mempelajari materi kursus ini.'
                 : 'Kursus ini saat ini berstatus terbuka langsung. Anda dapat mengubahnya ke mode Request Akses pada Informasi Dasar.'}
@@ -214,9 +214,9 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
             <button
               onClick={handleApproveAll}
               disabled={loading}
-              className="px-3.5 py-1.5 bg-[#0F766E] hover:bg-teal-800 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white rounded-[10px] text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
             >
-              <CheckCheck className="w-3.5 h-3.5" />
+              <CheckCheck className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Setujui Semua ({counts.menunggu})</span>
             </button>
           )}
@@ -224,9 +224,9 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
             onClick={fetchRequests}
             disabled={loading}
             title="Muat Ulang"
-            className="p-2 border border-gray-200 hover:bg-gray-50 text-gray-600 rounded-lg text-xs transition-colors cursor-pointer"
+            className="p-2 bg-white/80 border border-slate-200/90 hover:bg-white text-[#475569] rounded-[10px] text-xs transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -234,9 +234,9 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
       <div className="p-6 space-y-5">
         {/* Notice jika kursus tidak butuh persetujuan */}
         {!course.butuh_persetujuan && (
-          <div className="bg-blue-50/70 border border-blue-200 rounded-xl p-4 flex items-start gap-3">
-            <Lock className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-            <div className="text-xs text-blue-900 leading-relaxed">
+          <div className="bg-blue-50/75 border border-blue-200/90 rounded-[14px] p-4 flex items-start gap-3">
+            <Lock className="w-5 h-5 text-[#1D4ED8] shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="text-xs text-blue-950 leading-relaxed">
               <b>Informasi:</b> Kursus ini saat ini diatur dalam mode <b>Terbuka Langsung</b>. Semua peserta di komunitas dapat mendaftar dan langsung mengakses materi.
               Jika Anda ingin peserta harus meminta persetujuan terlebih dahulu, aktifkan opsi <i>"Perlu Permintaan Akses"</i> di bagian <b>Informasi Dasar Kursus</b> di atas.
             </div>
@@ -246,7 +246,7 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
         {/* Filter Bar */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
           {/* Tabs */}
-          <div className="flex items-center gap-1 bg-gray-100 p-1 rounded-lg self-start">
+          <div className="flex flex-wrap items-center gap-1 bg-white/60 border border-slate-200/80 p-1 rounded-[12px] self-start">
             {[
               { id: 'menunggu', label: 'Menunggu', count: counts.menunggu },
               { id: 'disetujui', label: 'Disetujui', count: counts.disetujui },
@@ -256,15 +256,15 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
               <button
                 key={tab.id}
                 onClick={() => setStatusFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-[9px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                   statusFilter === tab.id
-                    ? 'bg-white text-gray-900 shadow-2xs font-bold'
-                    : 'text-gray-600 hover:text-gray-900'
+                    ? 'bg-white text-[#1E293B] shadow-2xs font-bold'
+                    : 'text-[#475569] hover:text-[#1E293B]'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                  statusFilter === tab.id ? 'bg-teal-100 text-teal-800' : 'bg-gray-200 text-gray-700'
+                  statusFilter === tab.id ? 'bg-blue-100 text-[#1D4ED8]' : 'bg-slate-200/80 text-[#475569]'
                 }`}>
                   {tab.count}
                 </span>
@@ -274,34 +274,34 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
 
           {/* Search Input */}
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#475569] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Cari nama atau NIP peserta..."
-              className="w-full pl-9 pr-3 py-1.5 bg-gray-50 border border-gray-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
+              className="w-full pl-9 pr-3 py-1.5 bg-white/80 border border-slate-200/90 rounded-[10px] text-xs text-[#1E293B] placeholder-[#475569] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8]"
             />
           </div>
         </div>
 
         {/* Requests List */}
         {loading && requests.length === 0 ? (
-          <div className="py-12 flex flex-col items-center justify-center text-gray-400 space-y-2">
-            <RefreshCw className="w-6 h-6 animate-spin text-teal-600" />
+          <div className="py-12 flex flex-col items-center justify-center text-[#475569] space-y-2">
+            <RefreshCw className="w-6 h-6 animate-spin text-[#1D4ED8]" aria-hidden="true" />
             <span className="text-xs">Memuat daftar permohonan akses...</span>
           </div>
         ) : requests.length === 0 ? (
-          <div className="py-12 border-2 border-dashed border-gray-100 rounded-xl flex flex-col items-center justify-center text-center p-6">
-            <div className="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 mb-3">
-              <UserCheck className="w-6 h-6 text-gray-300" />
+          <div className="ui-glass-subcard py-12 border-2 border-dashed border-slate-300/70 rounded-[14px] flex flex-col items-center justify-center text-center p-6">
+            <div className="w-12 h-12 rounded-full bg-white/85 flex items-center justify-center text-[#475569] mb-3">
+              <UserCheck className="w-6 h-6 text-[#475569]" aria-hidden="true" />
             </div>
-            <h4 className="text-sm font-bold text-gray-800 mb-1">
+            <h4 className="text-sm font-bold text-[#1E293B] mb-1">
               {statusFilter === 'menunggu' 
                 ? 'Tidak Ada Permintaan yang Menunggu' 
                 : 'Belum Ada Permintaan Akses'}
             </h4>
-            <p className="text-xs text-gray-500 max-w-sm">
+            <p className="text-xs text-[#475569] max-w-sm">
               {statusFilter === 'menunggu'
                 ? 'Seluruh permohonan akses peserta pada kursus ini telah divalidasi.'
                 : 'Belum ada peserta yang mengajukan permohonan akses dengan filter yang dipilih.'}
@@ -318,50 +318,50 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
               return (
                 <div
                   key={req.pendaftaran_id}
-                  className={`p-4 rounded-xl border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+                  className={`ui-glass-subcard p-4 rounded-[14px] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
                     isPending 
-                      ? 'bg-amber-50/30 border-amber-200 hover:border-amber-300' 
+                      ? 'bg-amber-50/45 border-amber-200/90 hover:border-amber-300' 
                       : isRejected
-                        ? 'bg-red-50/20 border-red-200/80 hover:border-red-300'
-                        : 'bg-white border-gray-200 hover:border-teal-200'
+                        ? 'bg-red-50/35 border-red-200/80 hover:border-red-300'
+                        : 'hover:bg-white/80 hover:border-blue-200'
                   }`}
                 >
                   {/* Left: User Info */}
                   <div className="flex items-start gap-3.5 flex-1 min-w-0">
                     <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0 shadow-2xs ${
-                      isPending ? 'bg-amber-100 text-amber-800' :
-                      isApproved ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'
+                      isPending ? 'bg-amber-100 text-amber-900' :
+                      isApproved ? 'bg-emerald-100 text-emerald-900' : 'bg-red-100 text-red-900'
                     }`}>
                       {(p.nama_lengkap || 'U').charAt(0).toUpperCase()}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <h4 className="text-sm font-bold text-gray-900 leading-tight">
+                        <h4 className="text-sm font-bold text-[#1E293B] leading-tight">
                           {p.nama_lengkap || 'Peserta'}
                         </h4>
                         <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                          isPending ? 'bg-amber-100 text-amber-800 border border-amber-200' :
-                          isApproved ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' :
-                          'bg-red-100 text-red-800 border border-red-200'
+                          isPending ? 'bg-amber-100 text-amber-900 border border-amber-200' :
+                          isApproved ? 'bg-emerald-100 text-emerald-900 border border-emerald-200' :
+                          'bg-red-100 text-red-900 border border-red-200'
                         }`}>
                           {isPending ? 'Menunggu Persetujuan' : isApproved ? 'Disetujui' : 'Ditolak'}
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
-                        <span>NIP: <b className="text-gray-700">{p.nip || '-'}</b></span>
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#475569]">
+                        <span>NIP: <b className="text-[#1E293B]">{p.nip || '-'}</b></span>
                         {p.unit_kerja && (
                           <span className="truncate max-w-xs" title={p.unit_kerja}>
-                            Unit: <span className="text-gray-700">{p.unit_kerja}</span>
+                            Unit: <span className="text-[#1E293B]">{p.unit_kerja}</span>
                           </span>
                         )}
                         {p.jabatan && (
                           <span className="truncate max-w-xs" title={p.jabatan}>
-                            Jabatan: <span className="text-gray-700">{p.jabatan}</span>
+                            Jabatan: <span className="text-[#1E293B]">{p.jabatan}</span>
                           </span>
                         )}
-                        <span className="flex items-center gap-1 text-gray-400">
-                          <Clock className="w-3 h-3" />
+                        <span className="flex items-center gap-1 text-[#475569]">
+                          <Clock className="w-3 h-3" aria-hidden="true" />
                           {req.terdaftar_pada ? new Date(req.terdaftar_pada).toLocaleDateString('id-ID', {
                             day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
                           }) : '-'}
@@ -370,10 +370,10 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
 
                       {/* Catatan Request dari Peserta */}
                       {req.catatan_request && (
-                        <div className="mt-2 text-xs bg-gray-50 p-2.5 rounded-lg border border-gray-200/80 text-gray-700 flex items-start gap-2">
-                          <MessageSquare className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
+                        <div className="mt-2 text-xs bg-white/75 p-2.5 rounded-[10px] border border-white/90 text-[#1E293B] flex items-start gap-2">
+                          <MessageSquare className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0 mt-0.5" aria-hidden="true" />
                           <div>
-                            <span className="font-semibold text-gray-800">Alasan/Catatan Peserta: </span>
+                            <span className="font-semibold text-[#1E293B]">Alasan/Catatan Peserta: </span>
                             <span>{req.catatan_request}</span>
                           </div>
                         </div>
@@ -381,8 +381,8 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
 
                       {/* Catatan Penolakan / Info Persetujuan */}
                       {isRejected && req.catatan_persetujuan && (
-                        <div className="mt-2 text-xs bg-red-50 p-2.5 rounded-lg border border-red-200 text-red-800 flex items-start gap-2">
-                          <AlertCircle className="w-3.5 h-3.5 text-red-600 shrink-0 mt-0.5" />
+                        <div className="mt-2 text-xs bg-red-50/85 p-2.5 rounded-[10px] border border-red-200 text-red-900 flex items-start gap-2">
+                          <AlertCircle className="w-3.5 h-3.5 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
                           <div>
                             <span className="font-semibold">Alasan Penolakan: </span>
                             <span>{req.catatan_persetujuan}</span>
@@ -391,8 +391,8 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
                       )}
 
                       {isApproved && req.disetujui_oleh && (
-                        <p className="mt-1 text-[11px] text-gray-400">
-                          Disetujui oleh: <span className="text-gray-600 font-medium">{req.disetujui_oleh.nama_lengkap}</span>
+                        <p className="mt-1 text-[11px] text-[#475569]">
+                          Disetujui oleh: <span className="text-[#1E293B] font-medium">{req.disetujui_oleh.nama_lengkap}</span>
                           {req.disetujui_pada && (
                             <> pada {new Date(req.disetujui_pada).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</>
                           )}
@@ -409,17 +409,17 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
                           <button
                             onClick={() => handleReject(req)}
                             disabled={processingId === req.pendaftaran_id}
-                            className="px-3 py-1.5 border border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                            className="px-3 py-1.5 bg-white/80 border border-red-200 text-red-700 hover:bg-red-50 hover:border-red-300 rounded-[10px] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                           >
-                            <X className="w-3.5 h-3.5" />
+                            <X className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Tolak</span>
                           </button>
                           <button
                             onClick={() => handleApprove(req)}
                             disabled={processingId === req.pendaftaran_id}
-                            className="px-3.5 py-1.5 bg-[#0F766E] hover:bg-teal-800 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                            className="px-3.5 py-1.5 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white rounded-[10px] text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
                           >
-                            <Check className="w-3.5 h-3.5" />
+                            <Check className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Setujui Akses</span>
                           </button>
                         </>
@@ -429,9 +429,9 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
                         <button
                           onClick={() => handleApprove(req)}
                           disabled={processingId === req.pendaftaran_id}
-                          className="px-3 py-1.5 border border-teal-200 text-[#0F766E] hover:bg-teal-50 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="px-3 py-1.5 bg-white/80 border border-blue-200 text-[#1D4ED8] hover:bg-blue-50 rounded-[10px] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
-                          <UserCheck className="w-3.5 h-3.5" />
+                          <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Ubah Jadi Disetujui</span>
                         </button>
                       )}
@@ -440,7 +440,7 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
                         <button
                           onClick={() => handleReject(req)}
                           disabled={processingId === req.pendaftaran_id}
-                          className="px-2.5 py-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded text-xs transition-colors cursor-pointer"
+                          className="px-2.5 py-1 text-[#475569] hover:text-red-700 hover:bg-red-50 rounded text-xs transition-colors cursor-pointer"
                           title="Cabut hak akses peserta ini"
                         >
                           Cabut Akses

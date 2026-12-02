@@ -1,91 +1,169 @@
 import React from 'react';
+import adminKomunitasBg from '../assets/admin-komunitas-bg.webp';
 
-const AdminKomunitasSkeleton = () => {
+const AdminKomunitasSkeleton = ({ variant = 'dashboard' }) => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1a1d24] via-[#14161c] to-[#101217] flex font-sans relative overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="fixed -top-24 left-1/4 w-[42rem] h-[42rem] bg-gradient-to-br from-amber-500/20 via-orange-500/10 to-transparent rounded-full blur-[140px] pointer-events-none -z-10" />
-      <div className="fixed -bottom-16 left-1/3 w-[36rem] h-[36rem] bg-teal-500/[0.14] rounded-full blur-[180px] pointer-events-none -z-10" />
+    <div className="admin-komunitas-shell min-h-dvh bg-gradient-to-br from-[#F3F5F9] via-[#EAEFF7] to-[#F3F5F9] relative p-2 sm:p-4 lg:p-6 flex flex-col">
+      <img
+        src={adminKomunitasBg}
+        alt=""
+        aria-hidden="true"
+        width={1024}
+        height={571}
+        className="fixed inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-0"
+      />
+      <div aria-hidden="true" className="fixed inset-0 bg-[#F3F5F9]/25 pointer-events-none z-0" />
 
-      {/* Sidebar Skeleton (Floating dock) */}
-      <div className="hidden lg:flex w-20 lg:my-3 lg:ml-4 backdrop-blur-3xl bg-[#1c2029]/90 border border-white/20 h-[calc(100vh-1.5rem)] rounded-3xl fixed left-0 top-0 flex-col z-50 p-3 items-center">
-        <div className="w-11 h-11 rounded-2xl bg-white/15 animate-pulse shrink-0 mb-6" />
-        <div className="flex-1 space-y-4 w-full flex flex-col items-center">
-          {[...Array(5)].map((_, i) => (
-            <div key={i} className="w-11 h-11 rounded-2xl bg-white/10 animate-pulse" />
-          ))}
-        </div>
-        <div className="w-11 h-11 rounded-2xl bg-white/10 animate-pulse mt-auto" />
-      </div>
-
-      {/* Main Content Skeleton */}
-      <div className="flex-1 lg:ml-28 flex flex-col min-h-screen w-full overflow-hidden">
-        {/* Header Skeleton */}
-        <div className="h-16 backdrop-blur-3xl bg-white/[0.04] border-b border-white/15 flex items-center justify-between px-4 lg:px-8 sticky top-0 z-10">
-          <div className="w-40 sm:w-72 md:w-96 h-9 bg-white/10 rounded-full animate-pulse border border-white/15" />
-          <div className="w-9 h-9 rounded-full bg-white/15 animate-pulse" />
-        </div>
-
-        {/* Dashboard Content Skeleton */}
-        <div className="flex-1 p-4 sm:p-6 lg:p-8 w-full max-w-7xl mx-auto space-y-8">
-          {/* Hero Banner Skeleton */}
-          <div className="h-36 backdrop-blur-3xl bg-white/[0.08] border border-white/20 rounded-3xl p-6 flex flex-col justify-center space-y-3 animate-pulse">
-            <div className="h-4 bg-teal-500/25 rounded-full w-32" />
-            <div className="h-7 bg-white/20 rounded-2xl w-72" />
-            <div className="h-4 bg-white/10 rounded w-96 max-w-full" />
-          </div>
-          
-          {/* Stat Cards Skeleton */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="backdrop-blur-3xl bg-white/[0.08] p-6 rounded-3xl border border-white/20 flex flex-col justify-between h-40 animate-pulse">
-                <div className="flex justify-between items-start">
-                  <div className="h-3.5 bg-white/15 rounded w-24" />
-                  <div className="w-9 h-9 rounded-2xl bg-white/15" />
-                </div>
-                <div>
-                  <div className="h-8 bg-white/25 rounded-xl w-24 mb-2" />
-                  <div className="h-3 bg-white/15 rounded w-32" />
-                </div>
-              </div>
+      <div className="app-glass-shell relative z-10 w-full max-w-[1440px] mx-auto flex-1 flex flex-col lg:flex-row overflow-hidden">
+        {/* Compact Closed Sidebar Skeleton (matches default collapsed state) */}
+        <div className="hidden lg:flex w-20 border-r border-slate-200/70 flex-col items-center py-4 px-2.5 space-y-5 shrink-0">
+          <div className="w-14 h-9 rounded-[12px] bg-white/85 border border-[#F1F5F9] animate-pulse shrink-0" />
+          <div className="space-y-2 flex-1 w-full flex flex-col items-center pt-2">
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="w-11 h-11 rounded-[12px] bg-white/70 animate-pulse" />
             ))}
           </div>
+          <div className="space-y-2 w-full flex flex-col items-center">
+            <div className="w-11 h-11 rounded-[12px] bg-blue-100/75 animate-pulse" />
+            <div className="w-11 h-11 rounded-[12px] bg-white/70 animate-pulse" />
+          </div>
+        </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Chart Skeleton */}
-            <div className="backdrop-blur-3xl bg-white/[0.08] p-6 rounded-3xl border border-white/20 lg:col-span-2 h-80 animate-pulse flex flex-col justify-between">
-              <div className="flex justify-between items-center mb-6">
-                <div className="h-5 bg-white/20 rounded w-48" />
-                <div className="h-6 bg-white/15 rounded-full w-28" />
-              </div>
-              <div className="flex-1 bg-white/[0.04] rounded-2xl border border-white/10" />
+        {/* Main Content Skeleton */}
+        <div className="flex-1 min-w-0 flex flex-col">
+          {/* Header Skeleton */}
+          <div className="h-[68px] border-b border-slate-200/70 flex items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div className="w-48 sm:w-80 h-10 bg-white rounded-[12px] border border-[#E2E8F0] animate-pulse" />
+            <div className="flex items-center gap-2">
+              <div className="w-10 h-10 rounded-full bg-white/80 animate-pulse" />
+              <div className="w-9 h-9 rounded-full bg-white/80 animate-pulse" />
             </div>
+          </div>
 
-            {/* Recent Activity Skeleton */}
-            <div className="backdrop-blur-3xl bg-white/[0.08] p-6 rounded-3xl border border-white/20 h-80 animate-pulse flex flex-col justify-between">
-              <div className="h-5 bg-white/20 rounded w-40 mb-6" />
-              <div className="space-y-3.5 flex-1">
-                {[...Array(3)].map((_, i) => (
-                  <div key={i} className="flex gap-3.5 items-center">
-                    <div className="w-9 h-9 rounded-2xl bg-white/15 shrink-0" />
-                    <div className="space-y-1.5 flex-1">
-                      <div className="h-3.5 bg-white/20 rounded w-full" />
-                      <div className="h-3 bg-white/10 rounded w-20" />
-                    </div>
+          {variant === 'detail' ? (
+            <div className="flex-1 p-4 sm:p-6 lg:p-8" aria-busy="true" aria-label="Memuat detail kursus Admin Komunitas">
+              <div className="max-w-4xl mx-auto space-y-6">
+                {/* Back button & course heading */}
+                <div className="space-y-3">
+                  <div className="h-4 w-52 bg-slate-200/80 rounded animate-pulse" />
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="h-8 w-72 bg-slate-200/90 rounded-lg animate-pulse" />
+                    <div className="h-6 w-24 bg-emerald-100/80 rounded-[8px] animate-pulse" />
+                    <div className="h-6 w-20 bg-blue-100/80 rounded-[8px] animate-pulse" />
                   </div>
-                ))}
+                </div>
+
+                {/* Course Basic Info Skeleton */}
+                <div className="ui-clean-card overflow-hidden animate-pulse">
+                  <div className="px-6 py-4 border-b border-white/75 bg-white/45 flex justify-between items-center">
+                    <div className="h-5 w-44 bg-slate-200/85 rounded" />
+                    <div className="h-4 w-32 bg-slate-200/70 rounded" />
+                  </div>
+                  <div className="p-6 space-y-5">
+                    <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                      <div className="w-full sm:w-56 h-32 rounded-[12px] bg-white/70 border border-white/85 shrink-0" />
+                      <div className="space-y-2.5 flex-1 w-full">
+                        <div className="h-9 w-40 rounded-[10px] bg-white/80" />
+                        <div className="h-3.5 w-3/4 rounded bg-slate-200/75" />
+                      </div>
+                    </div>
+                    <div className="h-11 rounded-[12px] bg-white/75 w-full" />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div className="h-11 rounded-[12px] bg-white/75" />
+                      <div className="h-11 rounded-[12px] bg-white/75" />
+                    </div>
+                    <div className="h-24 rounded-[12px] bg-white/75 w-full" />
+                  </div>
+                </div>
+
+                {/* Syllabus Section Skeleton */}
+                <div className="ui-clean-card overflow-hidden animate-pulse">
+                  <div className="px-6 py-4 border-b border-white/75 bg-white/45 flex justify-between items-center">
+                    <div className="h-5 w-52 bg-slate-200/85 rounded" />
+                    <div className="h-9 w-32 bg-blue-100/80 rounded-[10px]" />
+                  </div>
+                  <div className="p-6 space-y-3">
+                    {[...Array(3)].map((_, idx) => (
+                      <div key={idx} className="ui-glass-subcard p-4 rounded-[14px] flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-6 h-6 rounded-full bg-blue-100/80" />
+                          <div className="h-4 w-56 bg-slate-200/80 rounded" />
+                        </div>
+                        <div className="h-6 w-20 bg-white/80 rounded" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-          
-          {/* Table Skeleton */}
-          <div className="backdrop-blur-3xl bg-white/[0.08] rounded-3xl border border-white/20 overflow-hidden h-72 animate-pulse p-6 flex flex-col justify-between">
-            <div className="flex justify-between items-center mb-6">
-              <div className="h-5 bg-white/20 rounded w-56" />
-              <div className="h-8 bg-white/15 rounded-2xl w-36" />
+          ) : (
+            <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8" aria-busy="true" aria-label="Memuat halaman Admin Komunitas">
+            {/* Heading Skeleton */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-2">
+                <div className="h-3 bg-blue-200/70 rounded w-40 animate-pulse" />
+                <div className="h-7 bg-slate-200/90 rounded-lg w-64 animate-pulse" />
+                <div className="h-4 bg-slate-200/70 rounded w-96 max-w-full animate-pulse" />
+              </div>
+              <div className="flex gap-2">
+                <div className="h-11 w-36 bg-blue-200/70 rounded-[12px] animate-pulse" />
+                <div className="h-11 w-11 bg-white rounded-[12px] animate-pulse" />
+              </div>
             </div>
-            <div className="flex-1 bg-white/[0.04] rounded-2xl border border-white/10" />
+
+            {/* Stat Cards Skeleton */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="ui-clean-card p-5 h-36 flex flex-col justify-between animate-pulse">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-[#EFF6FF]" />
+                    <div className="h-3 bg-slate-200 rounded w-24" />
+                  </div>
+                  <div className="space-y-2">
+                    <div className="h-7 bg-slate-200 rounded w-20" />
+                    <div className="h-3 bg-slate-100 rounded w-32" />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Chart & Activity Skeleton */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+              <div className="ui-clean-card p-6 lg:col-span-2 h-80 flex flex-col justify-between animate-pulse">
+                <div className="flex justify-between items-center">
+                  <div className="h-5 bg-slate-200 rounded w-48" />
+                  <div className="h-6 bg-[#EFF6FF] rounded-lg w-28" />
+                </div>
+                <div className="flex-1 mt-5 bg-[#F8FAFC] rounded-[14px]" />
+              </div>
+
+              <div className="ui-clean-card p-6 h-80 flex flex-col justify-between animate-pulse">
+                <div className="h-5 bg-slate-200 rounded w-40" />
+                <div className="space-y-3 flex-1 mt-4">
+                  {[...Array(3)].map((_, i) => (
+                    <div key={i} className="flex gap-3 items-center p-2.5 rounded-[12px] bg-[#F8FAFC]">
+                      <div className="w-9 h-9 rounded-full bg-[#EFF6FF] shrink-0" />
+                      <div className="space-y-1.5 flex-1">
+                        <div className="h-3 bg-slate-200 rounded w-full" />
+                        <div className="h-2.5 bg-slate-100 rounded w-20" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="h-10 bg-[#F4F6FA] rounded-[12px]" />
+              </div>
+            </div>
+
+            {/* Table Skeleton */}
+            <div className="ui-clean-card p-6 h-64 flex flex-col justify-between animate-pulse">
+              <div className="flex justify-between items-center">
+                <div className="h-5 bg-slate-200 rounded w-56" />
+                <div className="h-9 bg-[#F4F6FA] rounded-[12px] w-36" />
+              </div>
+              <div className="flex-1 mt-4 bg-[#F8FAFC] rounded-[14px]" />
+            </div>
           </div>
+          )}
         </div>
       </div>
     </div>

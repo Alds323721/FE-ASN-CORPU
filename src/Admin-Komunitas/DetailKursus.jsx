@@ -11,15 +11,14 @@ import {
   PlayCircle, Edit, Filter, ChevronLeft, ChevronRight, MoreHorizontal, Clock,
   BarChart2, Book, HelpCircle, GraduationCap, HeadphonesIcon,
   ArrowLeft, Upload, Plus, AlertCircle, File, Eye, Trash2, Edit2, Download,
-  ExternalLink, Video, Check, Image as ImageIcon, Grid, Sparkles, RefreshCw,
+  ExternalLink, Video, Check, Image as ImageIcon, Grid, RefreshCw,
   Star, MessageSquare, ThumbsUp, Package
 } from 'lucide-react';
 import { generateCrosswordLayout } from '../utils/crosswordGenerator';
 import CrosswordBoard from '../components/CrosswordBoard';
 import DragDropQuiz from '../components/DragDropQuiz';
 
-import AdminKomunitasSidebar from '../components/layout/AdminKomunitasSidebar';
-import AdminKomunitasHeader from '../components/layout/AdminKomunitasHeader';
+import AdminKomunitasShell from '../components/layout/AdminKomunitasShell';
 import { validateThumbnailFile } from '../utils/imageValidation';
 
 import CourseBasicInfoCard from './DetailKursus/components/CourseBasicInfoCard';
@@ -33,7 +32,6 @@ import MaterialModal from './DetailKursus/modals/MaterialModal';
 import QuizBuilderModal from './DetailKursus/modals/QuizBuilderModal';
 
 const DetailKursus = ({ onNavigate, onLogout }) => {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [course, setCourse] = useState(null);
   const [modules, setModules] = useState([]);
   const [postTest, setPostTest] = useState(null);
@@ -196,7 +194,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
             text:
               resCourse.reason?.response?.data?.message ||
               'Anda tidak memiliki wewenang untuk mengakses atau mengedit pelatihan dari komunitas lain.',
-            confirmButtonColor: '#0F766E'
+            confirmButtonColor: '#1D4ED8'
           });
           if (onNavigate) onNavigate('pelatihan-saya');
           return;
@@ -385,7 +383,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
           icon: 'info',
           title: 'Status: Menunggu Approval',
           html: 'Seluruh perubahan kursus berhasil disimpan!<br/><span class="text-xs text-gray-600">Kursus otomatis berstatus <b>Menunggu Approval Admin BKPSDM</b> dan tetap tampil terkunci di katalog peserta sampai disetujui kembali.</span>',
-          confirmButtonColor: '#0F766E'
+          confirmButtonColor: '#1D4ED8'
         });
       } else {
         Swal.fire({
@@ -414,7 +412,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
               <p>Harap <b>mengompres foto thumbnail kursus</b> Anda terlebih dahulu agar berukuran di bawah 2MB sebelum menyimpannya.</p>
             </div>
           `,
-          confirmButtonColor: '#0F766E',
+          confirmButtonColor: '#1D4ED8',
           confirmButtonText: 'Saya Mengerti, Kompres Dulu'
         });
       } else {
@@ -574,7 +572,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
               <p>Harap <b>mengompres foto thumbnail modul</b> Anda terlebih dahulu agar berukuran di bawah 2MB sebelum menyimpannya.</p>
             </div>
           `,
-          confirmButtonColor: '#0F766E',
+          confirmButtonColor: '#1D4ED8',
           confirmButtonText: 'Saya Mengerti, Kompres Dulu'
         });
       } else {
@@ -651,7 +649,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Judul Diperlukan',
         text: 'Silakan isi judul materi terlebih dahulu.',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -672,7 +670,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
             icon: 'warning',
             title: 'File PDF Belum Dipilih',
             text: 'Silakan pilih file PDF yang ingin diunggah.',
-            confirmButtonColor: '#0F766E'
+            confirmButtonColor: '#1D4ED8'
           });
           return;
         }
@@ -684,7 +682,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
               icon: 'warning',
               title: 'Berkas SCORM (.zip) Belum Dipilih',
               text: 'Silakan pilih paket file ZIP SCORM yang ingin diunggah.',
-              confirmButtonColor: '#0F766E'
+              confirmButtonColor: '#1D4ED8'
             });
             return;
           }
@@ -695,7 +693,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
               icon: 'warning',
               title: 'Tautan SCORM Diperlukan',
               text: 'Silakan masukkan tautan player SCORM eksternal.',
-              confirmButtonColor: '#0F766E'
+              confirmButtonColor: '#1D4ED8'
             });
             return;
           }
@@ -708,7 +706,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
               icon: 'warning',
               title: 'Berkas H5P Belum Dipilih',
               text: 'Silakan pilih berkas video interaktif H5P (.h5p) yang ingin diunggah.',
-              confirmButtonColor: '#0F766E'
+              confirmButtonColor: '#1D4ED8'
             });
             return;
           }
@@ -719,7 +717,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
               icon: 'warning',
               title: 'Tautan H5P Diperlukan',
               text: 'Silakan masukkan tautan atau embed H5P.',
-              confirmButtonColor: '#0F766E'
+              confirmButtonColor: '#1D4ED8'
             });
             return;
           }
@@ -732,7 +730,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
               icon: 'warning',
               title: 'Berkas Video Belum Dipilih',
               text: 'Silakan pilih berkas video MP4 yang ingin diunggah.',
-              confirmButtonColor: '#0F766E'
+              confirmButtonColor: '#1D4ED8'
             });
             return;
           }
@@ -743,7 +741,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
               icon: 'warning',
               title: 'Tautan Video Diperlukan',
               text: 'Silakan masukkan tautan video YouTube.',
-              confirmButtonColor: '#0F766E'
+              confirmButtonColor: '#1D4ED8'
             });
             return;
           }
@@ -755,7 +753,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
             icon: 'warning',
             title: 'Tautan Materi Web Diperlukan',
             text: 'Silakan masukkan tautan web / artikel materi.',
-            confirmButtonColor: '#0F766E'
+            confirmButtonColor: '#1D4ED8'
           });
           return;
         }
@@ -770,7 +768,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
             icon: 'warning',
             title: 'Tautan Materi Diperlukan',
             text: 'Silakan lengkapi tautan materi.',
-            confirmButtonColor: '#0F766E'
+            confirmButtonColor: '#1D4ED8'
           });
           return;
         }
@@ -795,7 +793,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'success',
         title: 'Materi Berhasil Diunggah!',
         text: 'Materi pembelajaran baru berhasil ditambahkan ke modul.',
-        confirmButtonColor: '#0F766E',
+        confirmButtonColor: '#1D4ED8',
         timer: 2000,
         showConfirmButton: true
       });
@@ -811,7 +809,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'error',
         title: 'Gagal Mengunggah Materi',
         text: errorMsg,
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
     }
   };
@@ -847,7 +845,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'error',
         title: 'Gagal Menghapus Materi',
         text: error.response?.data?.message || 'Gagal menghapus materi.',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
     }
   };
@@ -886,7 +884,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Judul Diperlukan',
         text: 'Silakan isi judul materi terlebih dahulu.',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -905,7 +903,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         `,
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#0F766E',
+        confirmButtonColor: '#1D4ED8',
         cancelButtonColor: '#6B7280',
         confirmButtonText: 'Ya, Simpan & Ajukan Approval',
         cancelButtonText: 'Batal'
@@ -940,7 +938,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
               icon: 'warning',
               title: 'Tautan SCORM Diperlukan',
               text: 'Silakan masukkan tautan player SCORM eksternal.',
-              confirmButtonColor: '#0F766E'
+              confirmButtonColor: '#1D4ED8'
             });
             return;
           }
@@ -957,7 +955,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
               icon: 'warning',
               title: 'Tautan H5P Diperlukan',
               text: 'Silakan masukkan tautan atau embed H5P.',
-              confirmButtonColor: '#0F766E'
+              confirmButtonColor: '#1D4ED8'
             });
             return;
           }
@@ -974,7 +972,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
               icon: 'warning',
               title: 'Tautan Video Diperlukan',
               text: 'Silakan masukkan tautan video YouTube.',
-              confirmButtonColor: '#0F766E'
+              confirmButtonColor: '#1D4ED8'
             });
             return;
           }
@@ -986,7 +984,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
             icon: 'warning',
             title: 'Tautan Materi Web Diperlukan',
             text: 'Silakan masukkan tautan web / artikel materi.',
-            confirmButtonColor: '#0F766E'
+            confirmButtonColor: '#1D4ED8'
           });
           return;
         }
@@ -1001,7 +999,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
             icon: 'warning',
             title: 'Tautan H5P Diperlukan',
             text: 'Silakan masukkan tautan atau embed H5P.',
-            confirmButtonColor: '#0F766E'
+            confirmButtonColor: '#1D4ED8'
           });
           return;
         }
@@ -1031,7 +1029,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
             ${course?.status === 'dipublikasikan' ? '<p class="text-xs text-amber-700 font-medium">Status kursus kini <b>Menunggu Approval Admin BKPSDM</b> dan otomatis terkunci (abu-abu) di katalog peserta sampai disetujui kembali.</p>' : ''}
           </div>
         `,
-        confirmButtonColor: '#0F766E',
+        confirmButtonColor: '#1D4ED8',
         timer: 2500,
         showConfirmButton: true
       });
@@ -1049,7 +1047,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'error',
         title: 'Gagal Memperbarui Materi',
         text: errorMsg,
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
     }
   };
@@ -1234,7 +1232,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Butir Soal Belum Lengkap',
         text: 'Teks pertanyaan dan minimal pilihan opsi A & B wajib diisi!',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -1286,7 +1284,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Butir Soal Belum Lengkap',
         text: 'Teks pertanyaan dan minimal pilihan opsi A & B beserta bobot nilainya wajib diisi!',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -1363,7 +1361,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Kalimat Soal Belum Diisi',
         text: 'Tuliskan kalimat soal dan apit kata kunci dengan tanda kurung siku [ ... ]',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -1381,7 +1379,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Belum Ada Titik Kosong',
         text: 'Apit minimal 1 kata kunci dengan tanda kurung siku, contoh: Anak ayam lahir dari [telur] dan ikan bernafas dengan [insang]',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -1440,7 +1438,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Kata Terlalu Pendek',
         text: 'Kata TTS harus terdiri dari minimal 2 huruf abjad (A-Z).',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -1449,7 +1447,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Petunjuk Wajib Diisi',
         text: 'Tuliskan petunjuk (clue) untuk kata ini!',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -1460,7 +1458,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Kata Sudah Ada',
         text: `Kata "${cleanWord}" sudah ada dalam daftar TTS ini.`,
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -1517,7 +1515,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Kuis Masih Kosong',
         text: 'Kuis harus memiliki minimal 1 butir pertanyaan sebelum disimpan.',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -1567,7 +1565,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'success',
         title: `${typeTitle} Berhasil Disimpan!`,
         text: `${typeTitle} berhasil disimpan (${countPG} PG, ${countTTS} TTS, ${countDD} Drag & Drop, ${countWeighted} Berbobot). Durasi: ${payload.durasi_menit} menit.`,
-        confirmButtonColor: '#0F766E',
+        confirmButtonColor: '#1D4ED8',
         timer: 2500,
         showConfirmButton: true
       });
@@ -1579,7 +1577,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'error',
         title: 'Gagal Menyimpan Kuis',
         text: error.response?.data?.message || 'Terjadi kesalahan saat menyimpan kuis.',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
     }
   };
@@ -1603,7 +1601,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
           icon: 'success',
           title: 'Berhasil Dihapus',
           text: `${label} berhasil dihapus.`,
-          confirmButtonColor: '#0F766E',
+          confirmButtonColor: '#1D4ED8',
           timer: 2000
         });
         if (showQuizModal) setShowQuizModal(false);
@@ -1613,7 +1611,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
           icon: 'error',
           title: 'Gagal Menghapus',
           text: err.response?.data?.message || `Gagal menghapus ${label}.`,
-          confirmButtonColor: '#0F766E'
+          confirmButtonColor: '#1D4ED8'
         });
       }
     }
@@ -1644,7 +1642,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'success',
         title: 'Konfigurasi Tersimpan!',
         text: 'Pengaturan Post Test berhasil diperbarui.',
-        confirmButtonColor: '#0F766E',
+        confirmButtonColor: '#1D4ED8',
         timer: 2000,
         showConfirmButton: true
       });
@@ -1655,7 +1653,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'error',
         title: 'Gagal Menyimpan Post Test',
         text: error.response?.data?.message || 'Gagal menyimpan konfigurasi post test.',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
     }
   };
@@ -1667,7 +1665,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Berkas Belum Dipilih',
         text: 'Silakan pilih berkas PDF surat pernyataan terlebih dahulu.',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -1684,7 +1682,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'success',
         title: 'Surat Berhasil Diunggah!',
         text: 'Surat pernyataan komitmen telah berhasil disimpan.',
-        confirmButtonColor: '#0F766E',
+        confirmButtonColor: '#1D4ED8',
         timer: 2000,
         showConfirmButton: true
       });
@@ -1696,7 +1694,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'error',
         title: 'Gagal Mengunggah Surat',
         text: error.response?.data?.message || 'Gagal mengunggah surat pernyataan.',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
     } finally {
       setIsUploadingSurat(false);
@@ -1723,7 +1721,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'success',
         title: 'Surat Dihapus',
         text: 'Berkas surat keabsahan berhasil dihapus. Anda tetap dapat mengajukan approval ke BKPSDM.',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       fetchCourseData();
     } catch (error) {
@@ -1742,7 +1740,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
           icon: 'error',
           title: 'Gagal Menghapus',
           text: 'Gagal menghapus berkas surat pernyataan.',
-          confirmButtonColor: '#0F766E'
+          confirmButtonColor: '#1D4ED8'
         });
       }
     }
@@ -1757,7 +1755,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Pelatihan Belum Lengkap',
         text: 'Pelatihan belum memiliki modul. Harap tambahkan minimal 1 modul beserta materi dan kuisnya sebelum mengajukan approval.',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -1768,7 +1766,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'warning',
         title: 'Materi Belum Tersedia',
         text: 'Modul pelatihan belum memiliki materi pembelajaran. Harap unggah materi terlebih dahulu sebelum mengajukan approval.',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       return;
     }
@@ -1780,10 +1778,10 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
           <p>Kursus <b>"${course.judul_pembelajaran}"</b> akan diajukan ke tim <b>BKPSDM</b> untuk proses review dan persetujuan publikasi.</p>
           <div class="bg-teal-50 border border-teal-200 rounded-lg p-3 text-xs text-teal-800 space-y-1">
             <div class="font-semibold">Kelengkapan Kursus Saat Ini:</div>
-            <div>• Jumlah Modul: <b>${modules.length}</b> modul</div>
-            <div>• Total Materi: <b>${totalMateri}</b> materi</div>
-            <div>• Bank Soal Post Test: <b>${postTest?.soal_post_test?.length || 0}</b> butir soal</div>
-            <div>• Surat Keabsahan: <b>${(course.surat_pernyataan_url || suratFile) ? 'Sudah Dilampirkan' : 'Tidak Dilampirkan (Opsional - Tetap Dapat Diajukan)'}</b></div>
+            <div>â€¢ Jumlah Modul: <b>${modules.length}</b> modul</div>
+            <div>â€¢ Total Materi: <b>${totalMateri}</b> materi</div>
+            <div>â€¢ Bank Soal Post Test: <b>${postTest?.soal_post_test?.length || 0}</b> butir soal</div>
+            <div>â€¢ Surat Keabsahan: <b>${(course.surat_pernyataan_url || suratFile) ? 'Sudah Dilampirkan' : 'Tidak Dilampirkan (Opsional - Tetap Dapat Diajukan)'}</b></div>
           </div>
           <p class="text-xs text-emerald-800 bg-emerald-50 p-2.5 rounded border border-emerald-200">
             Catatan: Surat Keabsahan bersifat <b>opsional</b>. Kursus ini dapat langsung diajukan dan diverifikasi oleh Admin BKPSDM.
@@ -1792,7 +1790,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       `,
       icon: 'question',
       showCancelButton: true,
-      confirmButtonColor: '#0F766E',
+      confirmButtonColor: '#1D4ED8',
       cancelButtonColor: '#6B7280',
       confirmButtonText: 'Ya, Ajukan Sekarang',
       cancelButtonText: 'Batal',
@@ -1888,7 +1886,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'success',
         title: 'Pengajuan Approval Berhasil!',
         html: 'Pengajuan approval kursus berhasil dikirimkan ke <b>Admin BKPSDM</b>.<br/><span class="text-sm text-gray-500">Status pelatihan kini sedang dalam peninjauan verifikator.</span>',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
       fetchCourseData();
     } catch (error) {
@@ -1897,74 +1895,68 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         icon: 'error',
         title: 'Gagal Mengajukan Approval',
         text: error.response?.data?.message || 'Terjadi kesalahan saat mengajukan approval.',
-        confirmButtonColor: '#0F766E'
+        confirmButtonColor: '#1D4ED8'
       });
     }
   };
 
-  if (loading) return <AdminKomunitasSkeleton />;
+  if (loading) return <AdminKomunitasSkeleton variant="detail" />;
   if (!course) return null;
 
   const isReadOnly = course.dapat_dikelola === false;
   const totalJp = modules.reduce((acc, m) => acc + (parseFloat(m.jp_modul) || 0), 0);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] font-sans pb-36 sm:pb-24">
-      <AdminKomunitasSidebar
-        activeMenu="katalog-kursus"
-        onNavigate={onNavigate}
-        onLogout={onLogout}
-        isOpen={isSidebarOpen}
-        setIsOpen={setIsSidebarOpen}
-      />
-
-      <div className="lg:ml-64 flex flex-col min-h-screen">
-        <AdminKomunitasHeader setIsOpen={setIsSidebarOpen} />
-
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          <div className="max-w-4xl mx-auto space-y-6">
-            {/* Top Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-2">
-              <div>
-                <button
-                  onClick={() => onNavigate('pelatihan-saya')}
-                  className="flex items-center gap-2 text-sm text-gray-500 hover:text-[#0F766E] mb-3 transition-colors font-medium"
-                >
-                  <ArrowLeft className="w-4 h-4" /> Kembali ke Manajemen Pelatihan
-                </button>
-                <div className="flex flex-wrap items-center gap-3">
-                  <h1 className="text-2xl font-bold text-gray-900">
-                    {course.judul_pembelajaran || 'Kursus Baru'}
-                  </h1>
-                  {course.status && (
-                    <span className={`px-2.5 py-1 text-xs font-semibold rounded-full uppercase ${course.status === 'dipublikasikan'
-                        ? 'bg-green-100 text-green-700'
-                        : course.status === 'menunggu_approval'
-                          ? 'bg-amber-100 text-amber-700'
-                          : course.status === 'ditolak'
-                            ? 'bg-red-100 text-red-700'
-                            : 'bg-gray-100 text-gray-700'
-                      }`}>
-                      {course.status.replace('_', ' ')}
-                    </span>
-                  )}
-                  <span className="px-2.5 py-1 text-xs font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-                    Total: {totalJp % 1 === 0 ? totalJp : totalJp.toFixed(2)} JP
-                  </span>
-                </div>
-              </div>
-
-              {!isReadOnly && (
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={handleDeleteCourse}
-                    className="flex items-center gap-1.5 px-3.5 py-2 border border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 rounded-lg text-xs font-bold transition-colors shadow-xs"
-                  >
-                    <Trash2 className="w-4 h-4" /> Hapus Pelatihan
-                  </button>
-                </div>
+    <AdminKomunitasShell
+      activeMenu="katalog-kursus"
+      onNavigate={onNavigate}
+      onLogout={onLogout}
+    >
+      <div className="max-w-4xl mx-auto space-y-6 pb-4">
+        {/* Top Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-2">
+          <div>
+            <button
+              type="button"
+              onClick={() => onNavigate('pelatihan-saya')}
+              className="flex items-center gap-2 text-sm text-[#475569] hover:text-[#1D4ED8] mb-3 transition-colors font-semibold cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Kembali ke Manajemen Pelatihan
+            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-2xl font-bold text-[#1E293B] tracking-[-0.02em]">
+                {course.judul_pembelajaran || 'Kursus Baru'}
+              </h1>
+              {course.status && (
+                <span className={`px-3 py-1 text-xs font-semibold rounded-[8px] uppercase ${course.status === 'dipublikasikan'
+                    ? 'bg-[#DCFCE7] text-[#15803D]'
+                    : course.status === 'menunggu_approval'
+                      ? 'bg-[#FEF3C7] text-[#B45309]'
+                      : course.status === 'ditolak'
+                        ? 'bg-[#FEE2E2] text-[#B91C1C]'
+                        : 'bg-[#F4F6FA] text-[#475569]'
+                  }`}>
+                  {course.status.replace('_', ' ')}
+                </span>
               )}
+              <span className="px-3 py-1 text-xs font-semibold rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8]">
+                Total: {totalJp % 1 === 0 ? totalJp : totalJp.toFixed(2)} JP
+              </span>
             </div>
+          </div>
+
+          {!isReadOnly && (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleDeleteCourse}
+                className="flex items-center gap-1.5 px-3.5 py-2 border border-red-200 text-[#B91C1C] hover:bg-[#FEE2E2]/60 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <Trash2 className="w-4 h-4" aria-hidden="true" /> Hapus Pelatihan
+              </button>
+            </div>
+          )}
+        </div>
 
             {/* Section 1: Informasi Dasar */}
             <CourseBasicInfoCard
@@ -2037,49 +2029,51 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
               selectedReviewStar={selectedReviewStar}
               setSelectedReviewStar={setSelectedReviewStar}
             />
-          </div>
-        </main>
-      </div>
 
-      {/* Sticky Bottom Bar */}
-      <div className="fixed bottom-0 left-0 lg:left-64 right-0 bg-white border-t border-gray-200 p-4 px-6 z-20 flex flex-col-reverse sm:flex-row sm:justify-between items-center gap-3 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
-        {isReadOnly ? (
-          <div className="flex items-center justify-between w-full">
-            <span className="text-xs text-gray-500 font-medium flex items-center gap-1.5">
-              <Eye className="w-4 h-4 text-gray-400" aria-hidden="true" /> Mode Hanya Baca: Kursus Komunitas Umum milik admin lain
-            </span>
-            <button
-              onClick={() => onNavigate && onNavigate('katalog-kursus')}
-              className="px-5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-sm font-semibold transition-colors cursor-pointer"
-            >
-              Kembali ke Katalog
-            </button>
-          </div>
-        ) : (
-          <>
-            <button
-              onClick={handleDeleteCourse}
-              className="w-full sm:w-auto px-4 py-2.5 border border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <Trash2 className="w-4 h-4" /> Hapus Pelatihan
-            </button>
-            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-              <button
-                onClick={handleUpdateBasicInfo}
-                disabled={savingBasicInfo}
-                className="w-full sm:w-auto px-5 py-2.5 border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors disabled:opacity-50 cursor-pointer"
-              >
-                {savingBasicInfo ? 'Menyimpan...' : 'Simpan Perubahan'}
-              </button>
-              <button
-                onClick={handleAjukanApproval}
-                className="w-full sm:w-auto px-6 py-2.5 bg-[#0F766E] hover:bg-teal-800 text-white rounded-lg text-sm font-semibold transition-colors shadow-sm cursor-pointer"
-              >
-                Ajukan Approval Publikasi ke BKPSDM
-              </button>
+            {/* Sticky Action Bar inside Shell */}
+            <div className="ui-clean-card p-4 sm:px-6 sticky bottom-3 z-20 flex flex-col-reverse sm:flex-row sm:justify-between items-center gap-3">
+              {isReadOnly ? (
+                <div className="flex items-center justify-between w-full">
+                  <span className="text-xs text-[#475569] font-medium flex items-center gap-1.5">
+                    <Eye className="w-4 h-4 text-[#475569]" aria-hidden="true" /> Mode Hanya Baca: Kursus Komunitas Umum milik admin lain
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate && onNavigate('katalog-kursus')}
+                    className="px-5 py-2 bg-[#F4F6FA] hover:bg-slate-200/70 text-[#475569] rounded-[12px] text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    Kembali ke Katalog
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleDeleteCourse}
+                    className="w-full sm:w-auto px-4 py-2.5 border border-red-200 text-[#B91C1C] hover:bg-[#FEE2E2]/60 rounded-[12px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <Trash2 className="w-4 h-4" aria-hidden="true" /> Hapus Pelatihan
+                  </button>
+                  <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                    <button
+                      type="button"
+                      onClick={handleUpdateBasicInfo}
+                      disabled={savingBasicInfo}
+                      className="w-full sm:w-auto px-5 py-2.5 border border-[#E2E8F0] bg-white text-[#475569] rounded-[12px] text-sm font-semibold hover:bg-[#F4F6FA] transition-colors disabled:opacity-50 cursor-pointer"
+                    >
+                      {savingBasicInfo ? 'Menyimpan...' : 'Simpan Perubahan'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleAjukanApproval}
+                      className="w-full sm:w-auto px-6 py-2.5 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white rounded-[12px] text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                      Ajukan Approval Publikasi ke BKPSDM
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
-          </>
-        )}
       </div>
 
       {/* MODAL: Tambah & Edit Modul */}
@@ -2157,7 +2151,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         handleDeleteQuiz={handleDeleteQuiz}
         handleSaveQuiz={handleSaveQuiz}
       />
-    </div>
+    </AdminKomunitasShell>
   );
 };
 

@@ -2,9 +2,11 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import api from '../api/axios';
 import Swal from 'sweetalert2';
 import {
-  UserCheck, Check, X, Clock, AlertCircle, Search, RefreshCw,
-  CheckCheck, ChevronLeft, ChevronRight, FileText, Filter, Users, BookOpen
+  UserCheck, Check, X, Search, RefreshCw,
+  CheckCheck, ChevronLeft, ChevronRight
 } from 'lucide-react';
+import AnimatedNumber from './components/AnimatedCounter';
+import { GlassTableRowsSkeleton } from './components/GlassSkeletons';
 
 const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
   const onStatsUpdatedRef = useRef(onStatsUpdated);
@@ -103,13 +105,13 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
       icon: 'question',
       title: 'Setujui Akses Pelatihan?',
       html: `
-        <div class="text-left text-sm space-y-2">
+        <div class="text-left text-sm space-y-2.5 text-slate-700">
           <p>Anda akan menyetujui permohonan akses untuk:</p>
-          <div class="p-3 bg-teal-500/15 border border-teal-400/30 rounded-xl text-teal-200 text-xs font-medium">
+          <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl text-slate-800 text-xs font-medium">
             <p><b>Peserta:</b> ${nama} (${item.pengguna?.nip || '-'})</p>
             <p class="mt-1"><b>Kursus:</b> ${judul}</p>
           </div>
-          <p class="text-xs text-slate-300">
+          <p class="text-xs text-slate-600">
             Setelah disetujui, peserta dapat langsung mengakses seluruh modul, materi, dan evaluasi pembelajaran ini.
           </p>
         </div>
@@ -117,9 +119,10 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
       showCancelButton: true,
       confirmButtonText: 'Ya, Setujui Akses',
       cancelButtonText: 'Batal',
-      confirmButtonColor: '#0F766E',
+      confirmButtonColor: '#1D4ED8',
       cancelButtonColor: '#475569',
       customClass: {
+        container: 'system-swal-container',
         popup: 'system-swal-popup'
       }
     });
@@ -136,6 +139,10 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
         text: `Peserta ${nama} telah diberikan hak akses ke kursus.`,
         timer: 1800,
         showConfirmButton: false,
+        customClass: {
+          container: 'system-swal-container',
+          popup: 'system-swal-popup'
+        }
       });
 
       fetchRequests(currentPage);
@@ -145,7 +152,11 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
         icon: 'error',
         title: 'Gagal Menyetujui',
         text: error.response?.data?.message || 'Terjadi kesalahan saat menyetujui akses.',
-        confirmButtonColor: '#0F766E',
+        confirmButtonColor: '#1D4ED8',
+        customClass: {
+          container: 'system-swal-container',
+          popup: 'system-swal-popup'
+        }
       });
     } finally {
       setProcessingId(null);
@@ -160,9 +171,9 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
       icon: 'warning',
       title: 'Tolak Permintaan Akses?',
       html: `
-        <div class="text-left text-sm mb-2">
+        <div class="text-left text-sm mb-2 text-slate-700">
           <p class="mb-2">Tolak permohonan akses dari <b>${nama}</b> untuk kursus <b>"${judul}"</b>.</p>
-          <p class="text-xs text-slate-300 mb-2">Silakan tuliskan alasan penolakan yang akan terbaca oleh peserta:</p>
+          <p class="text-xs text-slate-600 mb-2">Silakan tuliskan alasan penolakan yang akan terbaca oleh peserta:</p>
         </div>
       `,
       input: 'textarea',
@@ -174,9 +185,10 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
       showCancelButton: true,
       confirmButtonText: 'Tolak Permintaan',
       cancelButtonText: 'Batal',
-      confirmButtonColor: '#DC2626',
+      confirmButtonColor: '#B91C1C',
       cancelButtonColor: '#475569',
       customClass: {
+        container: 'system-swal-container',
         popup: 'system-swal-popup'
       },
       inputValidator: (value) => {
@@ -200,6 +212,10 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
         text: `Permintaan akses ${nama} telah ditolak beserta catatan alasan.`,
         timer: 1800,
         showConfirmButton: false,
+        customClass: {
+          container: 'system-swal-container',
+          popup: 'system-swal-popup'
+        }
       });
 
       fetchRequests(currentPage);
@@ -209,7 +225,11 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
         icon: 'error',
         title: 'Gagal Menolak',
         text: error.response?.data?.message || 'Terjadi kesalahan saat menolak akses.',
-        confirmButtonColor: '#0F766E',
+        confirmButtonColor: '#1D4ED8',
+        customClass: {
+          container: 'system-swal-container',
+          popup: 'system-swal-popup'
+        }
       });
     } finally {
       setProcessingId(null);
@@ -224,9 +244,9 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
       icon: 'question',
       title: 'Setujui Semua Permintaan Akses?',
       html: `
-        <div class="text-left text-sm space-y-2">
+        <div class="text-left text-sm space-y-2 text-slate-700">
           <p>Apakah Anda yakin ingin menyetujui sekaligus <b>${pendingCount} peserta</b> yang sedang menunggu akses?</p>
-          <p class="text-xs text-slate-300">
+          <p class="text-xs text-slate-600">
             Seluruh peserta yang berstatus <i>Menunggu</i> akan otomatis diberikan akses belajar ke masing-masing kursus yang dimohonkan.
           </p>
         </div>
@@ -234,9 +254,10 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
       showCancelButton: true,
       confirmButtonText: `Ya, Setujui Semua (${pendingCount})`,
       cancelButtonText: 'Batal',
-      confirmButtonColor: '#0F766E',
+      confirmButtonColor: '#1D4ED8',
       cancelButtonColor: '#475569',
       customClass: {
+        container: 'system-swal-container',
         popup: 'system-swal-popup'
       }
     });
@@ -255,6 +276,10 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
         text: res.data?.message || 'Seluruh permohonan akses pending telah disetujui.',
         timer: 2000,
         showConfirmButton: false,
+        customClass: {
+          container: 'system-swal-container',
+          popup: 'system-swal-popup'
+        }
       });
 
       fetchRequests(1);
@@ -264,7 +289,11 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
         icon: 'error',
         title: 'Gagal',
         text: error.response?.data?.message || 'Terjadi kesalahan saat menyetujui semua permohonan.',
-        confirmButtonColor: '#0F766E',
+        confirmButtonColor: '#1D4ED8',
+        customClass: {
+          container: 'system-swal-container',
+          popup: 'system-swal-popup'
+        }
       });
     } finally {
       setLoading(false);
@@ -275,47 +304,49 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
     switch (status) {
       case 'disetujui':
         return (
-          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 shadow-sm">
-            <Check className="w-3 h-3" /> Disetujui
+          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-[8px] text-xs font-medium bg-[#DCFCE7] text-[#15803D]">
+            <Check className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Disetujui</span>
           </span>
         );
       case 'ditolak':
         return (
-          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/35 shadow-sm">
-            <X className="w-3 h-3" /> Ditolak
+          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-[8px] text-xs font-medium bg-[#FEE2E2] text-[#B91C1C]">
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Ditolak</span>
           </span>
         );
       case 'menunggu':
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35 shadow-sm animate-pulse">
-            <Clock className="w-3 h-3" /> Menunggu
+          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-[8px] text-xs font-medium bg-[#FEF3C7] text-[#B45309]">
+            <span>Menunggu</span>
           </span>
         );
     }
   };
 
   return (
-    <div className="backdrop-blur-3xl bg-white/[0.08] border border-white/20 border-t-white/35 rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.35)] mb-8">
+    <section className="ui-clean-card overflow-hidden" aria-labelledby="persetujuan-akses-heading">
       {/* Header Card */}
-      <div className="p-5 sm:p-7 border-b border-white/15 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-gradient-to-r from-teal-500/[0.12] via-white/[0.04] to-transparent">
+      <div className="p-5 sm:p-6 border-b border-white/75 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-teal-500/20 text-teal-300 border border-teal-400/30 flex items-center justify-center shrink-0 shadow-lg shadow-teal-500/10">
-            <UserCheck className="w-5 h-5" />
+          <div className="w-10 h-10 rounded-[12px] bg-[#EFF6FF]/90 border border-white/80 text-[#1D4ED8] flex items-center justify-center shrink-0">
+            <UserCheck className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h2 className="text-base sm:text-lg font-bold text-white">
+              <h2 id="persetujuan-akses-heading" className="text-base sm:text-lg font-semibold text-[#1E293B] tracking-[-0.01em]">
                 Persetujuan Permintaan Akses Peserta
               </h2>
               {counts.menunggu > 0 && (
-                <span className="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500/25 text-amber-200 border border-amber-400/40 animate-pulse shadow-sm">
-                  {counts.menunggu} Perlu Approval
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-[8px] text-xs font-semibold bg-[#FEF3C7] text-[#B45309]">
+                  <AnimatedNumber value={counts.menunggu} /> Menunggu Validasi
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-300 mt-0.5 font-medium">
-              Validasi dan setujui permohonan akses dari peserta sebelum mereka dapat mempelajari modul kursus.
+            <p className="text-xs sm:text-[13px] text-[#475569] mt-0.5">
+              Validasi permohonan akses peserta sebelum mereka dapat membuka modul pelatihan.
             </p>
           </div>
         </div>
@@ -326,10 +357,10 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
             type="button"
             onClick={() => fetchRequests(currentPage, true)}
             disabled={loading || refreshing}
-            className="flex items-center gap-1.5 px-3.5 py-2 backdrop-blur-2xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/20 text-slate-200 text-xs font-semibold rounded-2xl transition-all cursor-pointer disabled:opacity-50 shadow-sm hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white/70 hover:bg-white/95 border border-white/85 text-[#475569] text-xs font-semibold rounded-[12px] transition-colors cursor-pointer disabled:opacity-50 min-h-[40px]"
             title="Muat ulang data permintaan akses"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-teal-300' : 'text-slate-300'}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#1D4ED8]' : ''}`} aria-hidden="true" />
             <span>Refresh</span>
           </button>
 
@@ -338,9 +369,9 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
               type="button"
               onClick={handleApproveAll}
               disabled={loading}
-              className="flex items-center gap-1.5 px-4 py-2 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold rounded-2xl transition-all shadow-md shadow-teal-600/30 cursor-pointer disabled:opacity-50 hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold rounded-[12px] transition-colors cursor-pointer disabled:opacity-50 min-h-[40px]"
             >
-              <CheckCheck className="w-4 h-4" />
+              <CheckCheck className="w-4 h-4" aria-hidden="true" />
               <span>Setujui Semua ({counts.menunggu})</span>
             </button>
           )}
@@ -348,78 +379,52 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
       </div>
 
       {/* Filter Tabs & Search Bar */}
-      <div className="p-4 sm:px-7 sm:py-3.5 bg-white/[0.04] border-b border-white/10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5">
-        {/* Status Filter Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
-          <button
-            type="button"
-            onClick={() => setStatusFilter('menunggu')}
-            className={`px-3.5 py-1.5 rounded-2xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer shadow-sm ${
-              statusFilter === 'menunggu'
-                ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/25 scale-105'
-                : 'backdrop-blur-2xl bg-white/[0.08] text-slate-300 hover:bg-white/[0.12] border border-white/15'
-            }`}
-          >
-            <span>Menunggu</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] ${statusFilter === 'menunggu' ? 'bg-amber-700 text-amber-100 font-extrabold' : 'bg-white/15 text-slate-200'}`}>
-              {counts.menunggu}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setStatusFilter('disetujui')}
-            className={`px-3.5 py-1.5 rounded-2xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer shadow-sm ${
-              statusFilter === 'disetujui'
-                ? 'bg-teal-600 text-white shadow-md shadow-teal-500/25 scale-105'
-                : 'backdrop-blur-2xl bg-white/[0.08] text-slate-300 hover:bg-white/[0.12] border border-white/15'
-            }`}
-          >
-            <span>Disetujui</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] ${statusFilter === 'disetujui' ? 'bg-teal-800 text-teal-100' : 'bg-white/15 text-slate-200'}`}>
-              {counts.disetujui}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setStatusFilter('ditolak')}
-            className={`px-3.5 py-1.5 rounded-2xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer shadow-sm ${
-              statusFilter === 'ditolak'
-                ? 'bg-rose-600 text-white shadow-md shadow-rose-500/25 scale-105'
-                : 'backdrop-blur-2xl bg-white/[0.08] text-slate-300 hover:bg-white/[0.12] border border-white/15'
-            }`}
-          >
-            <span>Ditolak</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] ${statusFilter === 'ditolak' ? 'bg-rose-800 text-rose-100' : 'bg-white/15 text-slate-200'}`}>
-              {counts.ditolak}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setStatusFilter('all')}
-            className={`px-3.5 py-1.5 rounded-2xl text-xs font-bold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer shadow-sm ${
-              statusFilter === 'all'
-                ? 'bg-slate-700 text-white shadow-md scale-105'
-                : 'backdrop-blur-2xl bg-white/[0.08] text-slate-300 hover:bg-white/[0.12] border border-white/15'
-            }`}
-          >
-            <span>Semua</span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] ${statusFilter === 'all' ? 'bg-slate-900 text-slate-200' : 'bg-white/15 text-slate-200'}`}>
-              {counts.total}
-            </span>
-          </button>
+      <div className="p-4 sm:px-6 sm:py-3.5 bg-white/40 border-b border-white/75 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0" role="tablist" aria-label="Filter status permintaan akses">
+          {[
+            { id: 'menunggu', label: 'Menunggu', count: counts.menunggu },
+            { id: 'disetujui', label: 'Disetujui', count: counts.disetujui },
+            { id: 'ditolak', label: 'Ditolak', count: counts.ditolak },
+            { id: 'all', label: 'Semua', count: counts.total },
+          ].map((tab) => {
+            const isActive = statusFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setStatusFilter(tab.id)}
+                className={`px-3.5 py-2 rounded-[10px] text-xs font-semibold transition-colors whitespace-nowrap flex items-center gap-1.5 cursor-pointer min-h-[38px] ${
+                  isActive
+                    ? 'bg-[#1D4ED8] text-white'
+                    : 'bg-white/75 text-[#475569] hover:text-[#1E293B] border border-white/90'
+                }`}
+              >
+                <span>{tab.label}</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-[6px] text-[11px] font-semibold ${
+                    isActive ? 'bg-white/20 text-white' : 'bg-[#EFF6FF]/90 text-[#1D4ED8]'
+                  }`}
+                >
+                  <AnimatedNumber value={tab.count} useLocale />
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Search & Course Filter */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           {courseOptions.length > 0 && (
             <div className="relative">
+              <label htmlFor="request-course-filter" className="sr-only">
+                Filter berdasarkan pelatihan
+              </label>
               <select
+                id="request-course-filter"
                 value={courseFilter}
                 onChange={(e) => setCourseFilter(e.target.value)}
-                className="w-full sm:w-48 text-xs bg-slate-900/95 border border-white/20 rounded-2xl px-3.5 py-2 text-slate-200 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-400/20 truncate cursor-pointer shadow-inner"
+                className="w-full sm:w-52 text-xs bg-white/80 border border-white/90 rounded-[12px] px-3.5 py-2 text-[#1E293B] focus:bg-white focus:outline-none focus:border-[#1D4ED8] truncate cursor-pointer min-h-[40px]"
               >
                 <option value="all">Semua Pelatihan</option>
                 {courseOptions.map((c) => (
@@ -432,51 +437,53 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
           )}
 
           <div className="relative w-full sm:w-64">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+            <label htmlFor="request-akses-search" className="sr-only">
+              Cari peserta, NIP, atau kursus
+            </label>
             <input
+              id="request-akses-search"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari peserta, NIP, kursus..."
-              className="w-full pl-10 pr-3.5 py-2 backdrop-blur-2xl bg-white/[0.08] hover:bg-white/[0.12] focus:bg-white/[0.15] border border-white/20 rounded-2xl text-xs placeholder-slate-400 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-400/20 text-white shadow-inner transition-all"
+              className="w-full pl-10 pr-3.5 py-2 bg-white/80 border border-white/90 rounded-[12px] text-xs text-[#1E293B] placeholder-[#475569] focus:bg-white focus:outline-none focus:border-[#1D4ED8] min-h-[40px]"
             />
           </div>
         </div>
       </div>
 
       {/* Table Section */}
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse min-w-[950px]">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Tabel Permintaan Akses Peserta"
+        className="overflow-x-auto"
+      >
+        <table className="w-full text-left border-collapse min-w-[900px]">
           <thead>
-            <tr className="bg-white/[0.04] border-b border-white/10 text-slate-300 text-xs font-bold uppercase tracking-wider">
-              <th className="px-6 py-4">Peserta</th>
-              <th className="px-6 py-4">Pelatihan yang Diminta</th>
-              <th className="px-6 py-4">Keterangan</th>
-              <th className="px-6 py-4 text-center">Status</th>
-              <th className="px-6 py-4 text-center">Tanggal Diajukan</th>
-              <th className="px-6 py-4 text-center">Aksi</th>
+            <tr className="bg-white/45 border-b border-white/75 text-[#475569] text-[11px] font-semibold uppercase tracking-[0.05em]">
+              <th scope="col" className="px-6 py-3.5">Peserta</th>
+              <th scope="col" className="px-6 py-3.5">Pelatihan yang Diminta</th>
+              <th scope="col" className="px-6 py-3.5">Keterangan</th>
+              <th scope="col" className="px-6 py-3.5 text-center">Status</th>
+              <th scope="col" className="px-6 py-3.5 text-center">Tanggal Diajukan</th>
+              <th scope="col" className="px-6 py-3.5 text-center">Aksi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/10 text-sm">
+          <tbody className="divide-y divide-slate-200/50 text-[13px]">
             {loading ? (
-              <tr>
-                <td colSpan="6" className="px-6 py-12 text-center text-slate-300">
-                  <div className="flex items-center justify-center gap-2">
-                    <RefreshCw className="w-4 h-4 animate-spin text-teal-400" />
-                    <span className="text-xs font-semibold">Memuat data permintaan akses...</span>
-                  </div>
-                </td>
-              </tr>
+              <GlassTableRowsSkeleton rows={4} cols={6} hasAvatar />
             ) : requests.length === 0 ? (
               <tr>
-                <td colSpan="6" className="px-6 py-12 text-center text-slate-400">
-                  <div className="flex flex-col items-center justify-center space-y-2">
-                    <UserCheck className="w-8 h-8 text-slate-500" />
-                    <p className="text-xs font-bold text-slate-200">Tidak ada data permintaan akses</p>
-                    <p className="text-[11px] text-slate-400">
+                <td colSpan="6" className="px-6 py-12 text-center">
+                  <div className="flex flex-col items-center justify-center space-y-1.5">
+                    <UserCheck className="w-8 h-8 text-[#475569]" aria-hidden="true" />
+                    <p className="text-sm font-semibold text-[#1E293B]">Tidak ada data permintaan akses</p>
+                    <p className="text-xs text-[#475569]">
                       {statusFilter === 'menunggu'
-                        ? 'Saat ini belum ada permohonan akses baru dari peserta.'
-                        : 'Tidak ditemukan data sesuai filter yang dipilih.'}
+                        ? 'Seluruh permohonan akses yang masuk telah ditinjau.'
+                        : 'Tidak ada data yang cocok dengan filter atau pencarian Anda.'}
                     </p>
                   </div>
                 </td>
@@ -487,22 +494,21 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
                 const status = item.status_persetujuan || 'menunggu';
 
                 return (
-                  <tr key={item.pendaftaran_id} className="hover:bg-white/[0.04] transition-colors">
-                    {/* Peserta Info */}
+                  <tr key={item.pendaftaran_id} className="hover:bg-white/60 transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-2xl bg-teal-500/20 text-teal-300 font-bold text-xs flex items-center justify-center shrink-0 border border-teal-400/35 shadow-sm">
+                        <div className="w-9 h-9 rounded-full bg-[#EFF6FF]/90 border border-white/80 text-[#1D4ED8] font-semibold text-xs flex items-center justify-center shrink-0">
                           {(item.pengguna?.nama_lengkap || 'P').charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <p className="font-bold text-white text-xs truncate max-w-xs">
+                          <p className="font-semibold text-[#1E293B] text-[13px] truncate max-w-xs">
                             {item.pengguna?.nama_lengkap || 'Peserta ASN'}
                           </p>
-                          <p className="text-[11px] text-slate-300 mt-0.5">
-                            NIP: <span className="font-mono text-slate-200">{item.pengguna?.nip || '-'}</span>
+                          <p className="text-xs text-[#475569] mt-0.5">
+                            NIP: <span className="font-mono text-[#1E293B]">{item.pengguna?.nip || '-'}</span>
                           </p>
                           {item.pengguna?.unit_kerja && (
-                            <p className="text-[10px] text-slate-400 truncate max-w-xs font-medium">
+                            <p className="text-[11px] text-[#475569] truncate max-w-xs">
                               {item.pengguna.unit_kerja}
                             </p>
                           )}
@@ -510,46 +516,42 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
                       </div>
                     </td>
 
-                    {/* Pelatihan Info */}
                     <td className="px-6 py-4">
                       <div className="min-w-0 max-w-xs">
-                        <p className="font-semibold text-slate-200 text-xs leading-snug line-clamp-2">
+                        <p className="font-semibold text-[#1E293B] text-[13px] leading-snug line-clamp-2">
                           {item.pembelajaran?.judul_pembelajaran || '-'}
                         </p>
                         {item.pembelajaran?.kategori && (
-                          <span className="inline-block mt-1 text-[10px] font-bold text-teal-300 bg-teal-500/20 px-2.5 py-0.5 rounded-lg border border-teal-400/30">
+                          <span className="inline-block mt-1.5 text-[11px] font-medium text-[#475569] bg-white/75 border border-white/90 px-2.5 py-0.5 rounded-[8px]">
                             {item.pembelajaran.kategori}
                           </span>
                         )}
                       </div>
                     </td>
 
-                    {/* Keterangan */}
                     <td className="px-6 py-4 max-w-xs">
                       {status === 'ditolak' && item.catatan_persetujuan ? (
-                        <div className="p-2.5 bg-rose-500/20 text-rose-300 rounded-xl border border-rose-400/35 text-[11px] font-medium" title={item.catatan_persetujuan}>
-                          <span className="font-bold">Alasan Ditolak:</span> {item.catatan_persetujuan}
+                        <div className="p-2.5 bg-[#FEE2E2]/80 text-[#B91C1C] rounded-[10px] text-xs font-medium" title={item.catatan_persetujuan}>
+                          <span className="font-semibold">Alasan Ditolak:</span> {item.catatan_persetujuan}
                         </div>
                       ) : status === 'disetujui' && item.disetujui_oleh ? (
-                        <div className="text-xs text-emerald-300 font-medium">
-                          Disetujui oleh: <span className="font-bold text-white">{item.disetujui_oleh.nama_lengkap}</span>
+                        <div className="text-xs text-[#15803D] font-medium">
+                          Disetujui oleh: <span className="font-semibold text-[#1E293B]">{item.disetujui_oleh.nama_lengkap}</span>
                         </div>
                       ) : item.catatan_request ? (
-                        <div className="p-2.5 backdrop-blur-2xl bg-white/[0.06] rounded-xl border border-white/15 text-[11px] text-slate-300 italic line-clamp-2" title={item.catatan_request}>
+                        <div className="p-2.5 ui-glass-subcard rounded-[10px] text-xs text-[#475569] line-clamp-2" title={item.catatan_request}>
                           "{item.catatan_request}"
                         </div>
                       ) : (
-                        <span className="text-xs text-slate-500">-</span>
+                        <span className="text-xs text-[#475569]">-</span>
                       )}
                     </td>
 
-                    {/* Status Badge */}
                     <td className="px-6 py-4 text-center">
                       {getStatusBadge(status)}
                     </td>
 
-                    {/* Tanggal */}
-                    <td className="px-6 py-4 text-center text-xs text-slate-300 font-mono whitespace-nowrap font-medium">
+                    <td className="px-6 py-4 text-center text-xs text-[#475569] font-mono whitespace-nowrap">
                       {item.terdaftar_pada ? new Date(item.terdaftar_pada).toLocaleDateString('id-ID', {
                         day: 'numeric',
                         month: 'short',
@@ -557,28 +559,27 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
                       }) : '-'}
                     </td>
 
-                    {/* Aksi */}
                     <td className="px-6 py-4 text-center">
                       {status === 'menunggu' ? (
-                        <div className="flex items-center justify-center gap-1.5">
+                        <div className="flex items-center justify-center gap-2">
                           <button
                             type="button"
                             onClick={() => handleApprove(item)}
                             disabled={isItemProcessing}
-                            className="px-3 py-1.5 bg-teal-600 hover:bg-teal-500 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-teal-600/30 flex items-center gap-1 cursor-pointer disabled:opacity-50 hover:scale-105 active:scale-95"
+                            className="px-3 py-2 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50 min-h-[38px]"
                             title="Setujui akses peserta ini"
                           >
-                            <Check className="w-3.5 h-3.5" />
+                            <Check className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Setujui</span>
                           </button>
                           <button
                             type="button"
                             onClick={() => handleReject(item)}
                             disabled={isItemProcessing}
-                            className="px-3 py-1.5 border border-rose-500/40 text-rose-300 hover:bg-rose-500/20 rounded-xl text-xs font-bold transition-all flex items-center gap-1 cursor-pointer disabled:opacity-50 hover:scale-105 active:scale-95"
+                            className="px-3 py-2 bg-white/75 border border-red-200 text-[#B91C1C] hover:bg-[#FEE2E2]/80 rounded-[10px] text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer disabled:opacity-50 min-h-[38px]"
                             title="Tolak permohonan akses ini"
                           >
-                            <X className="w-3.5 h-3.5" />
+                            <X className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Tolak</span>
                           </button>
                         </div>
@@ -587,13 +588,13 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
                           type="button"
                           onClick={() => handleApprove(item)}
                           disabled={isItemProcessing}
-                          className="px-3 py-1.5 text-teal-300 hover:bg-teal-500/20 border border-teal-400/40 rounded-xl text-[11px] font-bold transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-sm"
+                          className="px-3 py-2 text-[#1D4ED8] bg-[#EFF6FF]/90 hover:bg-blue-100 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 min-h-[38px]"
                           title="Ubah keputusan dan setujui akses"
                         >
                           Beri Akses
                         </button>
                       ) : (
-                        <span className="text-xs text-slate-500 font-semibold">-</span>
+                        <span className="text-xs text-[#475569] font-medium">-</span>
                       )}
                     </td>
                   </tr>
@@ -605,12 +606,12 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
       </div>
 
       {/* Pagination Bar */}
-      <div className="p-4 sm:px-7 border-t border-white/10 bg-white/[0.02] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300 font-medium">
+      <div className="p-4 sm:px-6 border-t border-white/75 bg-white/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#475569]">
         <div>
-          Menampilkan <span className="font-bold text-white">{pagination.from || 0}</span> sampai{' '}
-          <span className="font-bold text-white">{pagination.to || 0}</span> dari{' '}
-          <span className="font-bold text-white">{pagination.total || 0}</span> permintaan akses
-          <span className="ml-2 text-slate-400 font-normal">(Maks. 10 per halaman)</span>
+          Menampilkan <span className="font-semibold text-[#1E293B]">{pagination.from || 0}</span> sampai{' '}
+          <span className="font-semibold text-[#1E293B]">{pagination.to || 0}</span> dari{' '}
+          <span className="font-semibold text-[#1E293B]">{pagination.total || 0}</span> permintaan akses
+          <span className="ml-2 text-[#475569]">(Maks. 10 per halaman)</span>
         </div>
 
         {pagination.last_page > 1 && (
@@ -619,10 +620,10 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
               type="button"
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage <= 1 || loading}
-              className="p-1.5 rounded-xl border border-white/20 hover:bg-white/[0.12] text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shadow-sm hover:scale-105"
-              title="Halaman Sebelumnya"
+              className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-[10px] border border-white/90 bg-white/75 hover:bg-white text-[#475569] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              aria-label="Halaman Sebelumnya"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             </button>
 
             {[...Array(pagination.last_page)].map((_, i) => {
@@ -638,10 +639,10 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
                     type="button"
                     onClick={() => handlePageChange(pageNumber)}
                     disabled={loading}
-                    className={`w-7 h-7 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-sm hover:scale-105 ${
+                    className={`min-w-[36px] min-h-[36px] px-2 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer ${
                       currentPage === pageNumber
-                        ? 'bg-teal-600 text-white shadow-md shadow-teal-500/30 scale-105'
-                        : 'border border-white/20 hover:bg-white/[0.12] text-slate-200'
+                        ? 'bg-[#1D4ED8] text-white'
+                        : 'bg-white/75 border border-white/90 hover:bg-white text-[#475569]'
                     }`}
                   >
                     {pageNumber}
@@ -649,7 +650,7 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
                 );
               }
               if (pageNumber === currentPage - 2 || pageNumber === currentPage + 2) {
-                return <span key={pageNumber} className="text-slate-500 px-0.5">...</span>;
+                return <span key={pageNumber} className="text-[#475569] px-1">...</span>;
               }
               return null;
             })}
@@ -658,15 +659,15 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
               type="button"
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage >= pagination.last_page || loading}
-              className="p-1.5 rounded-xl border border-white/20 hover:bg-white/[0.12] text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer shadow-sm hover:scale-105"
-              title="Halaman Selanjutnya"
+              className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-[10px] border border-white/90 bg-white/75 hover:bg-white text-[#475569] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              aria-label="Halaman Selanjutnya"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 };
 

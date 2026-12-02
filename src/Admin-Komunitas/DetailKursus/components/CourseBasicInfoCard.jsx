@@ -28,11 +28,11 @@ const CourseBasicInfoCard = ({
     <div className="space-y-6">
       {/* Read-Only Alert Banner */}
       {isReadOnly && (
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-center gap-3 shadow-xs">
-          <Eye className="w-5 h-5 text-blue-600 shrink-0" aria-hidden="true" />
+        <div className="ui-glass-subcard bg-blue-50/75 border-blue-200/90 rounded-[16px] p-4 flex items-center gap-3">
+          <Eye className="w-5 h-5 text-[#1D4ED8] shrink-0" aria-hidden="true" />
           <div>
-            <h4 className="text-sm font-bold text-blue-900">Mode Hanya Baca (Read-Only)</h4>
-            <p className="text-xs text-blue-700">
+            <h4 className="text-sm font-bold text-[#1E293B]">Mode Hanya Baca (Read-Only)</h4>
+            <p className="text-xs text-[#475569]">
               Pembelajaran di Komunitas Umum ini dirancang oleh admin komunitas lain. Anda dapat meninjau seluruh modul dan materi dalam mode baca.
             </p>
           </div>
@@ -41,7 +41,7 @@ const CourseBasicInfoCard = ({
 
       {/* Published Alert Banner */}
       {course.status === 'dipublikasikan' && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+        <div className="ui-glass-subcard bg-amber-50/80 border-amber-200/90 rounded-[16px] p-4 sm:p-5 flex items-start gap-3.5">
           <div className="w-9 h-9 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
             <AlertCircle className="w-5 h-5" aria-hidden="true" />
           </div>
@@ -60,7 +60,7 @@ const CourseBasicInfoCard = ({
 
       {/* Rejection Alert Banner */}
       {course.status === 'ditolak' && (
-        <div className="bg-red-50 border border-red-200 rounded-xl p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+        <div className="ui-glass-subcard bg-red-50/80 border-red-200/90 rounded-[16px] p-4 sm:p-5 flex items-start gap-3.5">
           <div className="w-9 h-9 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0 mt-0.5">
             <AlertCircle className="w-5 h-5" aria-hidden="true" />
           </div>
@@ -90,24 +90,24 @@ const CourseBasicInfoCard = ({
       )}
 
       {/* Section 1: Informasi Dasar Kursus */}
-      <section className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-        <div className="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+      <section className="ui-clean-card overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200/70 bg-white/45 flex justify-between items-center gap-3">
           <div className="flex items-center gap-3">
-            <h2 className="font-bold text-gray-900">Informasi Dasar Kursus</h2>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <h2 className="font-bold text-[#1E293B]">Informasi Dasar Kursus</h2>
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50/90 text-indigo-800 border border-indigo-200">
               {totalJp % 1 === 0 ? totalJp : totalJp.toFixed(2)} JP Total
             </span>
           </div>
-          <span className="text-xs text-gray-500 font-medium">ID Pembelajaran: #{course.pembelajaran_id}</span>
+          <span className="text-xs text-[#475569] font-medium">ID Pembelajaran: #{course.pembelajaran_id}</span>
         </div>
         <div className="p-6 space-y-6">
           {/* Thumbnail / Cover Kursus */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Thumbnail / Cover Kursus <span className="text-gray-400 text-xs font-normal">(Maks. 2MB)</span>
+            <label className="block text-sm font-semibold text-[#1E293B] mb-2">
+              Thumbnail / Cover Kursus <span className="text-[#475569] text-xs font-normal">(Maks. 2MB)</span>
             </label>
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <div className="w-full sm:w-56 h-32 rounded-lg border border-gray-200 overflow-hidden bg-gray-100 shrink-0 relative shadow-2xs">
+              <div className="w-full sm:w-56 h-32 rounded-[12px] border border-slate-200/80 overflow-hidden bg-slate-100/80 shrink-0 relative shadow-2xs">
                 <img
                   src={
                     courseThumbnailPreview ||
@@ -121,8 +121,8 @@ const CourseBasicInfoCard = ({
               {!isReadOnly && (
                 <div className="flex-1 space-y-2">
                   <div className="flex items-center gap-3">
-                    <label className="cursor-pointer px-3.5 py-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 text-xs font-semibold rounded-lg shadow-2xs transition-colors flex items-center gap-2">
-                      <Upload className="w-3.5 h-3.5 text-gray-500" />
+                    <label className="cursor-pointer px-3.5 py-2 bg-white/85 border border-slate-300/80 hover:bg-white text-[#1E293B] text-xs font-semibold rounded-[10px] shadow-2xs transition-colors flex items-center gap-2">
+                      <Upload className="w-3.5 h-3.5 text-[#475569]" aria-hidden="true" />
                       <span>{courseThumbnailFile ? 'Ganti File Dipilih' : 'Pilih File Thumbnail'}</span>
                       <input
                         type="file"
@@ -135,17 +135,17 @@ const CourseBasicInfoCard = ({
                       <button
                         type="button"
                         onClick={handleRemoveCourseThumbnail}
-                        className="text-xs text-red-600 hover:text-red-700 font-semibold cursor-pointer"
+                        className="text-xs text-red-700 hover:text-red-800 font-semibold cursor-pointer"
                       >
                         Batal Pilih
                       </button>
                     )}
                   </div>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-[#475569]">
                     Format yang didukung: JPG, JPEG, PNG, WEBP. Maksimal 2MB. Gambar ini tampil di kartu kursus katalog dan dasbor peserta.
                   </p>
                   {courseThumbnailFile && (
-                    <p className="text-xs text-teal-700 font-medium">
+                    <p className="text-xs text-[#1D4ED8] font-medium">
                       File baru terpilih: <strong>{courseThumbnailFile.name}</strong> (klik <em>Simpan Perubahan</em> di bawah untuk menerapkan)
                     </p>
                   )}
@@ -155,19 +155,19 @@ const CourseBasicInfoCard = ({
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Judul Kursus</label>
+            <label className="block text-sm font-semibold text-[#1E293B] mb-2">Judul Kursus</label>
             <input
               type="text"
               disabled={isReadOnly}
               value={course.judul_pembelajaran || ''}
               onChange={(e) => setCourse({ ...course, judul_pembelajaran: e.target.value })}
-              className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 disabled:bg-gray-100 disabled:text-gray-500"
+              className="w-full px-4 py-2.5 bg-white/85 border border-slate-300/80 rounded-[12px] text-sm text-[#1E293B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8] disabled:bg-slate-100/70 disabled:text-[#475569]"
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Kategori</label>
+              <label className="block text-sm font-semibold text-[#1E293B] mb-2">Kategori</label>
               <div className="relative">
                 <select
                   disabled={isReadOnly}
@@ -183,7 +183,7 @@ const CourseBasicInfoCard = ({
                       kategori: catObj ? catObj.nama_kategori : val
                     });
                   }}
-                  className="w-full appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 pr-10 disabled:bg-gray-100 disabled:text-gray-500"
+                  className="w-full appearance-none bg-white/85 border border-slate-300/80 rounded-[12px] px-4 py-2.5 text-sm text-[#1E293B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8] pr-10 disabled:bg-slate-100/70 disabled:text-[#475569]"
                 >
                   {categories.length > 0 ? (
                     categories.map((c) => (
@@ -201,28 +201,28 @@ const CourseBasicInfoCard = ({
                     </>
                   )}
                 </select>
-                <ChevronDown className="w-4 h-4 text-gray-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <ChevronDown className="w-4 h-4 text-[#475569] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Target Capaian Pembelajaran</label>
+              <label className="block text-sm font-semibold text-[#1E293B] mb-2">Target Capaian Pembelajaran</label>
               <input
                 type="text"
                 disabled={isReadOnly}
                 value={course.capaian_pembelajaran || ''}
                 onChange={(e) => setCourse({ ...course, capaian_pembelajaran: e.target.value })}
                 placeholder="Contoh: Menguasai prinsip integritas birokrasi"
-                className="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 disabled:bg-gray-100 disabled:text-gray-500"
+                className="w-full px-4 py-2.5 bg-white/85 border border-slate-300/80 rounded-[12px] text-sm text-[#1E293B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8] disabled:bg-slate-100/70 disabled:text-[#475569]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Deskripsi Kursus</label>
+            <label className="block text-sm font-semibold text-[#1E293B] mb-2">Deskripsi Kursus</label>
             <textarea
               rows="3"
               disabled={isReadOnly}
-              className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 resize-none disabled:bg-gray-100 disabled:text-gray-500"
+              className="w-full px-4 py-3 bg-white/85 border border-slate-300/80 rounded-[12px] text-sm text-[#1E293B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8] resize-none disabled:bg-slate-100/70 disabled:text-[#475569]"
               value={course.deskripsi === '-' ? '' : course.deskripsi || ''}
               onChange={(e) => setCourse({ ...course, deskripsi: e.target.value })}
               placeholder="Tuliskan deskripsi lengkap mengenai tujuan dan target pelatihan ini..."
@@ -230,19 +230,19 @@ const CourseBasicInfoCard = ({
           </div>
 
           {/* Pengaturan Request Akses Peserta */}
-          <div className="bg-teal-50/60 border border-teal-200/90 rounded-xl p-4 sm:p-5">
+          <div className="ui-glass-subcard bg-blue-50/45 border-blue-200/80 rounded-[14px] p-4 sm:p-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-teal-100 text-[#0F766E] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-9 h-9 rounded-[10px] bg-blue-100 text-[#1D4ED8] flex items-center justify-center shrink-0 mt-0.5">
                   <Lock className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">Perlu Permintaan Akses (Request Akses Peserta)</h4>
-                  <p className="text-xs text-gray-600 mt-0.5 leading-relaxed">
+                  <h4 className="text-sm font-bold text-[#1E293B]">Perlu Permintaan Akses (Request Akses Peserta)</h4>
+                  <p className="text-xs text-[#475569] mt-0.5 leading-relaxed">
                     Jika diaktifkan, peserta harus meminta akses terlebih dahulu. Anda (Admin Komunitas) yang akan memvalidasi dan menyetujui sebelum peserta dapat membuka katalog modul dan materi kursus ini.
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-bold ${course.butuh_persetujuan ? 'bg-purple-100 text-purple-800 border border-purple-200' : 'bg-gray-100 text-gray-700 border border-gray-200'}`}>
+                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-bold ${course.butuh_persetujuan ? 'bg-purple-100 text-purple-800 border border-purple-200' : 'bg-slate-100 text-[#1E293B] border border-slate-200'}`}>
                       {course.butuh_persetujuan ? (
                         <>
                           <Lock className="w-3 h-3 text-purple-700" aria-hidden="true" />
@@ -250,13 +250,13 @@ const CourseBasicInfoCard = ({
                         </>
                       ) : (
                         <>
-                          <Globe className="w-3 h-3 text-gray-600" aria-hidden="true" />
+                          <Globe className="w-3 h-3 text-[#475569]" aria-hidden="true" />
                           <span>Mode: Terbuka Langsung</span>
                         </>
                       )}
                     </span>
                     {course.pending_request_count > 0 && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
                         {course.pending_request_count} Permintaan Akses Menunggu
                       </span>
                     )}
@@ -271,26 +271,26 @@ const CourseBasicInfoCard = ({
                     onChange={(e) => setCourse({ ...course, butuh_persetujuan: e.target.checked })}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0F766E]"></div>
+                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1D4ED8]"></div>
                 </label>
               )}
             </div>
           </div>
 
           {/* Pengaturan Sertifikat Ber-TTE (BSrE & 2 Halaman) */}
-          <div className="bg-teal-50/70 border border-teal-200 rounded-xl p-4 sm:p-5 space-y-3">
+          <div className="ui-glass-subcard bg-indigo-50/40 border-indigo-200/80 rounded-[14px] p-4 sm:p-5 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${(course.memerlukan_tte ?? course.requires_tte) ? 'bg-teal-700 text-white' : 'bg-gray-200 text-gray-700'}`}>
+                <div className={`w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0 mt-0.5 ${(course.memerlukan_tte ?? course.requires_tte) ? 'bg-[#1D4ED8] text-white' : 'bg-slate-200 text-[#1E293B]'}`}>
                   <ShieldCheck className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">Sertifikat Ber-TTE Resmi B-Sign (2 Halaman & Lampiran JP)</h4>
-                  <p className="text-xs text-gray-600 mt-0.5 leading-relaxed">
+                  <h4 className="text-sm font-bold text-[#1E293B]">Sertifikat Ber-TTE Resmi B-Sign (2 Halaman & Lampiran JP)</h4>
+                  <p className="text-xs text-[#475569] mt-0.5 leading-relaxed">
                     Jika diaktifkan, sertifikat kelulusan kursus ini akan memiliki masa tunggu (cooldown) 3 hari untuk penandatanganan elektronik resmi B-Sign BSrE dan memuat rincian materi & JP pada Halaman 2.
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-bold ${(course.memerlukan_tte ?? course.requires_tte) ? 'bg-teal-100 text-teal-900 border border-teal-200' : 'bg-gray-100 text-gray-700 border border-gray-200'}`}>
+                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-bold ${(course.memerlukan_tte ?? course.requires_tte) ? 'bg-blue-100 text-[#1E40AF] border border-blue-200' : 'bg-slate-100 text-[#1E293B] border border-slate-200'}`}>
                       {(course.memerlukan_tte ?? course.requires_tte) ? 'Mode: Wajib TTE (2 Halaman)' : 'Mode: Sertifikat Reguler (1 Halaman)'}
                     </span>
                   </div>
@@ -304,26 +304,26 @@ const CourseBasicInfoCard = ({
                     onChange={(e) => setCourse({ ...course, memerlukan_tte: e.target.checked })}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0F766E]"></div>
+                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1D4ED8]"></div>
                 </label>
               )}
             </div>
           </div>
 
           {/* Pengaturan Kode Akses Kursus */}
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4">
+          <div className="ui-glass-subcard rounded-[14px] p-4 sm:p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-slate-200/80 text-slate-800 flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-9 h-9 rounded-[10px] bg-slate-200/80 text-[#1E293B] flex items-center justify-center shrink-0 mt-0.5">
                   <KeyRound className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">Gunakan Kode Akses Kursus (Enrollment Key)</h4>
-                  <p className="text-xs text-gray-600 mt-0.5 leading-relaxed">
+                  <h4 className="text-sm font-bold text-[#1E293B]">Gunakan Kode Akses Kursus (Enrollment Key)</h4>
+                  <p className="text-xs text-[#475569] mt-0.5 leading-relaxed">
                     Jika diaktifkan, peserta wajib memasukkan kode akses yang Anda tentukan saat mendaftar kursus ini di katalog pembelajaran.
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-bold ${course.wajib_kode_akses ? 'bg-teal-100 text-teal-900 border border-teal-200' : 'bg-gray-100 text-gray-700 border border-gray-200'}`}>
+                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-bold ${course.wajib_kode_akses ? 'bg-blue-100 text-[#1E40AF] border border-blue-200' : 'bg-slate-100 text-[#1E293B] border border-slate-200'}`}>
                       <KeyRound className="w-3 h-3" aria-hidden="true" />
                       <span>{course.wajib_kode_akses ? 'Wajib Kode Akses' : 'Tanpa Kode Akses'}</span>
                     </span>
@@ -338,14 +338,14 @@ const CourseBasicInfoCard = ({
                     onChange={(e) => setCourse({ ...course, wajib_kode_akses: e.target.checked })}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0F766E]"></div>
+                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1D4ED8]"></div>
                 </label>
               )}
             </div>
 
             {course.wajib_kode_akses && (
               <div className="pt-3 border-t border-slate-200/80">
-                <label htmlFor="course-access-code-input" className="block text-xs font-bold text-gray-700 mb-1.5">
+                <label htmlFor="course-access-code-input" className="block text-xs font-bold text-[#1E293B] mb-1.5">
                   Kode Akses Pelatihan
                 </label>
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-lg">
@@ -358,13 +358,13 @@ const CourseBasicInfoCard = ({
                       onChange={(e) => setCourse({ ...course, kode_akses: e.target.value })}
                       placeholder="Contoh: KPK-INTEGRITAS-2026"
                       maxLength={50}
-                      className="w-full px-3.5 py-2 pr-10 bg-white border border-gray-300 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600"
+                      className="w-full px-3.5 py-2 pr-10 bg-white/85 border border-slate-300/80 rounded-[10px] text-sm font-mono text-[#1E293B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowAccessCode((prev) => !prev)}
                       aria-label={showAccessCode ? 'Sembunyikan kode akses' : 'Tampilkan kode akses'}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 p-1 cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#1E293B] p-1 cursor-pointer"
                     >
                       {showAccessCode ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
                     </button>
@@ -373,7 +373,7 @@ const CourseBasicInfoCard = ({
                     type="button"
                     onClick={handleCopyAccessCode}
                     disabled={!course.kode_akses}
-                    className="px-3.5 py-2 bg-white hover:bg-gray-50 disabled:opacity-50 text-gray-700 border border-gray-300 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="px-3.5 py-2 bg-white/85 hover:bg-white disabled:opacity-50 text-[#1E293B] border border-slate-300/80 rounded-[10px] text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     {copiedCode ? (
                       <>
@@ -382,13 +382,13 @@ const CourseBasicInfoCard = ({
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5 text-gray-500" aria-hidden="true" />
+                        <Copy className="w-3.5 h-3.5 text-[#475569]" aria-hidden="true" />
                         <span>Salin Kode</span>
                       </>
                     )}
                   </button>
                 </div>
-                <p className="text-[11px] text-gray-500 mt-1.5">
+                <p className="text-[11px] text-[#475569] mt-1.5">
                   Bagikan kode akses ini kepada peserta yang berhak mengikuti pelatihan. Klik tombol Simpan Perubahan untuk menyimpan kode.
                 </p>
               </div>
