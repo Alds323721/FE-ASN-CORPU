@@ -19,7 +19,7 @@ const AdminKomunitasHeader = ({
   const hasSearch = typeof setSearchQuery === 'function';
 
   return (
-    <header className="min-h-[68px] border-b border-slate-200/70 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3">
+    <header className="sticky top-0 z-30 backdrop-blur-[16px] bg-white/75 border-b border-white/85 min-h-16 py-2 sm:py-0 sm:h-16 flex items-center justify-between gap-3 px-4 sm:px-5 lg:px-6 transition-all shadow-[0_4px_20px_rgba(15,23,42,0.04)]">
       <div className="flex items-center gap-3 flex-1 min-w-0">
         <button
           type="button"

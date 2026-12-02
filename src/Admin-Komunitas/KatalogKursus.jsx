@@ -207,7 +207,7 @@ const KatalogKursus = ({ onNavigate, onLogout }) => {
       setSearchQuery={setSearchQuery}
       searchPlaceholder="Cari judul atau kategori kursus..."
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="w-full">
         {/* Page Header */}
         <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>

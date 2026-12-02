@@ -369,7 +369,7 @@ const BankSoal = ({ onNavigate, onLogout }) => {
       setSearchQuery={(val) => { setSearchQuery(val); setCurrentPage(1); }}
       searchPlaceholder="Cari butir soal..."
     >
-      <div className="max-w-5xl mx-auto space-y-6 pb-8">
+      <div className="max-w-7xl mx-auto space-y-6 pb-8">
         {/* Breadcrumb Back Link */}
         <div>
           <button

@@ -95,12 +95,26 @@ const AdminKomunitasSidebar = ({
 
       <aside
         aria-label="Sidebar Admin Komunitas"
-        className={`fixed left-0 top-0 bottom-0 z-50 flex flex-col transition-all duration-200 ease-out bg-white/95 lg:bg-transparent lg:static lg:z-20 lg:h-auto lg:shrink-0 border-r border-slate-200/70 ${
-          isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
-        } lg:translate-x-0 lg:shadow-none ${
-          isCollapsed ? 'w-[240px] lg:w-20' : 'w-[240px]'
+        className={`fixed left-0 top-0 lg:my-3 lg:ml-4 z-50 h-screen lg:h-[calc(100vh-1.5rem)] flex flex-col transition-all duration-300 ease-out bg-white/95 lg:bg-white/75 lg:backdrop-blur-[16px] border border-white/90 shadow-[0_20px_50px_rgba(15,23,42,0.08)] rounded-r-3xl lg:rounded-3xl ${
+          isOpen ? 'translate-x-0' : '-translate-x-full'
+        } lg:translate-x-0 ${
+          isCollapsed ? 'w-64 lg:w-20' : 'w-64'
         }`}
       >
+        <button
+          type="button"
+          onClick={() => setIsCollapsed(!isCollapsed)}
+          className="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white border border-slate-200 text-[#475569] hover:text-[#1D4ED8] hover:border-blue-200 items-center justify-center shadow-sm transition-colors cursor-pointer z-30"
+          title={isCollapsed ? 'Buka Sidebar' : 'Ciutkan Sidebar'}
+          aria-label={isCollapsed ? 'Buka Sidebar' : 'Ciutkan Sidebar'}
+        >
+          {isCollapsed ? (
+            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+          ) : (
+            <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          )}
+        </button>
+
         {/* Logo & Profile Header */}
         <div className={`border-b border-slate-200/70 flex items-center justify-between gap-2 relative ${isCollapsed ? 'p-4 lg:px-2 lg:py-4' : 'p-4 sm:p-5'}`}>
           <div className={`flex-1 min-w-0 ${isCollapsed ? 'lg:hidden' : 'block'}`}>
@@ -147,24 +161,15 @@ const AdminKomunitasSidebar = ({
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
-
-          <button
-            type="button"
-            onClick={() => setIsCollapsed(!isCollapsed)}
-            className="hidden lg:flex absolute -right-3.5 top-6 w-7 h-7 rounded-full bg-white border border-slate-200 text-[#475569] hover:text-[#1D4ED8] hover:border-blue-200 items-center justify-center shadow-sm transition-colors cursor-pointer z-30"
-            title={isCollapsed ? 'Buka Sidebar' : 'Ciutkan Sidebar'}
-            aria-label={isCollapsed ? 'Buka Sidebar' : 'Ciutkan Sidebar'}
-          >
-            {isCollapsed ? (
-              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-            ) : (
-              <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            )}
-          </button>
         </div>
 
         {/* Navigation Menu Items */}
-        <nav className="flex-1 py-4 px-3 space-y-1.5" aria-label="Navigasi Admin Komunitas">
+        <nav
+          className={`flex-1 py-4 px-3 space-y-1.5 transition-all duration-200 ${
+            isCollapsed ? 'overflow-visible' : 'overflow-y-auto overflow-x-hidden'
+          }`}
+          aria-label="Navigasi Admin Komunitas"
+        >
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeMenu === item.id;

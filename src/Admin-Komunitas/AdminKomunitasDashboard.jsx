@@ -503,7 +503,7 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
       setSearchQuery={setHeaderSearchQuery}
       searchPlaceholder="Cari pembelajaran atau aktivitas..."
       filterSlot={filterControl}
-      mainClassName="space-y-4 sm:space-y-5 !py-4 lg:!py-5"
+      mainClassName="max-w-7xl mx-auto space-y-4 sm:space-y-5"
     >
       {/* Top Page Title & Action Row */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -560,7 +560,7 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
 
       {/* KPI Summary Cards */}
       <section aria-label="Statistik Utama">
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           <StatPill
             title="TOTAL PESERTA"
             value={stats.totalPeserta}

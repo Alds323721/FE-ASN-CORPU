@@ -3,7 +3,7 @@ import adminKomunitasBg from '../assets/admin-komunitas-bg.webp';
 
 const AdminKomunitasSkeleton = ({ variant = 'dashboard' }) => {
   return (
-    <div className="admin-komunitas-shell min-h-dvh bg-gradient-to-br from-[#F3F5F9] via-[#EAEFF7] to-[#F3F5F9] relative p-2 sm:p-4 lg:p-6 flex flex-col">
+    <div className="admin-komunitas-shell min-h-screen flex w-full bg-gradient-to-br from-[#F3F5F9] via-[#EAEFF7] to-[#F3F5F9] relative overflow-x-hidden">
       <img
         src={adminKomunitasBg}
         alt=""
@@ -14,35 +14,34 @@ const AdminKomunitasSkeleton = ({ variant = 'dashboard' }) => {
       />
       <div aria-hidden="true" className="fixed inset-0 bg-[#F3F5F9]/25 pointer-events-none z-0" />
 
-      <div className="app-glass-shell relative z-10 w-full max-w-[1440px] mx-auto flex-1 flex flex-col lg:flex-row overflow-hidden">
-        {/* Compact Closed Sidebar Skeleton (matches default collapsed state) */}
-        <div className="hidden lg:flex w-20 border-r border-slate-200/70 flex-col items-center py-4 px-2.5 space-y-5 shrink-0">
-          <div className="w-14 h-9 rounded-[12px] bg-white/85 border border-[#F1F5F9] animate-pulse shrink-0" />
-          <div className="space-y-2 flex-1 w-full flex flex-col items-center pt-2">
-            {[...Array(5)].map((_, i) => (
-              <div key={i} className="w-11 h-11 rounded-[12px] bg-white/70 animate-pulse" />
-            ))}
-          </div>
-          <div className="space-y-2 w-full flex flex-col items-center">
-            <div className="w-11 h-11 rounded-[12px] bg-blue-100/75 animate-pulse" />
-            <div className="w-11 h-11 rounded-[12px] bg-white/70 animate-pulse" />
+      {/* Compact Closed Sidebar Skeleton (matches default collapsed state) */}
+      <div className="hidden lg:flex fixed left-0 top-0 lg:my-3 lg:ml-4 z-50 h-[calc(100vh-1.5rem)] w-20 rounded-3xl bg-white/75 backdrop-blur-[16px] border border-white/90 shadow-[0_20px_50px_rgba(15,23,42,0.08)] flex-col items-center py-4 px-2.5 space-y-5 shrink-0">
+        <div className="w-14 h-9 rounded-[12px] bg-white/85 border border-[#F1F5F9] animate-pulse shrink-0" />
+        <div className="space-y-2 flex-1 w-full flex flex-col items-center pt-2">
+          {[...Array(5)].map((_, i) => (
+            <div key={i} className="w-11 h-11 rounded-[12px] bg-white/70 animate-pulse" />
+          ))}
+        </div>
+        <div className="space-y-2 w-full flex flex-col items-center">
+          <div className="w-11 h-11 rounded-[12px] bg-blue-100/75 animate-pulse" />
+          <div className="w-11 h-11 rounded-[12px] bg-white/70 animate-pulse" />
+        </div>
+      </div>
+
+      {/* Main Content Skeleton */}
+      <div className="relative z-10 flex-1 flex flex-col min-h-screen w-full min-w-0 lg:ml-28">
+        {/* Header Skeleton */}
+        <div className="sticky top-0 z-30 h-16 backdrop-blur-[16px] bg-white/75 border-b border-white/85 flex items-center justify-between px-4 sm:px-5 lg:px-6 shadow-[0_4px_20px_rgba(15,23,42,0.04)]">
+          <div className="w-48 sm:w-80 h-10 bg-white rounded-[12px] border border-[#E2E8F0] animate-pulse" />
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-full bg-white/80 animate-pulse" />
+            <div className="w-9 h-9 rounded-full bg-white/80 animate-pulse" />
           </div>
         </div>
 
-        {/* Main Content Skeleton */}
-        <div className="flex-1 min-w-0 flex flex-col">
-          {/* Header Skeleton */}
-          <div className="h-[68px] border-b border-slate-200/70 flex items-center justify-between px-4 sm:px-6 lg:px-8">
-            <div className="w-48 sm:w-80 h-10 bg-white rounded-[12px] border border-[#E2E8F0] animate-pulse" />
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 rounded-full bg-white/80 animate-pulse" />
-              <div className="w-9 h-9 rounded-full bg-white/80 animate-pulse" />
-            </div>
-          </div>
-
-          {variant === 'detail' ? (
-            <div className="flex-1 p-4 sm:p-6 lg:p-8" aria-busy="true" aria-label="Memuat detail kursus Admin Komunitas">
-              <div className="max-w-4xl mx-auto space-y-6">
+        {variant === 'detail' ? (
+          <div className="flex-1 p-4 sm:p-5 lg:p-6 w-full" aria-busy="true" aria-label="Memuat detail kursus Admin Komunitas">
+            <div className="max-w-7xl mx-auto space-y-6">
                 {/* Back button & course heading */}
                 <div className="space-y-3">
                   <div className="h-4 w-52 bg-slate-200/80 rounded animate-pulse" />
@@ -97,7 +96,7 @@ const AdminKomunitasSkeleton = ({ variant = 'dashboard' }) => {
               </div>
             </div>
           ) : (
-            <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8" aria-busy="true" aria-label="Memuat halaman Admin Komunitas">
+            <div className="flex-1 p-4 sm:p-5 lg:p-6 w-full space-y-6 sm:space-y-8" aria-busy="true" aria-label="Memuat halaman Admin Komunitas">
             {/* Heading Skeleton */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-2">
@@ -112,7 +111,7 @@ const AdminKomunitasSkeleton = ({ variant = 'dashboard' }) => {
             </div>
 
             {/* Stat Cards Skeleton */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {[...Array(4)].map((_, i) => (
                 <div key={i} className="ui-clean-card p-5 h-36 flex flex-col justify-between animate-pulse">
                   <div className="flex items-center gap-3">
@@ -164,7 +163,6 @@ const AdminKomunitasSkeleton = ({ variant = 'dashboard' }) => {
             </div>
           </div>
           )}
-        </div>
       </div>
     </div>
   );
