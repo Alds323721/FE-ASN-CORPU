@@ -197,4 +197,38 @@ describe('NotificationBell & NotificationDropdown', () => {
     fireEvent.click(screen.getByRole('button', { name: /hapus semua notifikasi/i }));
     await waitFor(() => expect(mockDeleteAllNotifications).toHaveBeenCalledTimes(1));
   });
+
+  it('portals notification dialog to document.body with full mobile viewport insets even inside backdrop-blurred header wrapper', async () => {
+    const originalInnerWidth = window.innerWidth;
+    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 393 });
+
+    try {
+      const { container } = render(
+        <header className="backdrop-blur-[16px]">
+          <div className="backdrop-blur-[16px] w-12">
+            <NotificationBell onNavigate={vi.fn()} isDark />
+          </div>
+        </header>
+      );
+
+      const bellButton = await screen.findByRole('button', { name: /notifikasi/i });
+      fireEvent.click(bellButton);
+
+      const dialog = await screen.findByRole('dialog', { name: /notifikasi/i });
+      expect(container.contains(dialog)).toBe(false);
+      expect(document.body.contains(dialog)).toBe(true);
+      expect(dialog.getAttribute('aria-modal')).toBe('true');
+      expect(dialog.style.left).toBe('12px');
+      expect(dialog.style.right).toBe('12px');
+
+      await screen.findByText('Pengajuan Modul Disetujui');
+      fireEvent.mouseDown(dialog);
+      expect(screen.queryByRole('dialog')).toBeTruthy();
+
+      fireEvent.mouseDown(document.body);
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    } finally {
+      Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: originalInnerWidth });
+    }
+  });
 });

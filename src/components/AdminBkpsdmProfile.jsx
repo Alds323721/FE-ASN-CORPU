@@ -107,7 +107,7 @@ const AdminBkpsdmProfile = ({ currentUser, onNavigate, variant = 'sidebar' }) =>
 
   if (variant === 'header') {
     return (
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         <div className="p-0.5 rounded-full backdrop-blur-[16px] bg-slate-900/65 border border-white/[0.08] shadow-sm flex items-center justify-center">
           <NotificationBell onNavigate={onNavigate} isDark />
         </div>
@@ -141,7 +141,7 @@ const AdminBkpsdmProfile = ({ currentUser, onNavigate, variant = 'sidebar' }) =>
           </button>
 
           {isOpen && (
-            <div className="absolute right-0 top-full mt-2 w-64 backdrop-blur-2xl bg-[#0f141d]/95 rounded-2xl shadow-2xl border border-white/15 py-2 z-[70] animate-in fade-in slide-in-from-top-2 duration-150">
+            <div className="absolute right-0 top-full mt-2 w-64 max-w-[calc(100dvw-1.5rem)] backdrop-blur-2xl bg-[#0f141d]/95 rounded-2xl shadow-2xl border border-white/15 py-2 z-[70] animate-in fade-in slide-in-from-top-2 duration-150">
               <div className="px-4 py-3 border-b border-white/[0.08]">
                 <p className="text-sm font-bold text-white truncate">
                   {displayName}

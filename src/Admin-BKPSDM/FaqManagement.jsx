@@ -228,35 +228,36 @@ const AdminSidebar = ({
 
 const AdminHeader = ({ setIsOpen, searchTerm, setSearchTerm, onNavigate }) => {
   return (
-    <header className="backdrop-blur-[16px] bg-slate-900/65 border-b border-white/[0.08] h-16 flex items-center justify-between px-4 lg:px-8 sticky top-0 z-30 transition-all shadow-sm">
-      <div className="flex items-center gap-3 sm:gap-4">
+    <header className="backdrop-blur-[16px] bg-slate-900/65 border-b border-white/[0.08] min-h-16 py-2 sm:py-0 sm:h-16 flex items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 sticky top-0 z-30 transition-all shadow-sm">
+      <div className="flex items-center gap-2 sm:gap-4 min-w-0 flex-1">
         <button
           type="button"
           onClick={() => typeof setIsOpen === 'function' && setIsOpen(true)}
-          className="p-2 -ml-2 text-slate-300 hover:text-white hover:bg-white/[0.1] rounded-2xl lg:hidden transition-colors cursor-pointer"
+          className="min-h-11 min-w-11 lg:min-h-9 lg:min-w-9 inline-flex items-center justify-center -ml-2 text-slate-300 hover:text-white hover:bg-white/[0.1] rounded-2xl lg:hidden transition-colors cursor-pointer shrink-0"
           aria-label="Buka Menu"
         >
           <Menu className="w-5 h-5" />
         </button>
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          <h1 className="text-xs sm:text-sm md:text-base font-bold text-white tracking-wider font-stretch-pro">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 sm:order-2">
+            <img src={logoBuleleng} alt="Logo Pemkab Buleleng" className="w-4 h-4 sm:w-7 sm:h-7 object-contain drop-shadow" />
+            <img src={asnCorpuLogo} alt="Logo ASN CORPU" className="w-4 h-4 sm:w-7 sm:h-7 object-contain drop-shadow" />
+          </div>
+          <h1 className="text-[13px] sm:text-sm md:text-base font-bold text-white tracking-wide sm:tracking-wider font-stretch-pro leading-tight sm:order-1">
             Kelola FAQ
           </h1>
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <img src={logoBuleleng} alt="Logo Pemkab Buleleng" className="w-6 h-6 sm:w-7 sm:h-7 object-contain drop-shadow" />
-            <img src={asnCorpuLogo} alt="Logo ASN CORPU" className="w-6 h-6 sm:w-7 sm:h-7 object-contain drop-shadow" />
-          </div>
         </div>
       </div>
 
-      <div className="flex items-center gap-3 sm:gap-4">
-        {/* Search input in Header matching user layout preferences */}
-        <div className="relative w-40 sm:w-64 md:w-80">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {/* Search input in Header for Desktop/Tablet wide screens */}
+        <div className="hidden md:block relative md:w-64 lg:w-80">
           <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-            <Search className="h-4 w-4 text-slate-400" />
+            <Search className="h-4 w-4 text-slate-400" aria-hidden="true" />
           </div>
           <input
-            type="text"
+            type="search"
+            aria-label="Cari FAQ"
             value={searchTerm || ''}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Cari FAQ..."
@@ -579,20 +580,45 @@ export default function FaqManagement({ onNavigate, onLogout }) {
               </p>
             </div>
 
+            {/* Search input for Mobile & Compact Tablet (moved out of header) */}
+            <div className="md:hidden relative w-full z-10">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                <Search className="h-4 w-4 text-slate-400" aria-hidden="true" />
+              </div>
+              <input
+                type="search"
+                aria-label="Cari FAQ"
+                value={searchTerm || ''}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Cari FAQ..."
+                className="w-full min-h-[44px] pl-10 pr-10 py-2.5 backdrop-blur-[16px] bg-slate-950/55 hover:bg-slate-950/70 focus:bg-slate-950/85 border border-white/[0.08] rounded-2xl text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:border-teal-400/50 transition-all"
+              />
+              {searchTerm && (
+                <button
+                  type="button"
+                  onClick={() => setSearchTerm('')}
+                  aria-label="Bersihkan pencarian FAQ"
+                  className="absolute inset-y-0 right-1 min-w-10 flex items-center justify-center text-slate-400 hover:text-white cursor-pointer"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
             <div className="flex items-center gap-2.5 relative z-10">
               <button
                 type="button"
                 onClick={() => fetchFaqs()}
                 title="Muat Ulang"
                 aria-label="Muat ulang daftar FAQ"
-                className="p-3 text-slate-300 backdrop-blur-[16px] bg-slate-950/50 hover:bg-slate-900/80 border border-white/[0.08] hover:text-white rounded-2xl transition-all shadow-md cursor-pointer hover:scale-105 active:scale-95"
+                className="min-h-11 min-w-11 inline-flex items-center justify-center p-3 text-slate-300 backdrop-blur-[16px] bg-slate-950/50 hover:bg-slate-900/80 border border-white/[0.08] hover:text-white rounded-2xl transition-all shadow-md cursor-pointer hover:scale-105 active:scale-95"
               >
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={handleOpenAddModal}
-                className="flex items-center gap-2 px-5 py-3 bg-teal-500 hover:bg-teal-400 text-slate-950 rounded-2xl text-xs sm:text-sm font-bold shadow-[0_0_20px_rgba(20,184,166,0.4)] transition-all cursor-pointer hover:scale-105 active:scale-95 font-urbanist"
+                className="min-h-11 flex-1 sm:flex-initial justify-center flex items-center gap-2 px-5 py-3 bg-teal-500 hover:bg-teal-400 text-slate-950 rounded-2xl text-xs sm:text-sm font-bold shadow-[0_0_20px_rgba(20,184,166,0.4)] transition-all cursor-pointer hover:scale-105 active:scale-95 font-urbanist"
               >
                 <Plus className="w-4 h-4" aria-hidden="true" />
                 <span>Tambah FAQ</span>

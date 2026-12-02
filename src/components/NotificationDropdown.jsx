@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React, { forwardRef, useId } from 'react';
 import {
   AlertCircle,
   Bell,
@@ -57,43 +57,69 @@ const getTypeIcon = (type, isDark = false) => {
   }
 };
 
-export default function NotificationDropdown({
-  id,
-  isDark = false,
-  notifications,
-  unreadCount,
-  loading,
-  error,
-  permissionState,
-  enablingPush,
-  deletingId,
-  onClose,
-  onRetry,
-  onEnablePush,
-  onMarkAsRead,
-  onMarkAllAsRead,
-  onDeleteNotification,
-  onDeleteAllNotifications,
-  onSelectNotification,
-  hasMore,
-  onLoadMore,
-  loadingMore,
-}) {
+const NotificationDropdown = forwardRef(function NotificationDropdown(
+  {
+    id,
+    isDark = false,
+    panelLayout = null,
+    notifications,
+    unreadCount,
+    loading,
+    error,
+    permissionState,
+    enablingPush,
+    deletingId,
+    onClose,
+    onRetry,
+    onEnablePush,
+    onMarkAsRead,
+    onMarkAllAsRead,
+    onDeleteNotification,
+    onDeleteAllNotifications,
+    onSelectNotification,
+    hasMore,
+    onLoadMore,
+    loadingMore,
+  },
+  ref
+) {
   const headingId = useId();
   const hasBulkActions = unreadCount > 0 || notifications.length > 0;
+  const isMobile = Boolean(panelLayout?.isMobile);
+  const topPx = panelLayout?.top ?? 68;
+
+  const dialogStyle = panelLayout
+    ? isMobile
+      ? {
+          top: `${topPx}px`,
+          left: '12px',
+          right: '12px',
+          maxHeight: `calc(100dvh - ${topPx}px - 16px)`,
+        }
+      : {
+          top: `${topPx}px`,
+          right: `${panelLayout.right ?? 16}px`,
+          width: 'min(420px, calc(100% - 2rem))',
+          maxHeight: `calc(100dvh - ${topPx}px - 16px)`,
+        }
+    : undefined;
 
   return (
     <div
+      ref={ref}
       id={id}
       role="dialog"
-      aria-modal="false"
+      aria-modal={isMobile ? 'true' : 'false'}
       aria-labelledby={headingId}
-      className={`fixed inset-x-3 top-[4.25rem] sm:inset-x-auto sm:absolute sm:right-0 sm:top-full sm:mt-2.5 sm:w-[420px] sm:max-w-[calc(100vw-2rem)] rounded-[24px] z-[80] overflow-hidden overscroll-contain animate-in fade-in slide-in-from-top-2 duration-200 ${
+      style={dialogStyle}
+      className={`fixed flex flex-col rounded-[22px] sm:rounded-[24px] z-[80] overflow-hidden overscroll-contain animate-in fade-in slide-in-from-top-2 duration-200 ${
+        panelLayout ? '' : 'inset-x-3 top-[4.25rem] sm:inset-x-auto sm:right-4 sm:w-[min(420px,calc(100%-2rem))] max-h-[calc(100dvh-5.5rem)]'
+      } ${
         isDark ? 'ios-glass-modal text-slate-100' : 'ios-glass-modal-light text-slate-900'
       }`}
     >
       <div
-        className={`px-4 py-3.5 border-b ${
+        className={`shrink-0 px-4 py-3.5 border-b ${
           isDark
             ? 'bg-white/[0.04] border-white/[0.1]'
             : 'bg-white/40 border-slate-900/[0.08]'
@@ -181,7 +207,7 @@ export default function NotificationDropdown({
 
       {permissionState === 'default' && (
         <div
-          className={`px-4 py-3 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 backdrop-blur-md ${
+          className={`shrink-0 px-4 py-3 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 backdrop-blur-md ${
             isDark
               ? 'bg-teal-400/10 border-white/[0.1]'
               : 'bg-teal-500/[0.08] border-teal-500/20'
@@ -219,7 +245,7 @@ export default function NotificationDropdown({
 
       {permissionState === 'denied' && (
         <div
-          className={`px-4 py-2.5 border-b text-xs backdrop-blur-md ${
+          className={`shrink-0 px-4 py-2.5 border-b text-xs backdrop-blur-md ${
             isDark
               ? 'bg-amber-400/15 border-amber-300/25 text-amber-200'
               : 'bg-amber-500/10 border-amber-500/25 text-amber-900'
@@ -230,7 +256,7 @@ export default function NotificationDropdown({
       )}
 
       <div
-        className={`max-h-[min(24rem,calc(100dvh-13rem))] overflow-y-auto overscroll-contain ${
+        className={`flex-1 min-h-0 overflow-y-auto overscroll-contain ${
           isDark ? 'ios-glass-scroll' : 'ios-glass-scroll-light'
         }`}
       >
@@ -336,7 +362,7 @@ export default function NotificationDropdown({
                           className="text-left flex-1 min-w-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-1 group cursor-pointer"
                         >
                           <span
-                            className={`block text-xs leading-snug group-hover:underline ${
+                            className={`block text-xs leading-snug break-words group-hover:underline ${
                               isDark
                                 ? isUnread
                                   ? 'font-bold text-white'
@@ -349,7 +375,7 @@ export default function NotificationDropdown({
                             {item.title}
                           </span>
                           <span
-                            className={`block text-xs mt-1 leading-relaxed line-clamp-3 font-normal ${
+                            className={`block text-xs mt-1 leading-relaxed break-words line-clamp-3 font-normal ${
                               isDark ? 'text-slate-300/90' : 'text-slate-700'
                             }`}
                           >
@@ -449,7 +475,7 @@ export default function NotificationDropdown({
 
       {hasMore && (
         <div
-          className={`px-4 py-2.5 border-t text-center ${
+          className={`shrink-0 px-4 py-2.5 border-t text-center ${
             isDark
               ? 'bg-white/[0.03] border-white/[0.1]'
               : 'bg-white/40 border-slate-900/[0.08]'
@@ -471,4 +497,6 @@ export default function NotificationDropdown({
       )}
     </div>
   );
-}
+});
+
+export default NotificationDropdown;

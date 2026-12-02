@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, useId } from 'react';
+import { createPortal } from 'react-dom';
 import { Bell } from 'lucide-react';
 import Swal from 'sweetalert2';
 import NotificationDropdown from './NotificationDropdown';
@@ -30,9 +31,15 @@ export default function NotificationBell({ onNavigate, isDark = false }) {
   const [enablingPush, setEnablingPush] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [error, setError] = useState(null);
+  const [panelLayout, setPanelLayout] = useState({
+    isMobile: false,
+    top: 68,
+    right: 16,
+  });
 
   const containerRef = useRef(null);
   const bellButtonRef = useRef(null);
+  const dropdownRef = useRef(null);
   const dropdownId = useId();
 
   const loadUnreadCount = useCallback(async () => {
@@ -199,12 +206,33 @@ export default function NotificationBell({ onNavigate, isDark = false }) {
     };
   }, [isOpen, loadNotifications, loadUnreadCount, handleNavigateFromPayload]);
 
+  const updatePanelLayout = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    const isMobileViewport = window.innerWidth < 640;
+    const rect = bellButtonRef.current?.getBoundingClientRect();
+    const rawBottom = rect?.bottom || 0;
+    const top = Math.max(Math.round(rawBottom) + 8, 68);
+    const computedRight = rect && rect.right > 0
+      ? Math.max(16, Math.round(window.innerWidth - rect.right))
+      : 16;
+
+    setPanelLayout({
+      isMobile: isMobileViewport,
+      top,
+      right: computedRight,
+    });
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return undefined;
 
+    updatePanelLayout();
+
     const handleClickOutside = (event) => {
       if (event.target?.closest?.('.swal2-container')) return;
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
+      const insideTrigger = containerRef.current?.contains(event.target);
+      const insideDropdown = dropdownRef.current?.contains(event.target);
+      if (!insideTrigger && !insideDropdown) {
         setIsOpen(false);
       }
     };
@@ -217,13 +245,17 @@ export default function NotificationBell({ onNavigate, isDark = false }) {
       }
     };
 
+    window.addEventListener('resize', updatePanelLayout);
+    window.addEventListener('scroll', updatePanelLayout, true);
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
     return () => {
+      window.removeEventListener('resize', updatePanelLayout);
+      window.removeEventListener('scroll', updatePanelLayout, true);
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, updatePanelLayout]);
 
   const handleCloseDropdown = () => {
     setIsOpen(false);
@@ -232,6 +264,9 @@ export default function NotificationBell({ onNavigate, isDark = false }) {
 
   const handleToggleDropdown = () => {
     const nextOpen = !isOpen;
+    if (nextOpen) {
+      updatePanelLayout();
+    }
     setIsOpen(nextOpen);
     setPermissionState(getNotificationPermissionState());
     if (nextOpen) {
@@ -425,29 +460,41 @@ export default function NotificationBell({ onNavigate, isDark = false }) {
         )}
       </button>
 
-      {isOpen && (
-        <NotificationDropdown
-          id={dropdownId}
-          isDark={isDark}
-          notifications={notifications}
-          unreadCount={unreadCount}
-          loading={loading}
-          error={error}
-          permissionState={permissionState}
-          enablingPush={enablingPush}
-          deletingId={deletingId}
-          onClose={handleCloseDropdown}
-          onRetry={() => loadNotifications(1, false)}
-          onEnablePush={handleEnablePush}
-          onMarkAsRead={handleMarkAsRead}
-          onMarkAllAsRead={handleMarkAllAsRead}
-          onDeleteNotification={handleDeleteNotification}
-          onDeleteAllNotifications={handleDeleteAllNotifications}
-          onSelectNotification={handleSelectNotification}
-          hasMore={currentPage < lastPage}
-          loadingMore={loadingMore}
-          onLoadMore={() => loadNotifications(currentPage + 1, true)}
-        />
+      {isOpen && typeof document !== 'undefined' && createPortal(
+        <>
+          {panelLayout.isMobile && (
+            <div
+              aria-hidden="true"
+              onClick={handleCloseDropdown}
+              className="fixed inset-0 bg-slate-950/45 backdrop-blur-[2px] z-[79] sm:hidden animate-in fade-in duration-150"
+            />
+          )}
+          <NotificationDropdown
+            ref={dropdownRef}
+            id={dropdownId}
+            isDark={isDark}
+            panelLayout={panelLayout}
+            notifications={notifications}
+            unreadCount={unreadCount}
+            loading={loading}
+            error={error}
+            permissionState={permissionState}
+            enablingPush={enablingPush}
+            deletingId={deletingId}
+            onClose={handleCloseDropdown}
+            onRetry={() => loadNotifications(1, false)}
+            onEnablePush={handleEnablePush}
+            onMarkAsRead={handleMarkAsRead}
+            onMarkAllAsRead={handleMarkAllAsRead}
+            onDeleteNotification={handleDeleteNotification}
+            onDeleteAllNotifications={handleDeleteAllNotifications}
+            onSelectNotification={handleSelectNotification}
+            hasMore={currentPage < lastPage}
+            loadingMore={loadingMore}
+            onLoadMore={() => loadNotifications(currentPage + 1, true)}
+          />
+        </>,
+        document.body
       )}
     </div>
   );
