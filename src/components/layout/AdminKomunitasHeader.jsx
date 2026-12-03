@@ -1,8 +1,6 @@
 import React from 'react';
 import { Menu, Search, HelpCircle, X } from 'lucide-react';
 import NotificationBell from '../NotificationBell';
-import userImg from '../../assets/user.png';
-import { getUser, getActiveRole, getRoleAwareDisplayName } from '../../utils/auth';
 
 const AdminKomunitasHeader = ({
   setIsOpen,
@@ -13,9 +11,6 @@ const AdminKomunitasHeader = ({
   onNavigate,
   filterSlot = null,
 }) => {
-  const user = getUser() || {};
-  const activeRole = getActiveRole() || user?.active_role || user?.peran || 'admin_komunitas';
-  const displayName = getRoleAwareDisplayName(activeRole, user?.nama_lengkap);
   const hasSearch = typeof setSearchQuery === 'function';
 
   return (
@@ -85,23 +80,6 @@ const AdminKomunitasHeader = ({
         )}
 
         <NotificationBell onNavigate={onNavigate} isDark={false} />
-
-        <div
-          className="hidden sm:flex items-center gap-2.5 pl-2 ml-1 border-l border-slate-200/70"
-          title={displayName}
-        >
-          <img
-            src={user?.foto_profil_url || user?.avatar || userImg}
-            alt={displayName}
-            width={36}
-            height={36}
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = userImg;
-            }}
-            className="w-9 h-9 rounded-full object-cover border border-white shadow-sm bg-[#EFF6FF]"
-          />
-        </div>
       </div>
     </header>
   );

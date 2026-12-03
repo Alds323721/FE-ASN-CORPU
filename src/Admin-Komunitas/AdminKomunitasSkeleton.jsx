@@ -34,7 +34,7 @@ const AdminKomunitasSkeleton = ({ variant = 'dashboard' }) => {
           <div className="w-48 sm:w-80 h-10 bg-white rounded-[12px] border border-[#E2E8F0] animate-pulse" />
           <div className="flex items-center gap-2">
             <div className="w-10 h-10 rounded-full bg-white/80 animate-pulse" />
-            <div className="w-9 h-9 rounded-full bg-white/80 animate-pulse" />
+            <div className="w-10 h-10 rounded-full bg-white/80 animate-pulse" />
           </div>
         </div>
 
