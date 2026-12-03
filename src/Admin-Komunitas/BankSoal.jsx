@@ -370,40 +370,41 @@ const BankSoal = ({ onNavigate, onLogout }) => {
       searchPlaceholder="Cari butir soal..."
     >
       <div className="max-w-7xl mx-auto space-y-6 pb-8">
-        {/* Breadcrumb Back Link */}
-        <div>
-          <button
-            type="button"
-            onClick={() => onNavigate && onNavigate('detail-kursus')}
-            className="inline-flex items-center gap-2 text-sm text-[#475569] hover:text-[#1D4ED8] font-semibold transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Kembali ke Kelola Kursus
-          </button>
-        </div>
-
-        {/* Page Title & Action Button */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* Page Title, Breadcrumb & Action Button */}
+        <div className="ui-glass-banner ios-glass p-6 sm:py-7 sm:px-8 space-y-2.5">
           <div>
-            <h1 className="text-xl sm:text-[26px] font-bold text-[#1E293B] tracking-[-0.02em] flex flex-wrap items-center gap-2">
-              <span>Bank Soal:</span>
-              {loading && !course ? (
-                <span className="inline-block h-7 w-56 bg-slate-200/80 rounded-[10px] animate-pulse align-middle" />
-              ) : (
-                <span>{course?.judul_pembelajaran || 'Post Test'}</span>
-              )}
-            </h1>
-            <p className="text-xs sm:text-sm text-[#475569] mt-1">
-              Kelola daftar bank butir pertanyaan yang akan diujikan pada Post Test peserta.
-            </p>
+            <button
+              type="button"
+              onClick={() => onNavigate && onNavigate('detail-kursus')}
+              className="inline-flex items-center gap-2 text-sm text-[#475569] hover:text-[#1D4ED8] font-semibold transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Kembali ke Kelola Kursus
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setIsAddModalOpen(true)}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold rounded-[12px] text-xs sm:text-sm transition-colors w-full sm:w-auto shrink-0 cursor-pointer min-h-[44px]"
-          >
-            <Plus className="w-4 h-4" aria-hidden="true" />
-            <span>Tambah Soal</span>
-          </button>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 className="text-xl sm:text-[26px] font-bold text-[#1E293B] tracking-[-0.02em] flex flex-wrap items-center gap-2">
+                <span>Bank Soal:</span>
+                {loading && !course ? (
+                  <span className="inline-block h-7 w-56 bg-slate-200/80 rounded-[10px] animate-pulse align-middle" />
+                ) : (
+                  <span>{course?.judul_pembelajaran || 'Post Test'}</span>
+                )}
+              </h1>
+              <p className="text-xs sm:text-sm text-[#475569] mt-2 max-w-2xl">
+                Kelola daftar bank butir pertanyaan yang akan diujikan pada Post Test peserta.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsAddModalOpen(true)}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold rounded-[12px] text-xs sm:text-sm transition-colors w-full sm:w-auto shrink-0 cursor-pointer min-h-[44px]"
+            >
+              <Plus className="w-4 h-4" aria-hidden="true" />
+              <span>Tambah Soal</span>
+            </button>
+          </div>
         </div>
 
         {/* Form Pengaturan Batas Maksimal Percobaan & Konfigurasi Post Test */}

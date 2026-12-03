@@ -47,14 +47,14 @@ const AdminKomunitasSidebar = ({
           setCurrentUser(res.data);
           localStorage.setItem('user', JSON.stringify(res.data));
         }
-      }).catch(() => {});
+      }).catch(() => { });
 
       api.get('/admin-komunitas/komunitas-saya').then(res => {
         if (res.data?.data?.length > 0) {
           const own = res.data.data.find(k => !k.is_umum) || res.data.data[0];
           setCommunityName(own.nama_komunitas);
         }
-      }).catch(() => {});
+      }).catch(() => { });
     } catch {
       // ignore initial profile sync error
     }
@@ -95,11 +95,9 @@ const AdminKomunitasSidebar = ({
 
       <aside
         aria-label="Sidebar Admin Komunitas"
-        className={`fixed left-0 top-0 lg:my-3 lg:ml-4 z-50 h-screen lg:h-[calc(100vh-1.5rem)] flex flex-col transition-all duration-300 ease-out bg-white/95 lg:bg-white/75 lg:backdrop-blur-[16px] border border-white/90 shadow-[0_20px_50px_rgba(15,23,42,0.08)] rounded-r-3xl lg:rounded-3xl ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:translate-x-0 ${
-          isCollapsed ? 'w-64 lg:w-20' : 'w-64'
-        }`}
+        className={`fixed left-0 top-0 lg:m-4 z-50 h-screen lg:h-[calc(100vh-2rem)] flex flex-col transition-all duration-300 ease-out ios-glass rounded-r-2xl lg:rounded-2xl ${isOpen ? 'translate-x-0' : '-translate-x-full'
+          } lg:translate-x-0 ${isCollapsed ? 'w-64 lg:w-20' : 'w-64'
+          }`}
       >
         <button
           type="button"
@@ -165,9 +163,8 @@ const AdminKomunitasSidebar = ({
 
         {/* Navigation Menu Items */}
         <nav
-          className={`flex-1 py-4 px-3 space-y-1.5 transition-all duration-200 ${
-            isCollapsed ? 'overflow-visible' : 'overflow-y-auto overflow-x-hidden'
-          }`}
+          className={`flex-1 py-4 px-3 space-y-1.5 transition-all duration-200 ${isCollapsed ? 'overflow-visible' : 'overflow-y-auto overflow-x-hidden'
+            }`}
           aria-label="Navigasi Admin Komunitas"
         >
           {menuItems.map((item) => {
@@ -184,13 +181,11 @@ const AdminKomunitasSidebar = ({
                   }}
                   aria-current={isActive ? 'page' : undefined}
                   aria-label={item.label}
-                  className={`relative w-full flex items-center rounded-[12px] text-[13px] transition-all duration-150 cursor-pointer min-h-[44px] ${
-                    isCollapsed ? 'justify-center px-2 py-2.5' : 'gap-3 px-3.5 py-2.5'
-                  } ${
-                    isActive
+                  className={`relative w-full flex items-center rounded-[12px] text-[13px] transition-all duration-150 cursor-pointer min-h-[44px] ${isCollapsed ? 'justify-center px-2.5 py-2.5' : 'gap-3 py-2.5 px-4'
+                    } ${isActive
                       ? 'bg-[#EFF6FF] text-[#1D4ED8] font-bold shadow-2xs'
                       : 'text-[#475569] hover:text-[#1E293B] hover:bg-white/80 font-medium'
-                  }`}
+                    }`}
                 >
                   {isActive && (
                     <span
@@ -200,9 +195,8 @@ const AdminKomunitasSidebar = ({
                   )}
                   <Icon
                     aria-hidden="true"
-                    className={`w-[18px] h-[18px] shrink-0 transition-transform duration-150 group-hover:scale-110 ${
-                      isActive ? 'text-[#1D4ED8]' : 'text-[#475569] group-hover:text-[#1D4ED8]'
-                    }`}
+                    className={`w-[18px] h-[18px] shrink-0 transition-transform duration-150 group-hover:scale-110 ${isActive ? 'text-[#1D4ED8]' : 'text-[#475569] group-hover:text-[#1D4ED8]'
+                      }`}
                   />
                   <span className={`text-left truncate leading-tight ${isCollapsed ? 'lg:hidden' : 'block'}`}>
                     {item.label}
@@ -238,9 +232,8 @@ const AdminKomunitasSidebar = ({
                 if (onNavigate) onNavigate('pusat-bantuan');
                 if (window.innerWidth < 1024) handleClose();
               }}
-              className={`w-full flex items-center rounded-[12px] text-xs font-semibold text-[#1D4ED8] bg-[#EFF6FF] hover:bg-blue-100/80 border border-blue-200/70 transition-all duration-150 cursor-pointer min-h-[44px] ${
-                isCollapsed ? 'justify-center p-2.5' : 'justify-center gap-2 px-3.5 py-2.5'
-              }`}
+              className={`w-full flex items-center rounded-[12px] text-xs font-semibold text-[#1D4ED8] bg-[#EFF6FF] hover:bg-blue-100/80 border border-blue-200/70 transition-all duration-150 cursor-pointer min-h-[44px] ${isCollapsed ? 'justify-center p-2.5' : 'justify-center gap-2 px-3.5 py-2.5'
+                }`}
               aria-label="Bantuan Teknis"
             >
               <HeadphonesIcon className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:scale-110" aria-hidden="true" />
@@ -273,9 +266,8 @@ const AdminKomunitasSidebar = ({
                   });
                 }
               }}
-              className={`w-full flex items-center rounded-[12px] text-xs font-semibold text-[#475569] hover:text-[#B91C1C] hover:bg-[#FEE2E2]/70 transition-all duration-150 cursor-pointer min-h-[44px] ${
-                isCollapsed ? 'justify-center p-2.5' : 'gap-2.5 px-3.5 py-2.5'
-              }`}
+              className={`w-full flex items-center rounded-[12px] text-xs font-semibold text-[#475569] hover:text-[#B91C1C] hover:bg-[#FEE2E2]/70 transition-all duration-150 cursor-pointer min-h-[44px] ${isCollapsed ? 'justify-center p-2.5' : 'gap-2.5 px-3.5 py-2.5'
+                }`}
               aria-label="Keluar"
             >
               <LogOut className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:scale-110" aria-hidden="true" />

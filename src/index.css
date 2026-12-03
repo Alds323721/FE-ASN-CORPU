@@ -6,9 +6,9 @@
 @font-face {
   font-family: 'Stretch Pro';
   src: local('Stretch Pro'), local('StretchPro'), local('StertchPro'),
-       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff2') format('woff2'),
-       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff') format('woff'),
-       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.ttf') format('truetype');
+    url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff2') format('woff2'),
+    url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff') format('woff'),
+    url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -17,9 +17,9 @@
 @font-face {
   font-family: 'StretchPro';
   src: local('Stretch Pro'), local('StretchPro'), local('StertchPro'),
-       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff2') format('woff2'),
-       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff') format('woff'),
-       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.ttf') format('truetype');
+    url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff2') format('woff2'),
+    url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff') format('woff'),
+    url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -28,9 +28,9 @@
 @font-face {
   font-family: 'StertchPro';
   src: local('Stretch Pro'), local('StretchPro'), local('StertchPro'),
-       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff2') format('woff2'),
-       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff') format('woff'),
-       url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.ttf') format('truetype');
+    url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff2') format('woff2'),
+    url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.woff') format('woff'),
+    url('https://db.onlinewebfonts.com/t/bdfb9509197f3e9d0e05e3c1ed2cbafd.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -331,27 +331,36 @@
 }
 
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-9px);
   }
 }
 
 @keyframes floatDelayed {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-9px);
   }
 }
 
 @keyframes floatCard {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-7px);
   }
@@ -378,6 +387,7 @@
     transform: translateY(-100%);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
@@ -389,6 +399,7 @@
     transform: translateX(-24px);
     opacity: 0;
   }
+
   to {
     transform: translateX(0);
     opacity: 1;
@@ -400,6 +411,7 @@
     transform: translateY(28px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
@@ -411,10 +423,12 @@
     transform: scale(0.82) translateY(20px);
     opacity: 0;
   }
+
   70% {
     transform: scale(1.04) translateY(-2px);
     opacity: 0.95;
   }
+
   100% {
     transform: scale(1) translateY(0);
     opacity: 1;
@@ -426,6 +440,7 @@
     transform: translateX(45px) scale(0.96);
     opacity: 0;
   }
+
   to {
     transform: translateX(0) scale(1);
     opacity: 1;
@@ -437,6 +452,7 @@
     transform: scale(0.86) translateY(-16px);
     opacity: 0;
   }
+
   to {
     transform: scale(1) translateY(0);
     opacity: 1;
@@ -448,6 +464,7 @@
     transform: translateY(45px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
@@ -459,6 +476,7 @@
     transform: translateY(22px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
@@ -470,9 +488,11 @@
     transform: translateX(-100%) skewX(-15deg);
     opacity: 0;
   }
+
   25% {
     opacity: 0.35;
   }
+
   100% {
     transform: translateX(250%) skewX(-15deg);
     opacity: 0;
@@ -484,6 +504,7 @@
     opacity: 0;
     transform: scale(0.75);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -495,6 +516,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -556,10 +578,12 @@
     transform: translateY(0);
     opacity: 1;
   }
+
   60% {
     transform: translateY(7px);
     opacity: 0.1;
   }
+
   100% {
     transform: translateY(0);
     opacity: 0;
@@ -574,9 +598,15 @@
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
     @keyframes growProgress {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
     }
+
     .scroll-progress-bar {
       transform-origin: 0 50%;
       animation: growProgress auto linear;
@@ -590,16 +620,19 @@
         opacity: 0.15;
         transform: translateY(32px) scale(0.975);
       }
+
       entry 100%,
       exit 0% {
         opacity: 1;
         transform: translateY(0) scale(1);
       }
+
       exit 100% {
         opacity: 0.15;
         transform: translateY(-32px) scale(0.975);
       }
     }
+
     .scroll-reveal {
       animation: scrollRevealBidirectional auto cubic-bezier(0.16, 1, 0.3, 1) both;
       animation-timeline: view();
@@ -608,6 +641,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .animate-spin-slow,
   .animate-spin-slow-reverse,
   .animate-spin-vivid,
@@ -1012,6 +1046,7 @@ body:has(.admin-dashboard-container) .swal2-popup.swal2-toast:not(.system-swal-t
     opacity: 0;
     translate: 0 12px;
   }
+
   to {
     opacity: 1;
     translate: 0 0;
@@ -1023,6 +1058,7 @@ body:has(.admin-dashboard-container) .swal2-popup.swal2-toast:not(.system-swal-t
     opacity: 0;
     translate: 0 -6px;
   }
+
   to {
     opacity: 1;
     translate: 0 0;
@@ -1033,15 +1069,19 @@ body:has(.admin-dashboard-container) .swal2-popup.swal2-toast:not(.system-swal-t
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
 }
 
 @keyframes adminSkeletonPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.92;
   }
+
   50% {
     opacity: 0.45;
   }
@@ -1068,6 +1108,7 @@ body:has(.admin-dashboard-container) .swal2-popup.swal2-toast:not(.system-swal-t
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .admin-motion-enter,
   .admin-motion-header,
   .admin-motion-tab,
@@ -1081,15 +1122,26 @@ body:has(.admin-dashboard-container) .swal2-popup.swal2-toast:not(.system-swal-t
 }
 
 /* Admin Komunitas: Light Frosted Glassmorphism Design System */
+.ios-glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 10px 30px -6px rgba(15, 23, 42, 0.06),
+    0 4px 12px -2px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
 .admin-komunitas-shell {
-  --bg-canvas: #f3f5f9;
-  --bg-glass-shell: rgba(255, 255, 255, 0.62);
-  --bg-card-solid: rgba(255, 255, 255, 0.82);
-  --bg-subtle: rgba(255, 255, 255, 0.56);
+  --bg-canvas: #f6fcfe;
+  --bg-glass-shell: rgba(255, 255, 255, 0.7);
+  --bg-card-solid: rgba(255, 255, 255, 0.7);
+  --bg-subtle: rgba(255, 255, 255, 0.65);
 
   --text-primary: #1e293b;
   --text-secondary: #475569;
-  /* Slate 600 (#475569) ensures >= 4.5:1 WCAG AA contrast on translucent frosted surfaces */
+  /* Slate 600 (#475569) ensures >= 4.5:1 WCAG AA contrast on frosted light surfaces */
   --text-muted: #475569;
 
   --color-primary: #1d4ed8;
@@ -1103,11 +1155,11 @@ body:has(.admin-dashboard-container) .swal2-popup.swal2-toast:not(.system-swal-t
   --status-warning-bg: #fef3c7;
   --status-warning-text: #b45309;
 
-  --border-glass: rgba(255, 255, 255, 0.9);
-  --border-subtle: rgba(255, 255, 255, 0.85);
-  --shadow-card: 0 12px 32px -6px rgba(15, 23, 42, 0.06),
-                 0 4px 12px -2px rgba(15, 23, 42, 0.03),
-                 inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --border-glass: rgba(255, 255, 255, 0.7);
+  --border-subtle: rgba(255, 255, 255, 0.7);
+  --shadow-card: 0 10px 30px -6px rgba(15, 23, 42, 0.06),
+    0 4px 12px -2px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
   --radius-shell: 28px;
   --radius-card: 20px;
@@ -1122,12 +1174,12 @@ body:has(.admin-dashboard-container) .swal2-popup.swal2-toast:not(.system-swal-t
 }
 
 .app-glass-shell {
-  background: var(--bg-glass-shell, rgba(255, 255, 255, 0.62));
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.9));
+  background: var(--bg-glass-shell, rgba(255, 255, 255, 0.7));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.7));
   border-radius: var(--radius-shell, 28px);
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-card);
 }
 
 @media (max-width: 639px) {
@@ -1136,19 +1188,34 @@ body:has(.admin-dashboard-container) .swal2-popup.swal2-toast:not(.system-swal-t
   }
 }
 
-/* Semi-transparent glass cards & table surfaces (no nested backdrop-filter, keeping R-10 dose cap) */
-.ui-clean-card {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.72) 100%);
-  border-radius: var(--radius-card, 20px);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+/* Cards, Banners, Tab Tracks, and Inner Boxes inside Admin Komunitas apply frosted blur(12px) + white/70 glass */
+.admin-komunitas-shell .ui-clean-card,
+.admin-komunitas-shell .ui-glass-banner,
+.admin-komunitas-shell .ui-glass-tabs {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
   box-shadow: var(--shadow-card);
   color: var(--text-primary, #1e293b);
 }
 
-.ui-glass-subcard {
-  background: rgba(255, 255, 255, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+.admin-komunitas-shell .ui-glass-subcard {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: var(--text-primary, #1e293b);
+}
+
+.admin-komunitas-shell .ui-clean-card,
+.admin-komunitas-shell .ui-glass-banner {
+  border-radius: var(--radius-card, 20px);
+}
+
+.admin-komunitas-shell .ui-glass-tabs {
+  border-radius: 16px;
 }
 
 /* Light Frosted Glassmorphism Modals (backdrop-filter on modals + app shell only) */
@@ -1233,6 +1300,7 @@ body:has(.admin-komunitas-shell) .swal2-popup .swal2-html-container {
     clip-path: inset(-16px 100% -16px -16px);
     opacity: 0.4;
   }
+
   to {
     clip-path: inset(-16px -16px -16px -16px);
     opacity: 1;
@@ -1243,6 +1311,7 @@ body:has(.admin-komunitas-shell) .swal2-popup .swal2-html-container {
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -1253,6 +1322,7 @@ body:has(.admin-komunitas-shell) .swal2-popup .swal2-html-container {
     opacity: 0;
     transform: scale(0.4);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -1264,6 +1334,7 @@ body:has(.admin-komunitas-shell) .swal2-popup .swal2-html-container {
     opacity: 0;
     transform: scaleY(0);
   }
+
   to {
     opacity: 1;
     transform: scaleY(1);
@@ -1275,10 +1346,12 @@ body:has(.admin-komunitas-shell) .swal2-popup .swal2-html-container {
     transform: scale(0.95);
     opacity: 0.75;
   }
+
   70% {
     transform: scale(1.65);
     opacity: 0;
   }
+
   100% {
     transform: scale(1.65);
     opacity: 0;
@@ -1309,6 +1382,7 @@ body:has(.admin-komunitas-shell) .swal2-popup .swal2-html-container {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .admin-komunitas-shell *,
   .admin-komunitas-shell *::before,
   .admin-komunitas-shell *::after {

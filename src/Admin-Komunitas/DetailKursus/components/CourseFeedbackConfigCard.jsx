@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import api from '../../../api/axios';
 import Swal from 'sweetalert2';
 import { Plus, Trash2, Eye, X, Check, HelpCircle, Save } from 'lucide-react';
@@ -42,6 +43,17 @@ export default function CourseFeedbackConfigCard({
       fetchKuesioner();
     }
   }, [courseId]);
+
+  useEffect(() => {
+    if (!showPreviewModal) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setShowPreviewModal(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [showPreviewModal]);
 
   const fetchKuesioner = async () => {
     try {
@@ -304,80 +316,96 @@ export default function CourseFeedbackConfigCard({
       </div>
 
       {/* MODAL PRATINJAU KUESIONER KURSUS (PREVIEW) */}
-      {showPreviewModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 ui-glass-modal-backdrop">
-          <div className="ui-glass-modal max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto space-y-5">
-            <div className="flex items-center justify-between border-b border-slate-200/70 pb-3">
+      {showPreviewModal && typeof document !== 'undefined' && createPortal(
+        <div
+          className="fixed inset-0 z-[80] flex items-center justify-center p-4 ui-glass-modal-backdrop"
+          onClick={() => setShowPreviewModal(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="preview-kuesioner-title"
+            onClick={(e) => e.stopPropagation()}
+            className="ui-glass-modal max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden"
+          >
+            <div className="px-6 pt-5 pb-3.5 border-b border-slate-200/70 flex items-center justify-between shrink-0">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 text-[#1D4ED8] border border-blue-200">
                   Pratinjau Kursus (Tampilan Peserta)
                 </span>
-                <h3 className="font-bold text-[#1E293B] text-lg mt-1">
+                <h3 id="preview-kuesioner-title" className="font-bold text-[#1E293B] text-lg mt-1">
                   Kuesioner Evaluasi & Kepuasan Pelatihan
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowPreviewModal(false)}
-                className="text-[#475569] hover:text-[#1E293B] p-1.5 rounded-[10px] hover:bg-white/80 cursor-pointer"
+                aria-label="Tutup pratinjau kuesioner"
+                className="text-[#475569] hover:text-[#1E293B] min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-[10px] hover:bg-white/80 cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            <p className="text-xs text-[#475569] leading-relaxed">
-              Berikut adalah pratinjau form evaluasi yang akan ditampilkan kepada peserta pada halaman kelulusan. Peserta wajib melengkapi kuesioner ini agar tombol unduh sertifikat resmi menjadi aktif.
-            </p>
+            <div
+              tabIndex={0}
+              className="flex-1 min-h-0 overflow-y-auto px-6 py-4 space-y-4"
+            >
+              <p className="text-xs text-[#475569] leading-relaxed">
+                Berikut adalah pratinjau form evaluasi yang akan ditampilkan kepada peserta pada halaman kelulusan. Peserta wajib melengkapi kuesioner ini agar tombol unduh sertifikat resmi menjadi aktif.
+              </p>
 
-            <div className="space-y-4">
-              {questions.length === 0 ? (
-                <div className="ui-glass-subcard text-center py-8 text-xs text-[#475569] border border-dashed border-slate-300/80 rounded-[14px]">
-                  Belum ada butir pertanyaan kuesioner yang ditambahkan.
-                </div>
-              ) : (
-                questions.map((q, idx) => (
-                <div key={idx} className="ui-glass-subcard p-4 rounded-[14px] space-y-3">
-                  <p className="text-xs font-semibold text-[#1E293B] leading-snug">
-                    <span className="text-[#1D4ED8] font-bold mr-1.5">{idx + 1}.</span>
-                    {q.pertanyaan || `Pertanyaan #${idx + 1}`}
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                    {q.opsi_jawaban.map((opt, oIdx) => {
-                      const isSelected = previewAnswers[idx] === opt;
-                      return (
-                        <button
-                          key={oIdx}
-                          type="button"
-                          onClick={() => setPreviewAnswers({ ...previewAnswers, [idx]: opt })}
-                          className={`px-3 py-2 text-xs font-medium rounded-[10px] border text-left transition-all flex items-center justify-between cursor-pointer ${
-                            isSelected
-                              ? 'bg-blue-50/90 border-[#1D4ED8] text-[#1D4ED8] font-semibold'
-                              : 'bg-white/75 border-slate-200/80 text-[#1E293B] hover:border-blue-300'
-                          }`}
-                        >
-                          <span>{opt}</span>
-                          {isSelected && <Check className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" aria-hidden="true" />}
-                        </button>
-                      );
-                    })}
+              <div className="space-y-4">
+                {questions.length === 0 ? (
+                  <div className="ui-glass-subcard text-center py-8 text-xs text-[#475569] border border-dashed border-slate-300/80 rounded-[14px]">
+                    Belum ada butir pertanyaan kuesioner yang ditambahkan.
                   </div>
-                </div>
-              ))
-            )}
+                ) : (
+                  questions.map((q, idx) => (
+                  <div key={idx} className="ui-glass-subcard p-4 rounded-[14px] space-y-3">
+                    <p className="text-xs font-semibold text-[#1E293B] leading-snug">
+                      <span className="text-[#1D4ED8] font-bold mr-1.5">{idx + 1}.</span>
+                      {q.pertanyaan || `Pertanyaan #${idx + 1}`}
+                    </p>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                      {q.opsi_jawaban.map((opt, oIdx) => {
+                        const isSelected = previewAnswers[idx] === opt;
+                        return (
+                          <button
+                            key={oIdx}
+                            type="button"
+                            onClick={() => setPreviewAnswers({ ...previewAnswers, [idx]: opt })}
+                            className={`px-3 py-2 text-xs font-medium rounded-[10px] border text-left transition-all flex items-center justify-between cursor-pointer ${
+                              isSelected
+                                ? 'bg-blue-50/90 border-[#1D4ED8] text-[#1D4ED8] font-semibold'
+                                : 'bg-white/75 border-slate-200/80 text-[#1E293B] hover:border-blue-300'
+                            }`}
+                          >
+                            <span>{opt}</span>
+                            {isSelected && <Check className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" aria-hidden="true" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))
+              )}
+              </div>
             </div>
 
-            <div className="border-t border-slate-200/70 pt-4 flex justify-end">
+            <div className="px-6 py-4 border-t border-slate-200/70 flex justify-end shrink-0">
               <button
                 type="button"
                 onClick={() => setShowPreviewModal(false)}
-                className="px-5 py-2 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white rounded-[10px] text-xs font-semibold transition-colors cursor-pointer"
+                className="px-5 py-2.5 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white rounded-[10px] text-xs font-semibold transition-colors cursor-pointer min-h-[40px]"
               >
                 Tutup Pratinjau
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

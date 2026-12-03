@@ -19,13 +19,13 @@ const AdminKomunitasHeader = ({
   const hasSearch = typeof setSearchQuery === 'function';
 
   return (
-    <header className="sticky top-0 z-30 backdrop-blur-[16px] bg-white/75 border-b border-white/85 min-h-16 py-2 sm:py-0 sm:h-16 flex items-center justify-between gap-3 px-4 sm:px-5 lg:px-6 transition-all shadow-[0_4px_20px_rgba(15,23,42,0.04)]">
+    <header className="sticky top-0 z-30 ios-glass border-x-0 border-t-0 min-h-[72px] py-2 sm:py-0 sm:h-[72px] flex items-center justify-between gap-3 px-6 lg:px-8 transition-all">
       <div className="flex items-center gap-3 flex-1 min-w-0">
         <button
           type="button"
           onClick={() => typeof setIsOpen === 'function' && setIsOpen(true)}
           aria-expanded={isSidebarOpen}
-          className="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center gap-2 px-2.5 text-[#475569] hover:text-[#1E293B] hover:bg-white/80 rounded-[12px] border border-slate-200/70 transition-colors cursor-pointer shrink-0"
+          className="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center gap-2 px-2.5 text-[#475569] hover:text-[#1E293B] hover:bg-white/60 rounded-[12px] border border-slate-200/70 transition-colors cursor-pointer shrink-0"
           aria-label="Buka Menu Navigasi"
         >
           <Menu className="w-5 h-5" aria-hidden="true" />
@@ -33,7 +33,7 @@ const AdminKomunitasHeader = ({
         </button>
 
         {hasSearch ? (
-          <div className="relative flex-1 max-w-md flex items-center bg-white/80 focus-within:bg-white/95 rounded-[12px] border border-white/90 shadow-[0_4px_14px_rgba(15,23,42,0.04)] focus-within:border-[#1D4ED8] focus-within:ring-2 focus-within:ring-[#1D4ED8]/15 transition-all">
+          <div className="relative flex-1 max-w-md flex items-center ios-glass rounded-[12px] focus-within:border-[#1D4ED8] focus-within:ring-2 focus-within:ring-[#1D4ED8]/15 transition-all">
             <Search className="w-4 h-4 text-[#475569] ml-3.5 shrink-0 pointer-events-none" aria-hidden="true" />
             <label htmlFor="header-search-input" className="sr-only">
               {placeholder}

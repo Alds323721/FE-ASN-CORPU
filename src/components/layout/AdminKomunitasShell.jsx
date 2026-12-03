@@ -18,8 +18,8 @@ const AdminKomunitasShell = ({
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
 
   return (
-    <div className="admin-komunitas-shell min-h-screen flex w-full bg-gradient-to-br from-[#F3F5F9] via-[#EAEFF7] to-[#F3F5F9] relative overflow-x-hidden">
-      {/* Compressed WebP 3D pastel background canvas */}
+    <div className="admin-komunitas-shell min-h-screen flex w-full bg-gradient-to-b from-[#F6FCFE] via-[#F4FAFE] to-[#F0F9FD] relative overflow-x-hidden">
+      {/* Uncropped sharp WebP light technology background canvas */}
       <img
         src={adminKomunitasBg}
         alt=""
@@ -27,11 +27,7 @@ const AdminKomunitasShell = ({
         width={1024}
         height={571}
         fetchPriority="high"
-        className="fixed inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-0"
-      />
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 bg-[#F3F5F9]/25 pointer-events-none z-0"
+        className="fixed inset-0 w-full h-full object-contain object-center pointer-events-none select-none z-0"
       />
 
       <AdminKomunitasSidebar
@@ -59,7 +55,7 @@ const AdminKomunitasShell = ({
           filterSlot={filterSlot}
         />
 
-        <main className={`flex-1 p-4 sm:p-5 lg:p-6 w-full ${mainClassName}`}>
+        <main className={`flex-1 p-6 lg:p-8 w-full ${mainClassName}`}>
           {children}
         </main>
       </div>

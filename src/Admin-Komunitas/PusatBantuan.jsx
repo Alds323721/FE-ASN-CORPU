@@ -89,9 +89,9 @@ const PusatBantuan = ({ onNavigate, onLogout }) => {
       searchPlaceholder="Cari pertanyaan atau kendala..."
     >
       {/* Header title */}
-      <div className="mb-6">
-        <h1 className="text-2xl sm:text-[26px] font-bold text-[#1E293B] tracking-[-0.02em] mb-1">Pusat Bantuan Admin Komunitas</h1>
-        <p className="text-sm text-[#475569]">Cari solusi, baca panduan operasional, atau sampaikan kendala teknis pengelolaan kursus.</p>
+      <div className="ui-glass-banner ios-glass p-6 sm:py-7 sm:px-8 mb-6">
+        <h1 className="text-2xl sm:text-[26px] font-bold text-[#1E293B] tracking-[-0.02em]">Pusat Bantuan Admin Komunitas</h1>
+        <p className="text-sm text-[#475569] mt-2 max-w-2xl">Cari solusi, baca panduan operasional, atau sampaikan kendala teknis pengelolaan kursus.</p>
       </div>
 
       {/* Search Banner */}
@@ -117,10 +117,12 @@ const PusatBantuan = ({ onNavigate, onLogout }) => {
         <div className="flex-1 flex flex-col gap-6 min-w-0">
           {/* Panduan Cepat */}
           <div>
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold text-[#1E293B] text-sm sm:text-base">Panduan Pengelolaan Pembelajaran</h3>
+            <div className="mb-4">
+              <div className="ui-glass-tabs inline-flex items-center justify-between px-4 py-2.5">
+                <h3 className="font-semibold text-[#1E293B] text-sm sm:text-base">Panduan Pengelolaan Pembelajaran</h3>
+              </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
               <button
                 type="button"
                 onClick={() => onNavigate && onNavigate('pelatihan-saya')}

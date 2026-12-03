@@ -209,17 +209,17 @@ const KatalogKursus = ({ onNavigate, onLogout }) => {
     >
       <div className="w-full">
         {/* Page Header */}
-        <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="ui-glass-banner ios-glass p-6 sm:py-7 sm:px-8 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-[26px] font-bold text-[#1E293B] tracking-[-0.02em] mb-1">Katalog Kursus</h1>
-            <p className="text-sm text-[#475569]">Kelola dan tinjau seluruh katalog pembelajaran di komunitas Anda.</p>
+            <h1 className="text-2xl sm:text-[26px] font-bold text-[#1E293B] tracking-[-0.02em]">Katalog Kursus</h1>
+            <p className="text-sm text-[#475569] mt-2 max-w-2xl">Kelola dan tinjau seluruh katalog pembelajaran di komunitas Anda.</p>
           </div>
           <button
             type="button"
             onClick={() => {
               if (onNavigate) onNavigate('pelatihan-saya');
             }}
-            className="bg-[#1D4ED8] hover:bg-[#1E40AF] text-white px-4 py-2.5 rounded-[12px] text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center cursor-pointer min-h-[44px]"
+            className="bg-[#1D4ED8] hover:bg-[#1E40AF] text-white px-4 py-2.5 rounded-[12px] text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 w-full sm:w-auto justify-center cursor-pointer min-h-[44px] shrink-0"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
             <span>Tambah Kursus Baru</span>

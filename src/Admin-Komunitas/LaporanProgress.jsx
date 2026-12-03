@@ -21,18 +21,18 @@ const StatCard = ({
   iconBg = 'bg-[#EFF6FF]',
   iconColor = 'text-[#1D4ED8]',
 }) => (
-  <div className="ui-clean-card p-5 flex flex-col justify-between h-full">
-    <div className="flex items-center gap-3 mb-4">
+  <div className="ui-clean-card ios-glass p-5 sm:p-6 flex flex-col justify-between h-full">
+    <div className="flex items-center gap-3">
       <div className={`w-10 h-10 rounded-full ${iconBg} flex items-center justify-center shrink-0`}>
         <Icon className={`w-5 h-5 ${iconColor}`} aria-hidden="true" />
       </div>
       <h3 className="text-[11px] font-semibold text-[#475569] uppercase tracking-[0.05em]">{title}</h3>
     </div>
-    <div>
-      <h2 className="text-[26px] font-bold text-[#1E293B] leading-[1.2] tracking-[-0.02em] mb-1">
+    <div className="mt-4 sm:mt-5">
+      <h2 className="text-[26px] font-bold text-[#1E293B] leading-[1.2] tracking-[-0.02em]">
         <AnimatedNumber value={value} decimals={decimals} suffix={suffix} useLocale={useLocale} />
       </h2>
-      <p className="text-xs text-[#475569]">{subtitle}</p>
+      <p className="text-xs text-[#475569] mt-1.5 sm:mt-2">{subtitle}</p>
     </div>
   </div>
 );
@@ -458,16 +458,16 @@ const LaporanProgress = ({ onNavigate, onLogout }) => {
     >
       <div className="w-full">
         {/* Page Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div className="ui-glass-banner ios-glass p-6 sm:py-7 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-2xl sm:text-[26px] font-bold text-[#1E293B] tracking-[-0.02em] mb-1">Laporan Progress</h1>
-            <p className="text-sm text-[#475569]">Pantau detail perkembangan peserta dan evaluasi kepuasan pelatihan di komunitas Anda.</p>
+            <h1 className="text-2xl sm:text-[26px] font-bold text-[#1E293B] tracking-[-0.02em]">Laporan Progress</h1>
+            <p className="text-sm text-[#475569] mt-2 max-w-2xl">Pantau detail perkembangan peserta dan evaluasi kepuasan pelatihan di komunitas Anda.</p>
           </div>
           <button
             type="button"
             onClick={handleExportCSV}
             disabled={isExporting || loading}
-            className="flex items-center gap-2 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white px-4 py-2.5 rounded-[12px] text-xs sm:text-sm font-semibold transition-colors w-full sm:w-auto justify-center disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer min-h-[44px]"
+            className="flex items-center gap-2 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white px-4 py-2.5 rounded-[12px] text-xs sm:text-sm font-semibold transition-colors w-full sm:w-auto justify-center disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer min-h-[44px] shrink-0"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>{isExporting ? 'Mengekspor...' : `Export ${activeTab === 'peserta' ? 'Progres' : 'Ulasan'} (CSV)`}</span>
@@ -475,40 +475,42 @@ const LaporanProgress = ({ onNavigate, onLogout }) => {
         </div>
 
         {/* Switcher Tab: Progres Peserta vs Ulasan & Rating */}
-        <div className="flex border-b border-slate-200/80 mb-6 gap-2 sm:gap-6 overflow-x-auto">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('peserta');
-            }}
-            className={`pb-3 text-sm font-semibold transition-colors relative flex items-center gap-2 whitespace-nowrap cursor-pointer px-1 border-b-2 ${activeTab === 'peserta'
-              ? 'text-[#1D4ED8] border-[#1D4ED8]'
-              : 'text-[#475569] border-transparent hover:text-[#1E293B]'
-              }`}
-          >
-            <Users className="w-4 h-4" aria-hidden="true" />
-            <span>Laporan Progres Peserta</span>
-            <span className={`px-2 py-0.5 text-xs rounded-[8px] font-semibold ${activeTab === 'peserta' ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'bg-[#F4F6FA] text-[#475569]'}`}>
-              <AnimatedNumber value={stats.total_peserta} useLocale />
-            </span>
-          </button>
+        <div className="mb-6 overflow-x-auto pb-1">
+          <div className="ui-glass-tabs p-1.5 inline-flex items-center gap-1.5 min-w-max">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('peserta');
+              }}
+              className={`py-2 px-4 rounded-[11px] border text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer min-h-[38px] ${activeTab === 'peserta'
+                ? 'bg-white border-blue-100 text-[#1D4ED8] shadow-[0_2px_8px_rgba(29,78,216,0.08)]'
+                : 'border-transparent text-[#475569] hover:text-[#1E293B] hover:bg-white/70'
+                }`}
+            >
+              <Users className="w-4 h-4" aria-hidden="true" />
+              <span>Laporan Progres Peserta</span>
+              <span className={`px-2 py-0.5 text-xs rounded-[8px] font-semibold ${activeTab === 'peserta' ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'bg-white/85 border border-slate-200/70 text-[#475569]'}`}>
+                <AnimatedNumber value={stats.total_peserta} useLocale />
+              </span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('ulasan');
-            }}
-            className={`pb-3 text-sm font-semibold transition-colors relative flex items-center gap-2 whitespace-nowrap cursor-pointer px-1 border-b-2 ${activeTab === 'ulasan'
-              ? 'text-[#1D4ED8] border-[#1D4ED8]'
-              : 'text-[#475569] border-transparent hover:text-[#1E293B]'
-              }`}
-          >
-            <Star className="w-4 h-4 fill-amber-400 text-amber-500" aria-hidden="true" />
-            <span>Ulasan & Rating Pelatihan</span>
-            <span className="px-2 py-0.5 text-xs rounded-[8px] bg-[#FEF3C7] text-[#B45309] font-semibold">
-              <AnimatedNumber value={stats.total_ulasan || ulasanStats.total_ulasan || 0} useLocale />
-            </span>
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('ulasan');
+              }}
+              className={`py-2 px-4 rounded-[11px] border text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap cursor-pointer min-h-[38px] ${activeTab === 'ulasan'
+                ? 'bg-white border-blue-100 text-[#1D4ED8] shadow-[0_2px_8px_rgba(29,78,216,0.08)]'
+                : 'border-transparent text-[#475569] hover:text-[#1E293B] hover:bg-white/70'
+                }`}
+            >
+              <Star className="w-4 h-4 fill-amber-400 text-amber-500" aria-hidden="true" />
+              <span>Ulasan & Rating Pelatihan</span>
+              <span className="px-2 py-0.5 text-xs rounded-[8px] bg-[#FEF3C7] text-[#B45309] font-semibold">
+                <AnimatedNumber value={stats.total_ulasan || ulasanStats.total_ulasan || 0} useLocale />
+              </span>
+            </button>
+          </div>
         </div>
 
         {/* Stat Cards - Tab Peserta */}
@@ -516,7 +518,7 @@ const LaporanProgress = ({ onNavigate, onLogout }) => {
           loading ? (
             <GlassStatCardSkeleton count={4} />
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-6 sm:mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 mb-6 sm:mb-8">
               <StatCard
                 title="TOTAL PESERTA"
                 value={stats.total_peserta}

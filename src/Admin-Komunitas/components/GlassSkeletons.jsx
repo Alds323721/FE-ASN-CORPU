@@ -2,17 +2,17 @@ import React from 'react';
 
 export const GlassStatCardSkeleton = ({ count = 4, className = 'mb-6 sm:mb-8' }) => (
   <div
-    className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 ${className}`}
+    className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 ${className}`}
     aria-busy="true"
     aria-label="Memuat statistik kartu"
   >
     {[...Array(count)].map((_, idx) => (
-      <div key={idx} className="ui-clean-card p-5 flex flex-col justify-between gap-4 animate-pulse">
+      <div key={idx} className="ui-clean-card ios-glass p-5 sm:p-6 flex flex-col justify-between animate-pulse">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-blue-100/80 shrink-0" />
           <div className="h-3 bg-slate-200/80 rounded w-24" />
         </div>
-        <div className="space-y-2.5">
+        <div className="mt-4 sm:mt-5 space-y-2">
           <div className="h-7 bg-slate-200/90 rounded-md w-20" />
           <div className="h-1 bg-blue-100/70 rounded-full w-full" />
           <div className="h-3 bg-slate-200/70 rounded w-32" />

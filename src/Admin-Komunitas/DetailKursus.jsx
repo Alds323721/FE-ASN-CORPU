@@ -1914,12 +1914,12 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
     >
       <div className="max-w-7xl mx-auto space-y-6 pb-4">
         {/* Top Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-2">
+        <div className="ui-glass-banner ios-glass p-6 sm:py-7 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <button
               type="button"
               onClick={() => onNavigate('pelatihan-saya')}
-              className="flex items-center gap-2 text-sm text-[#475569] hover:text-[#1D4ED8] mb-3 transition-colors font-semibold cursor-pointer"
+              className="flex items-center gap-2 text-sm text-[#475569] hover:text-[#1D4ED8] mb-2.5 transition-colors font-semibold cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Kembali ke Manajemen Pelatihan
             </button>
@@ -1946,11 +1946,11 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
           </div>
 
           {!isReadOnly && (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={handleDeleteCourse}
-                className="flex items-center gap-1.5 px-3.5 py-2 border border-red-200 text-[#B91C1C] hover:bg-[#FEE2E2]/60 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3.5 py-2 border border-red-200 bg-white/75 text-[#B91C1C] hover:bg-[#FEE2E2]/80 rounded-[10px] text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" aria-hidden="true" /> Hapus Pelatihan
               </button>

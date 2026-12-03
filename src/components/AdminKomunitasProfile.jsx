@@ -70,7 +70,7 @@ const AdminKomunitasProfile = ({ currentUser, communityName, onNavigate }) => {
     }
 
     try {
-      await api.post('/switch-role', { target_role: targetRole }).catch(() => {});
+      await api.post('/switch-role', { target_role: targetRole }).catch(() => { });
       setActiveRole(targetRole);
       setIsOpen(false);
 
@@ -111,7 +111,7 @@ const AdminKomunitasProfile = ({ currentUser, communityName, onNavigate }) => {
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-haspopup="menu"
-        className="w-full flex items-center justify-between gap-2 p-2 rounded-[12px] bg-white/80 hover:bg-white border border-[#F1F5F9] hover:border-blue-200/80 transition-all text-left shadow-[0_4px_12px_rgba(15,23,42,0.03)] group cursor-pointer min-h-[44px]"
+        className="w-full flex items-center justify-between gap-2 p-2 rounded-[12px] ios-glass hover:bg-white/50 transition-all text-left group cursor-pointer min-h-[44px]"
         title="Klik untuk melihat menu profil & beralih peran"
       >
         <div className="flex items-center gap-2.5 min-w-0">
@@ -169,11 +169,10 @@ const AdminKomunitasProfile = ({ currentUser, communityName, onNavigate }) => {
                       type="button"
                       role="menuitem"
                       onClick={() => handleRoleSwitch(role)}
-                      className={`w-full text-left px-2.5 py-2 rounded-[10px] text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer min-h-[36px] ${
-                        isActive
-                          ? 'bg-[#1D4ED8] text-white'
-                          : 'text-[#475569] hover:bg-white hover:text-[#1E293B]'
-                      }`}
+                      className={`w-full text-left px-2.5 py-2 rounded-[10px] text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer min-h-[36px] ${isActive
+                        ? 'bg-[#1D4ED8] text-white'
+                        : 'text-[#475569] hover:bg-white hover:text-[#1E293B]'
+                        }`}
                     >
                       <span>{roleLabels[role]?.label || role}</span>
                       {isActive && <Check className="w-3.5 h-3.5 text-white" aria-hidden="true" />}

@@ -15,22 +15,22 @@ import { GlassTableRowsSkeleton } from './components/GlassSkeletons';
 const StatPill = ({ title, value, suffix = '', subtitle, icon: Icon, trend, trendValue, progressPercent = null, loading = false }) => {
   if (loading) {
     return (
-      <div className="ui-clean-card p-4 sm:p-4.5 flex flex-col justify-between gap-3 animate-pulse" aria-busy="true">
+      <div className="ui-clean-card ios-glass p-5 sm:p-6 flex flex-col justify-between animate-pulse" aria-busy="true">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-full bg-blue-100/80 shrink-0" />
           <div className="h-3 bg-slate-200/80 rounded w-24" />
         </div>
-        <div className="space-y-2">
+        <div className="mt-4 sm:mt-5">
           <div className="h-7 bg-slate-200/90 rounded-md w-16" />
-          {progressPercent !== null && <div className="h-1 bg-blue-100/75 rounded-full w-full" />}
-          <div className="h-3 bg-slate-200/70 rounded w-28" />
+          {progressPercent !== null && <div className="h-1 bg-blue-100/75 rounded-full w-full mt-2" />}
+          <div className="h-3 bg-slate-200/70 rounded w-28 mt-1.5 sm:mt-2" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="ui-clean-card p-4 sm:p-4.5 flex flex-col justify-between gap-3">
+    <div className="ui-clean-card ios-glass p-5 sm:p-6 flex flex-col justify-between">
       <div className="flex items-center gap-3">
         <div className="w-9 h-9 rounded-full bg-[#EFF6FF]/90 border border-white/80 text-[#1D4ED8] flex items-center justify-center shrink-0">
           <Icon className="w-4.5 h-4.5" aria-hidden="true" />
@@ -40,13 +40,13 @@ const StatPill = ({ title, value, suffix = '', subtitle, icon: Icon, trend, tren
         </span>
       </div>
 
-      <div>
+      <div className="mt-4 sm:mt-5">
         <h3 className="text-2xl sm:text-[26px] font-bold text-[#1E293B] leading-[1.15] tracking-[-0.02em]">
           <AnimatedNumber value={value} suffix={suffix} />
         </h3>
 
         {progressPercent !== null && (
-          <div className="w-full h-1 bg-slate-200/80 rounded-full overflow-hidden mt-2.5" aria-hidden="true">
+          <div className="w-full h-1 bg-slate-200/80 rounded-full overflow-hidden mt-2" aria-hidden="true">
             <div
               className="h-1 bg-gradient-to-r from-[#2563EB] via-[#6366F1] to-[#A855F7] rounded-full transition-all duration-500"
               style={{ width: `${Math.min(100, Math.max(0, Number(progressPercent) || 0))}%` }}
@@ -55,7 +55,7 @@ const StatPill = ({ title, value, suffix = '', subtitle, icon: Icon, trend, tren
         )}
 
         {trend ? (
-          <div className="flex items-center gap-1.5 mt-1.5">
+          <div className="flex items-center gap-1.5 mt-1.5 sm:mt-2">
             {trend === 'up' ? (
               <TrendingUp className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
             ) : (
@@ -66,7 +66,7 @@ const StatPill = ({ title, value, suffix = '', subtitle, icon: Icon, trend, tren
             </span>
           </div>
         ) : (
-          <p className="text-xs text-[#475569] mt-1.5 font-medium truncate">
+          <p className="text-xs text-[#475569] mt-1.5 sm:mt-2 font-medium truncate">
             {subtitle}
           </p>
         )}
@@ -279,11 +279,10 @@ const LineChartMockup = ({ data = [], loading = false, mode = 'area' }) => {
                       />
                     )}
                     <span
-                      className={`relative block w-3.5 h-3.5 rounded-full border-2 transition-all duration-200 ${
-                        isActive
-                          ? 'scale-125 bg-gradient-to-tr from-[#2563EB] to-[#A855F7] border-white shadow-md ring-2 ring-[#6366F1]/30'
-                          : 'bg-white border-[#4F46E5] hover:border-[#2563EB] hover:scale-110 shadow-xs'
-                      }`}
+                      className={`relative block w-3.5 h-3.5 rounded-full border-2 transition-all duration-200 ${isActive
+                        ? 'scale-125 bg-gradient-to-tr from-[#2563EB] to-[#A855F7] border-white shadow-md ring-2 ring-[#6366F1]/30'
+                        : 'bg-white border-[#4F46E5] hover:border-[#2563EB] hover:scale-110 shadow-xs'
+                        }`}
                     />
                   </span>
                 </button>
@@ -324,11 +323,10 @@ const LineChartMockup = ({ data = [], loading = false, mode = 'area' }) => {
                     className="w-full max-w-[44px] h-full flex items-end justify-center cursor-pointer group focus:outline-none"
                   >
                     <div
-                      className={`w-full rounded-t-[10px] komunitas-chart-bar-grow transition-all duration-200 relative overflow-hidden ${
-                        isActive
-                          ? 'ring-2 ring-[#6366F1]/45 brightness-110 shadow-md'
-                          : 'opacity-90 group-hover:opacity-100'
-                      }`}
+                      className={`w-full rounded-t-[10px] komunitas-chart-bar-grow transition-all duration-200 relative overflow-hidden ${isActive
+                        ? 'ring-2 ring-[#6366F1]/45 brightness-110 shadow-md'
+                        : 'opacity-90 group-hover:opacity-100'
+                        }`}
                       style={{
                         height: `${Math.max(pct, 4)}%`,
                         animationDelay: `${i * 75}ms`,
@@ -361,11 +359,10 @@ const LineChartMockup = ({ data = [], loading = false, mode = 'area' }) => {
               onClick={() => setPinnedPoint((prev) => (prev === idx ? null : idx))}
               onMouseEnter={() => setHoveredPoint(idx)}
               onMouseLeave={() => setHoveredPoint(null)}
-              className={`text-[11px] font-semibold text-center px-1.5 py-0.5 rounded-[6px] transition-colors cursor-pointer ${
-                activePoint === idx
-                  ? 'text-[#1D4ED8] bg-[#EFF6FF]/90'
-                  : 'text-[#475569] hover:text-[#1E293B]'
-              }`}
+              className={`text-[11px] font-semibold text-center px-1.5 py-0.5 rounded-[6px] transition-colors cursor-pointer ${activePoint === idx
+                ? 'text-[#1D4ED8] bg-[#EFF6FF]/90'
+                : 'text-[#475569] hover:text-[#1E293B]'
+                }`}
             >
               {d.month}
             </button>
@@ -503,10 +500,10 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
       setSearchQuery={setHeaderSearchQuery}
       searchPlaceholder="Cari pembelajaran atau aktivitas..."
       filterSlot={filterControl}
-      mainClassName="max-w-7xl mx-auto space-y-4 sm:space-y-5"
+      mainClassName="max-w-7xl mx-auto space-y-5 sm:space-y-6"
     >
       {/* Top Page Title & Action Row */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="ui-glass-banner ios-glass p-6 sm:py-7 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <p className="text-xs font-semibold text-[#1D4ED8] mb-0.5">
             Buleleng ASN Corpu
@@ -514,7 +511,7 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
           <h1 className="text-2xl sm:text-[26px] font-bold text-[#1E293B] leading-[1.2] tracking-[-0.02em]">
             Dashboard Admin Komunitas
           </h1>
-          <p className="text-xs sm:text-sm text-[#475569] mt-1 max-w-2xl leading-snug">
+          <p className="text-xs sm:text-sm text-[#475569] mt-2 max-w-2xl leading-snug">
             Pantau perkembangan pembelajaran, validasi akses peserta, dan evaluasi performa materi komunitas Anda.
           </p>
         </div>
@@ -532,7 +529,7 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
             type="button"
             onClick={() => loadData(true)}
             disabled={loading}
-            className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center rounded-[12px] bg-white/80 hover:bg-white border border-white/90 text-[#475569] hover:text-[#1E293B] transition-colors cursor-pointer disabled:opacity-50"
+            className="min-w-[42px] min-h-[42px] inline-flex items-center justify-center rounded-[12px] bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] hover:text-[#1E293B] transition-colors cursor-pointer disabled:opacity-50"
             title="Segarkan Data"
             aria-label="Segarkan Data Dashboard"
           >
@@ -560,7 +557,7 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
 
       {/* KPI Summary Cards */}
       <section aria-label="Statistik Utama">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
           <StatPill
             title="TOTAL PESERTA"
             value={stats.totalPeserta}
@@ -595,9 +592,9 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
       </section>
 
       {/* Analytics & Right Summary Panel (immediately visible above the fold) */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 items-start">
         {/* Interactive Smooth Trend Chart Card */}
-        <section className="ui-clean-card p-5 lg:col-span-2 flex flex-col gap-3" aria-labelledby="chart-tren-heading">
+        <section className="ui-clean-card ios-glass p-5 sm:p-6 lg:col-span-2 flex flex-col gap-3" aria-labelledby="chart-tren-heading">
           <div className="flex flex-wrap justify-between items-center gap-2.5">
             <div>
               <h2 id="chart-tren-heading" className="text-base sm:text-lg font-semibold text-[#1E293B] tracking-[-0.01em]">
@@ -617,11 +614,10 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
                   type="button"
                   onClick={() => setChartMode('area')}
                   aria-pressed={chartMode === 'area'}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[11px] font-semibold transition-all cursor-pointer ${
-                    chartMode === 'area'
-                      ? 'bg-gradient-to-r from-[#2563EB] to-[#6366F1] text-white shadow-xs'
-                      : 'text-[#475569] hover:text-[#1E293B]'
-                  }`}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[11px] font-semibold transition-all cursor-pointer ${chartMode === 'area'
+                    ? 'bg-gradient-to-r from-[#2563EB] to-[#6366F1] text-white shadow-xs'
+                    : 'text-[#475569] hover:text-[#1E293B]'
+                    }`}
                 >
                   <Activity className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Kurva</span>
@@ -630,11 +626,10 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
                   type="button"
                   onClick={() => setChartMode('bar')}
                   aria-pressed={chartMode === 'bar'}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[11px] font-semibold transition-all cursor-pointer ${
-                    chartMode === 'bar'
-                      ? 'bg-gradient-to-r from-[#6366F1] to-[#A855F7] text-white shadow-xs'
-                      : 'text-[#475569] hover:text-[#1E293B]'
-                  }`}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[11px] font-semibold transition-all cursor-pointer ${chartMode === 'bar'
+                    ? 'bg-gradient-to-r from-[#6366F1] to-[#A855F7] text-white shadow-xs'
+                    : 'text-[#475569] hover:text-[#1E293B]'
+                    }`}
                 >
                   <BarChart2 className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Batang</span>
@@ -649,7 +644,7 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
         </section>
 
         {/* Right Summary & Recent Activity Card */}
-        <section className="ui-clean-card p-5 flex flex-col justify-between gap-4" aria-labelledby="aktivitas-terkini-heading">
+        <section className="ui-clean-card ios-glass p-5 sm:p-6 flex flex-col justify-between gap-4" aria-labelledby="aktivitas-terkini-heading">
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <h2 id="aktivitas-terkini-heading" className="text-base sm:text-lg font-semibold text-[#1E293B] tracking-[-0.01em]">

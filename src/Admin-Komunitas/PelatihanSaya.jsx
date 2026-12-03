@@ -243,10 +243,10 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
 
       <div className="w-full">
         {/* Page Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
+        <div className="ui-glass-banner ios-glass p-6 sm:py-7 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-2xl sm:text-[26px] font-bold text-[#1E293B] tracking-[-0.02em] mb-1">Manajemen Pelatihan</h1>
-            <p className="text-sm text-[#475569]">Kelola konten pelatihan dan pantau progres peserta di komunitas Anda.</p>
+            <h1 className="text-2xl sm:text-[26px] font-bold text-[#1E293B] tracking-[-0.02em]">Manajemen Pelatihan</h1>
+            <p className="text-sm text-[#475569] mt-2 max-w-2xl">Kelola konten pelatihan dan pantau progres peserta di komunitas Anda.</p>
           </div>
           <button
             type="button"
@@ -255,7 +255,7 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
               setCourseThumbnailPreview('');
               setShowCreateModal(true);
             }}
-            className="flex items-center gap-2 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white px-4 py-2.5 rounded-[12px] text-xs sm:text-sm font-semibold transition-colors w-full sm:w-auto justify-center cursor-pointer min-h-[44px]"
+            className="flex items-center gap-2 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white px-4 py-2.5 rounded-[12px] text-xs sm:text-sm font-semibold transition-colors w-full sm:w-auto justify-center cursor-pointer min-h-[44px] shrink-0"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
             <span>Buat Pelatihan Baru</span>
@@ -263,18 +263,18 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
         </div>
 
         {/* Tabs */}
-        <div className="border-b border-slate-200/80 mb-6 overflow-x-auto">
-          <nav className="flex space-x-6 sm:space-x-8 min-w-max" aria-label="Filter status pelatihan">
+        <div className="mb-6 overflow-x-auto pb-1">
+          <nav className="ui-glass-tabs p-1.5 inline-flex items-center gap-1.5 min-w-max" aria-label="Filter status pelatihan">
             {tabs.map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
                 className={`
-                  whitespace-nowrap py-3.5 px-1 border-b-2 font-semibold text-sm cursor-pointer transition-colors
+                  whitespace-nowrap py-2 px-4 rounded-[11px] border font-semibold text-sm cursor-pointer transition-all min-h-[38px]
                   ${activeTab === tab
-                    ? 'border-[#1D4ED8] text-[#1D4ED8]'
-                    : 'border-transparent text-[#475569] hover:text-[#1E293B] hover:border-slate-300'
+                    ? 'bg-white border-blue-100 text-[#1D4ED8] shadow-[0_2px_8px_rgba(29,78,216,0.08)]'
+                    : 'border-transparent text-[#475569] hover:text-[#1E293B] hover:bg-white/70'
                   }
                 `}
               >
