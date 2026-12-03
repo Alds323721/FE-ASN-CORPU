@@ -10,10 +10,13 @@ const CourseReviewSkeleton = () => {
       aria-label="Memuat halaman tinjauan kursus"
     >
       {/* Background Wallpaper Layer */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-slate-950">
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#060D1A]">
         <img
           src={dashboardBg}
-          alt="Ambient Background"
+          alt=""
+          aria-hidden="true"
+          width={1024}
+          height={571}
           className="w-full h-full object-fill"
         />
       </div>

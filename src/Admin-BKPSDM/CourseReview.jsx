@@ -333,10 +333,14 @@ const CourseReview = ({ onNavigate, onLogout }) => {
   return (
     <div className="min-h-screen text-slate-100 flex font-sk-modernist admin-dashboard-container relative overflow-x-hidden selection:bg-teal-500/30 selection:text-teal-200">
       {/* Background Wallpaper Layer (Full visibility without cropping or blur) */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-slate-950">
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#060D1A]">
         <img
           src={dashboardBg}
-          alt="Ambient Background"
+          alt=""
+          aria-hidden="true"
+          width={1024}
+          height={571}
+          fetchPriority="high"
           className="w-full h-full object-fill"
         />
       </div>

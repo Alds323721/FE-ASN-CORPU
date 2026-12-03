@@ -5,10 +5,13 @@ const AdminLoadingSkeleton = () => {
   return (
     <div className="min-h-screen flex relative overflow-hidden font-sans admin-dashboard-container admin-skeleton-shell">
       {/* Background Wallpaper Layer (Full visibility without cropping or blur) */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-slate-950">
-        <img 
-          src={dashboardBg} 
-          alt="Ambient Background" 
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#060D1A]">
+        <img
+          src={dashboardBg}
+          alt=""
+          aria-hidden="true"
+          width={1024}
+          height={571}
           className="w-full h-full object-fill"
         />
       </div>
