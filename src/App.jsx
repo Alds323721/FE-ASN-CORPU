@@ -13,6 +13,7 @@ import TestResult from './pages/TestResult'
 import HelpCenter from './pages/HelpCenter'
 import Certificates from './pages/Certificates'
 import PublicCertificateVerification from './pages/PublicCertificateVerification'
+import SsoCallback from './pages/SsoCallback'
 import LoadingSkeleton from './components/LoadingSkeleton'
 import AdminLoadingSkeleton from './components/AdminLoadingSkeleton'
 import CourseReviewSkeleton from './components/CourseReviewSkeleton'
@@ -73,11 +74,17 @@ const routePaths = {
   'test-result': '/test-result',
   'help-center': '/help-center',
   'validasi-sertifikat': '/validasi-sertifikat',
+  'sso-callback': '/sso/callback',
 };
 
 function App() {
   const [currentRoute, setCurrentRoute] = useState(() => {
     const path = window.location.pathname;
+
+    // Rute Callback SSO SANG BULELENG (harus dicek sebelum checkNewTabTimeout dan auth guard)
+    if (path === '/sso/callback' || path.startsWith('/sso/callback/')) {
+      return 'sso-callback';
+    }
 
     // Rute Publik Validasi Sertifikat (Bisa diakses siapa saja tanpa login saat scan QR Code)
     if (path.startsWith('/validasi-sertifikat') || path.startsWith('/verify-certificate')) {
@@ -243,6 +250,10 @@ function App() {
     // Logika Keamanan: Cegah tombol Back browser kembali ke halaman login saat sudah login
     const handlePopState = (event) => {
       const path = window.location.pathname;
+      if (path === '/sso/callback' || path.startsWith('/sso/callback/')) {
+        setCurrentRoute('sso-callback');
+        return;
+      }
       if (path.startsWith('/validasi-sertifikat') || path.startsWith('/verify-certificate')) {
         setCurrentRoute('validasi-sertifikat');
         return;
@@ -466,6 +477,19 @@ function App() {
   }
 
   const renderRoute = () => {
+    // Rute Callback SSO SANG BULELENG
+    if (currentRoute === 'sso-callback') {
+      return (
+        <SsoCallback
+          onLoginSuccess={handleLoginSuccess}
+          onBackToHome={() => {
+            window.history.replaceState({ route: 'portal' }, '', '/');
+            setCurrentRoute('portal');
+          }}
+        />
+      );
+    }
+
     // Rute Publik Validasi Sertifikat dapat diakses siapa pun tanpa login
     if (currentRoute === 'validasi-sertifikat') {
       const path = window.location.pathname;

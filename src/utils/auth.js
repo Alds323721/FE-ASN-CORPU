@@ -1,3 +1,4 @@
+import Swal from 'sweetalert2';
 import api from '../api/axios';
 import { removeCurrentFcmToken } from '../services/pushNotificationService';
 
@@ -6,6 +7,7 @@ export const AUTH_KEYS = [
   'token',
   'user',
   'active_role',
+  'auth_source',
   'current_route',
   'userCourseId',
   'userModulId',
@@ -167,16 +169,31 @@ export const NEW_TAB_TIMEOUT_MS = 5 * 60 * 1000; // 5 menit
 /**
  * Simpan data autentikasi baru saat login berhasil
  */
-export const setAuth = (token, user) => {
+export const setAuth = (token, user, authSource = 'local') => {
   if (token) localStorage.setItem('access_token', token);
   if (user) {
     localStorage.setItem('user', JSON.stringify(user));
     const initialRole = user.active_role || (Array.isArray(user.roles) && user.roles[0]) || user.peran || 'peserta';
     localStorage.setItem('active_role', initialRole);
   }
+  localStorage.setItem('auth_source', authSource === 'sso' ? 'sso' : 'local');
   // Catat waktu login untuk faktor keamanan timeout pada tab baru
   localStorage.setItem('login_timestamp', Date.now().toString());
   sessionStorage.setItem('tab_session_initialized', 'true');
+};
+
+/**
+ * Mengambil sumber autentikasi sesi saat ini ('sso' atau 'local')
+ */
+export const getAuthSource = () => {
+  return localStorage.getItem('auth_source') || 'local';
+};
+
+/**
+ * Memeriksa apakah sesi aktif berasal dari login SSO
+ */
+export const isSsoSession = () => {
+  return getAuthSource() === 'sso';
 };
 
 /**
@@ -224,11 +241,60 @@ export const checkNewTabTimeout = () => {
   return false;
 };
 
+let ssoLogoutDialogOpen = false;
+
 /**
  * Log out user secara menyeluruh (Single Source of Truth)
  * @param {Function} [navigateCallback] - fungsi navigasi (opsional)
  */
-export const logout = (navigateCallback) => {
+export const logout = async (navigateCallback) => {
+  if (isSsoSession()) {
+    if (ssoLogoutDialogOpen) {
+      return;
+    }
+
+    ssoLogoutDialogOpen = true;
+    try {
+      const result = await Swal.fire({
+        title: 'Keluar dari Sesi SSO',
+        text: 'Pilih keluar dari layanan CORPU saja atau keluar total dari seluruh layanan SSO SANG BULELENG.',
+        icon: 'question',
+        showDenyButton: true,
+        showCancelButton: true,
+        confirmButtonText: 'Keluar Layanan Ini (Lokal)',
+        denyButtonText: 'Keluar Total (Semua Layanan SSO)',
+        cancelButtonText: 'Batal',
+        confirmButtonColor: '#1D315F',
+        denyButtonColor: '#B91C1C',
+        cancelButtonColor: '#4B5563',
+        reverseButtons: false,
+      });
+
+      if (!result.isConfirmed && !result.isDenied) {
+        return;
+      }
+
+      const mode = result.isDenied ? 'global' : 'local';
+      let redirectUrl = '/';
+
+      try {
+        await removeCurrentFcmToken().catch(() => {});
+        const response = await api.post('/sso/logout', { mode });
+        if (response?.data?.redirect_url) {
+          redirectUrl = response.data.redirect_url;
+        }
+      } catch (e) {
+        redirectUrl = '/';
+      }
+
+      clearAuth();
+      window.location.assign(redirectUrl || '/');
+    } finally {
+      ssoLogoutDialogOpen = false;
+    }
+    return;
+  }
+
   // Opsional: Beritahu backend untuk revoke token secara fire-and-forget
   try {
     removeCurrentFcmToken().catch(() => {});

@@ -15,6 +15,7 @@ import {
   Check,
   Mail,
   ShieldCheck,
+  KeyRound,
   Loader2,
   AlertCircle
 } from 'lucide-react';
@@ -29,6 +30,7 @@ export default function AuthModal({
   const [error, setError] = useState('');
   const [loginErrorType, setLoginErrorType] = useState('');
   const [loading, setLoading] = useState(false);
+  const [ssoLoading, setSsoLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
@@ -238,7 +240,7 @@ export default function AuthModal({
       });
       sessionStorage.removeItem('bkpsdm_login_lockout_until');
       setRemainingAttempts(null);
-      setAuth(response.data.access_token, response.data.user);
+      setAuth(response.data.access_token, response.data.user, 'local');
       onLogin();
     } catch (err) {
       loginRecaptchaRef.current?.reset();
@@ -306,6 +308,28 @@ export default function AuthModal({
       }
     } finally {
       setResetLoading(false);
+    }
+  };
+
+  const handleSsoLogin = async () => {
+    if (ssoLoading || loading) return;
+    setError('');
+    setLoginErrorType('');
+    setResetSuccess('');
+    setSsoLoading(true);
+    try {
+      const response = await api.get('/sso/login-url');
+      const targetUrl = response.data?.url;
+      if (!targetUrl) {
+        throw new Error('URL login SSO tidak tersedia.');
+      }
+      window.location.assign(targetUrl);
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          'Layanan SSO belum dapat diakses saat ini. Anda dapat masuk menggunakan akun lokal.'
+      );
+      setSsoLoading(false);
     }
   };
 
@@ -988,7 +1012,37 @@ export default function AuthModal({
                 )}
               </div>
             ) : (
-              <form onSubmit={handleLoginSubmit}>
+              <>
+                <div className="mb-5">
+                  <button
+                    type="button"
+                    onClick={handleSsoLogin}
+                    disabled={ssoLoading || loading}
+                    className="w-full min-h-[44px] bg-[#1D315F] text-white font-semibold py-2.5 sm:py-3 px-4 rounded-lg hover:bg-[#152747] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D315F] transition-colors text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    {ssoLoading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                        <span>Mengarahkan ke SSO...</span>
+                      </>
+                    ) : (
+                      <>
+                        <KeyRound className="w-4 h-4 sm:w-5 sm:h-5 text-[#3FCDC1]" aria-hidden="true" />
+                        <span>Masuk dengan SSO SANG BULELENG</span>
+                      </>
+                    )}
+                  </button>
+
+                  <div className="relative flex items-center my-4">
+                    <div className="flex-grow border-t border-gray-200" />
+                    <span className="mx-3 text-[11px] font-semibold text-gray-500 uppercase tracking-wide">
+                      atau masuk dengan akun lokal
+                    </span>
+                    <div className="flex-grow border-t border-gray-200" />
+                  </div>
+                </div>
+
+                <form onSubmit={handleLoginSubmit}>
                 <div className="mb-4 sm:mb-5">
                   <label className="block text-[#1D315F] text-xs sm:text-sm font-semibold mb-1.5 sm:mb-2">NIP</label>
                   <div className="relative">
@@ -1140,6 +1194,7 @@ export default function AuthModal({
                   Khusus Pegawai ASN & Tim Pembelajaran Terdaftar
                 </p>
               </form>
+              </>
             )}
           </div>
 
