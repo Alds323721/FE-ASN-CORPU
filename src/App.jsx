@@ -75,15 +75,19 @@ const routePaths = {
   'help-center': '/help-center',
   'validasi-sertifikat': '/validasi-sertifikat',
   'sso-callback': '/sso/callback',
+  'sso-login': '/sso/login',
 };
 
 function App() {
   const [currentRoute, setCurrentRoute] = useState(() => {
     const path = window.location.pathname;
 
-    // Rute Callback SSO SANG BULELENG (harus dicek sebelum checkNewTabTimeout dan auth guard)
+    // Rute Callback & Auto-Launch SSO SANG BULELENG (harus dicek sebelum checkNewTabTimeout dan auth guard)
     if (path === '/sso/callback' || path.startsWith('/sso/callback/')) {
       return 'sso-callback';
+    }
+    if (path === '/sso/login' || path.startsWith('/sso/login/')) {
+      return 'sso-login';
     }
 
     // Rute Publik Validasi Sertifikat (Bisa diakses siapa saja tanpa login saat scan QR Code)
@@ -252,6 +256,10 @@ function App() {
       const path = window.location.pathname;
       if (path === '/sso/callback' || path.startsWith('/sso/callback/')) {
         setCurrentRoute('sso-callback');
+        return;
+      }
+      if (path === '/sso/login' || path.startsWith('/sso/login/')) {
+        setCurrentRoute('sso-login');
         return;
       }
       if (path.startsWith('/validasi-sertifikat') || path.startsWith('/verify-certificate')) {
@@ -477,10 +485,11 @@ function App() {
   }
 
   const renderRoute = () => {
-    // Rute Callback SSO SANG BULELENG
-    if (currentRoute === 'sso-callback') {
+    // Rute Callback & Auto-Launch SSO SANG BULELENG
+    if (currentRoute === 'sso-callback' || currentRoute === 'sso-login') {
       return (
         <SsoCallback
+          mode={currentRoute === 'sso-login' ? 'launch' : 'callback'}
           onLoginSuccess={handleLoginSuccess}
           onBackToHome={() => {
             window.history.replaceState({ route: 'portal' }, '', '/');

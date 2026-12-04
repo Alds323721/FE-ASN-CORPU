@@ -45,9 +45,10 @@ describe('SSO auth utilities and callback', () => {
       writable: true,
       value: {
         ...originalLocation,
-        pathname: '/',
+        pathname: '/sso/callback',
         search: '',
-        href: 'http://localhost:5173/',
+        hash: '',
+        href: 'http://localhost:5173/sso/callback',
         assign: vi.fn(),
         replace: vi.fn(),
       },
@@ -91,7 +92,6 @@ describe('SSO auth utilities and callback', () => {
   });
 
   it('handles SSO dual-tier logout for local, global, and cancelled choices', async () => {
-    // 1. Cancel keeps session intact
     setAuth('sso-token-1', { nip: '123', roles: ['peserta'] }, 'sso');
     Swal.fire.mockResolvedValueOnce({ isConfirmed: false, isDenied: false, isDismissed: true });
 
@@ -99,7 +99,6 @@ describe('SSO auth utilities and callback', () => {
     expect(api.post).not.toHaveBeenCalled();
     expect(getToken()).toBe('sso-token-1');
 
-    // 2. Local SSO logout
     Swal.fire.mockResolvedValueOnce({ isConfirmed: true, isDenied: false });
     api.post.mockResolvedValueOnce({
       data: { redirect_url: 'https://sso.bllkom.site/layanan-berakhir?app=corpu' },
@@ -112,7 +111,6 @@ describe('SSO auth utilities and callback', () => {
       'https://sso.bllkom.site/layanan-berakhir?app=corpu'
     );
 
-    // 3. Global SSO logout
     setAuth('sso-token-2', { nip: '123', roles: ['peserta'] }, 'sso');
     Swal.fire.mockResolvedValueOnce({ isConfirmed: false, isDenied: true });
     api.post.mockResolvedValueOnce({
@@ -132,6 +130,7 @@ describe('SSO auth utilities and callback', () => {
 
   it('SsoCallback sends single callback request under StrictMode and stores sso auth', async () => {
     window.location.search = '?code=auth-code-123&state=state-xyz';
+    sessionStorage.setItem('sso_auto_launch_ts', String(Date.now()));
     api.post.mockResolvedValueOnce({
       data: {
         access_token: 'sanctum-sso-token',
@@ -160,31 +159,139 @@ describe('SSO auth utilities and callback', () => {
       code: 'auth-code-123',
       state: 'state-xyz',
     });
+    expect(sessionStorage.getItem('sso_auto_launch_ts')).toBeNull();
     expect(getToken()).toBe('sanctum-sso-token');
     expect(isSsoSession()).toBe(true);
   });
 
-  it('SsoCallback shows error on Keycloak error param, missing params, and backend 403', async () => {
+  it('SsoCallback reads code and state from URL hash fragment fallback', async () => {
+    window.location.search = '';
+    window.location.hash = '#code=hash-code-1&state=hash-state-1';
+    api.post.mockResolvedValueOnce({
+      data: {
+        access_token: 'sanctum-hash-token',
+        auth_source: 'sso',
+        user: {
+          nip: '199001012020011001',
+          roles: ['peserta'],
+          active_role: 'peserta',
+        },
+      },
+    });
+
+    const onLoginSuccess = vi.fn();
+    render(<SsoCallback onLoginSuccess={onLoginSuccess} onBackToHome={vi.fn()} />);
+
+    await waitFor(() => {
+      expect(onLoginSuccess).toHaveBeenCalledTimes(1);
+    });
+
+    expect(api.post).toHaveBeenCalledWith('/sso/callback', {
+      code: 'hash-code-1',
+      state: 'hash-state-1',
+    });
+  });
+
+  it('auto-launches /sso/login-url once under StrictMode when /sso/callback has no code/state and user is unauthenticated', async () => {
+    const keycloakUrl = 'https://sso.bllkom.site/kc/realms/Buleleng/protocol/openid-connect/auth?state=s1';
+    api.get.mockResolvedValueOnce({ data: { url: keycloakUrl } });
+
+    render(
+      <StrictMode>
+        <SsoCallback onLoginSuccess={vi.fn()} onBackToHome={vi.fn()} />
+      </StrictMode>
+    );
+
+    await waitFor(() => {
+      expect(window.location.replace).toHaveBeenCalledWith(keycloakUrl);
+    });
+
+    expect(api.get).toHaveBeenCalledTimes(1);
+    expect(api.get).toHaveBeenCalledWith('/sso/login-url');
+    expect(api.post).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem('sso_auto_launch_ts')).toBeTruthy();
+  });
+
+  it('redirects immediately to dashboard when /sso/callback has no code/state and user is already authenticated', async () => {
+    setAuth('existing-token', { nip: '199001012020011001', roles: ['peserta'], active_role: 'peserta' }, 'sso');
+    const onLoginSuccess = vi.fn();
+
+    render(<SsoCallback onLoginSuccess={onLoginSuccess} onBackToHome={vi.fn()} />);
+
+    await waitFor(() => {
+      expect(onLoginSuccess).toHaveBeenCalledTimes(1);
+    });
+
+    expect(api.get).not.toHaveBeenCalled();
+    expect(api.post).not.toHaveBeenCalled();
+  });
+
+  it('blocks infinite redirect when loop guard is active and allows manual retry', async () => {
+    sessionStorage.setItem('sso_auto_launch_ts', String(Date.now()));
     const onBackToHome = vi.fn();
 
-    // 1. Keycloak error param
+    render(<SsoCallback onLoginSuccess={vi.fn()} onBackToHome={onBackToHome} />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/Parameter otorisasi SSO \(code\/state\) tidak ditemukan/)).toBeTruthy();
+    });
+
+    expect(api.get).not.toHaveBeenCalled();
+
+    const retryUrl = 'https://sso.bllkom.site/kc/realms/Buleleng/protocol/openid-connect/auth?state=retry';
+    api.get.mockResolvedValueOnce({ data: { url: retryUrl } });
+
+    fireEvent.click(screen.getByRole('button', { name: /Coba Masuk SSO Lagi/i }));
+
+    await waitFor(() => {
+      expect(window.location.replace).toHaveBeenCalledWith(retryUrl);
+    });
+    expect(api.get).toHaveBeenCalledWith('/sso/login-url');
+  });
+
+  it('shows server error and back button when GET /sso/login-url fails (e.g. 503)', async () => {
+    api.get.mockRejectedValueOnce({
+      response: { status: 503, data: { message: 'Layanan login SSO belum dikonfigurasi pada server.' } },
+    });
+    const onBackToHome = vi.fn();
+
+    render(<SsoCallback onLoginSuccess={vi.fn()} onBackToHome={onBackToHome} />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Layanan login SSO belum dikonfigurasi pada server.')).toBeTruthy();
+    });
+
+    expect(sessionStorage.getItem('sso_auto_launch_ts')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Kembali ke Beranda/i }));
+    expect(onBackToHome).toHaveBeenCalledTimes(1);
+  });
+
+  it('triggers GET /sso/login-url and redirects in launch mode (/sso/login)', async () => {
+    window.location.pathname = '/sso/login';
+    const launchUrl = 'https://sso.bllkom.site/kc/realms/Buleleng/protocol/openid-connect/auth?state=launch';
+    api.get.mockResolvedValueOnce({ data: { url: launchUrl } });
+
+    render(<SsoCallback mode="launch" onLoginSuccess={vi.fn()} onBackToHome={vi.fn()} />);
+
+    await waitFor(() => {
+      expect(window.location.replace).toHaveBeenCalledWith(launchUrl);
+    });
+    expect(api.get).toHaveBeenCalledTimes(1);
+    expect(api.get).toHaveBeenCalledWith('/sso/login-url');
+  });
+
+  it('SsoCallback shows error on Keycloak error param and backend 403', async () => {
+    const onBackToHome = vi.fn();
+
     window.location.search = '?error=access_denied&error_description=User%20cancelled';
     const { unmount } = render(<SsoCallback onLoginSuccess={vi.fn()} onBackToHome={onBackToHome} />);
     await waitFor(() => {
       expect(screen.getByText(/User cancelled/)).toBeTruthy();
     });
     expect(api.post).not.toHaveBeenCalled();
+    expect(api.get).not.toHaveBeenCalled();
     unmount();
 
-    // 2. Missing code/state
-    window.location.search = '';
-    const view2 = render(<SsoCallback onLoginSuccess={vi.fn()} onBackToHome={onBackToHome} />);
-    await waitFor(() => {
-      expect(screen.getByText(/Parameter otorisasi SSO/)).toBeTruthy();
-    });
-    view2.unmount();
-
-    // 3. Backend 403 error + Back button click
     window.location.search = '?code=bad-code&state=bad-state';
     api.post.mockRejectedValueOnce({
       response: { status: 403, data: { message: 'Akun Anda dinonaktifkan.' } },

@@ -1,27 +1,46 @@
 import { useEffect, useState } from 'react';
-import { AlertCircle, ArrowLeft, Loader2, ShieldCheck } from 'lucide-react';
+import { AlertCircle, ArrowLeft, KeyRound, Loader2, ShieldCheck } from 'lucide-react';
 import api from '../api/axios';
-import { setAuth } from '../utils/auth';
+import { isAuthenticated, setAuth } from '../utils/auth';
+
+const SSO_AUTO_LAUNCH_KEY = 'sso_auto_launch_ts';
+const SSO_LOOP_GUARD_MS = 15_000;
 
 const ssoCallbackRequests = new Map();
+const ssoLoginUrlRequests = new Map();
 
 export function resetSsoCallbackCache() {
   ssoCallbackRequests.clear();
+  ssoLoginUrlRequests.clear();
 }
 
-export default function SsoCallback({ onLoginSuccess, onBackToHome }) {
+function parseOAuthParams() {
+  const searchParams = new URLSearchParams(window.location.search || '');
+  const rawHash = window.location.hash || '';
+  const strippedHash = rawHash.startsWith('#') ? rawHash.slice(1) : rawHash;
+  const hashQuery = strippedHash.includes('?')
+    ? strippedHash.slice(strippedHash.indexOf('?') + 1)
+    : strippedHash;
+  const hashParams = new URLSearchParams(hashQuery.includes('=') ? hashQuery : '');
+
+  return {
+    oauthError: searchParams.get('error') || hashParams.get('error'),
+    oauthErrorDescription: searchParams.get('error_description') || hashParams.get('error_description'),
+    code: searchParams.get('code') || hashParams.get('code'),
+    state: searchParams.get('state') || hashParams.get('state'),
+  };
+}
+
+export default function SsoCallback({ mode = 'callback', onLoginSuccess, onBackToHome }) {
   const [status, setStatus] = useState('loading');
   const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
     let cancelled = false;
-    const params = new URLSearchParams(window.location.search);
-    const oauthError = params.get('error');
-    const oauthErrorDescription = params.get('error_description');
-    const code = params.get('code');
-    const state = params.get('state');
+    const { oauthError, oauthErrorDescription, code, state } = parseOAuthParams();
 
     if (oauthError) {
+      sessionStorage.removeItem(SSO_AUTO_LAUNCH_KEY);
       setStatus('error');
       setErrorMessage(
         oauthErrorDescription
@@ -31,40 +50,96 @@ export default function SsoCallback({ onLoginSuccess, onBackToHome }) {
       return;
     }
 
-    if (!code || !state) {
-      setStatus('error');
-      setErrorMessage('Parameter otorisasi SSO (code/state) tidak ditemukan. Silakan ulangi login dari beranda.');
+    if (mode !== 'launch' && code && state) {
+      sessionStorage.removeItem(SSO_AUTO_LAUNCH_KEY);
+      setStatus('loading');
+
+      const requestKey = `${code}:${state}`;
+      let requestPromise = ssoCallbackRequests.get(requestKey);
+      if (!requestPromise) {
+        requestPromise = api.post('/sso/callback', { code, state }).then((res) => res.data);
+        ssoCallbackRequests.set(requestKey, requestPromise);
+      }
+
+      requestPromise
+        .then((data) => {
+          if (cancelled) return;
+          if (!data?.access_token || !data?.user) {
+            setStatus('error');
+            setErrorMessage('Respons autentikasi SSO dari server tidak lengkap.');
+            return;
+          }
+
+          setAuth(data.access_token, data.user, data.auth_source || 'sso');
+          if (typeof onLoginSuccess === 'function') {
+            onLoginSuccess();
+          } else {
+            window.location.replace('/dashboard');
+          }
+        })
+        .catch((err) => {
+          if (cancelled) return;
+          const msg =
+            err?.response?.data?.message ||
+            'Gagal memverifikasi login SSO SANG BULELENG. Silakan coba kembali.';
+          setStatus('error');
+          setErrorMessage(msg);
+        });
+
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    if (isAuthenticated()) {
+      if (typeof onLoginSuccess === 'function') {
+        onLoginSuccess();
+      } else {
+        window.location.replace('/dashboard');
+      }
       return;
     }
 
-    const requestKey = `${code}:${state}`;
-    let requestPromise = ssoCallbackRequests.get(requestKey);
-    if (!requestPromise) {
-      requestPromise = api.post('/sso/callback', { code, state }).then((res) => res.data);
-      ssoCallbackRequests.set(requestKey, requestPromise);
+    const launchKey = `launch:${mode}:${window.location.pathname}`;
+    let launchPromise = ssoLoginUrlRequests.get(launchKey);
+
+    if (!launchPromise) {
+      const lastLaunchRaw = sessionStorage.getItem(SSO_AUTO_LAUNCH_KEY);
+      const lastLaunchTs = lastLaunchRaw ? Number(lastLaunchRaw) : 0;
+      if (lastLaunchTs > 0 && Date.now() - lastLaunchTs < SSO_LOOP_GUARD_MS) {
+        setStatus('error');
+        setErrorMessage(
+          'Parameter otorisasi SSO (code/state) tidak ditemukan. Silakan ulangi login dari beranda.'
+        );
+        return;
+      }
+
+      sessionStorage.setItem(SSO_AUTO_LAUNCH_KEY, String(Date.now()));
+      launchPromise = api.get('/sso/login-url').then((res) => res.data);
+      ssoLoginUrlRequests.set(launchKey, launchPromise);
     }
 
-    requestPromise
+    setStatus('redirecting');
+
+    launchPromise
       .then((data) => {
         if (cancelled) return;
-        if (!data?.access_token || !data?.user) {
+        if (!data?.url) {
+          sessionStorage.removeItem(SSO_AUTO_LAUNCH_KEY);
+          ssoLoginUrlRequests.delete(launchKey);
           setStatus('error');
-          setErrorMessage('Respons autentikasi SSO dari server tidak lengkap.');
+          setErrorMessage('URL login SSO dari server tidak tersedia. Silakan ulangi login dari beranda.');
           return;
         }
-
-        setAuth(data.access_token, data.user, data.auth_source || 'sso');
-        if (typeof onLoginSuccess === 'function') {
-          onLoginSuccess();
-        } else {
-          window.location.replace('/dashboard');
-        }
+        window.location.replace(data.url);
       })
       .catch((err) => {
         if (cancelled) return;
+        sessionStorage.removeItem(SSO_AUTO_LAUNCH_KEY);
+        ssoLoginUrlRequests.delete(launchKey);
         const msg =
           err?.response?.data?.message ||
-          'Gagal memverifikasi login SSO SANG BULELENG. Silakan coba kembali.';
+          'Layanan SSO belum dapat diakses saat ini. Silakan ulangi login dari beranda.';
         setStatus('error');
         setErrorMessage(msg);
       });
@@ -72,7 +147,31 @@ export default function SsoCallback({ onLoginSuccess, onBackToHome }) {
     return () => {
       cancelled = true;
     };
-  }, [onLoginSuccess]);
+  }, [mode, onLoginSuccess]);
+
+  const handleRetrySsoLogin = async () => {
+    sessionStorage.removeItem(SSO_AUTO_LAUNCH_KEY);
+    ssoLoginUrlRequests.clear();
+    setErrorMessage('');
+    setStatus('redirecting');
+
+    try {
+      sessionStorage.setItem(SSO_AUTO_LAUNCH_KEY, String(Date.now()));
+      const res = await api.get('/sso/login-url');
+      const targetUrl = res?.data?.url;
+      if (!targetUrl) {
+        throw new Error('URL login SSO tidak tersedia.');
+      }
+      window.location.replace(targetUrl);
+    } catch (err) {
+      sessionStorage.removeItem(SSO_AUTO_LAUNCH_KEY);
+      const msg =
+        err?.response?.data?.message ||
+        'Layanan SSO belum dapat diakses saat ini. Silakan ulangi login dari beranda.';
+      setStatus('error');
+      setErrorMessage(msg);
+    }
+  };
 
   const handleBack = () => {
     if (typeof onBackToHome === 'function') {
@@ -85,17 +184,23 @@ export default function SsoCallback({ onLoginSuccess, onBackToHome }) {
   return (
     <div className="min-h-screen bg-[#E8EDF4] flex items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8 text-center">
-        {status === 'loading' ? (
+        {status === 'loading' || status === 'redirecting' ? (
           <div className="flex flex-col items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-[#1D315F] text-white flex items-center justify-center">
               <ShieldCheck className="w-6 h-6 text-[#3FCDC1]" aria-hidden="true" />
             </div>
             <div className="flex items-center gap-2 text-[#1D315F] font-bold text-lg">
               <Loader2 className="w-5 h-5 animate-spin text-[#006A63]" aria-hidden="true" />
-              <h1>Memverifikasi Sesi SSO</h1>
+              <h1>
+                {status === 'redirecting'
+                  ? 'Mengarahkan ke SSO SANG BULELENG...'
+                  : 'Memverifikasi Sesi SSO'}
+              </h1>
             </div>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Sedang menghubungkan akun SSO SANG BULELENG Anda ke platform ASN CORPU. Mohon tunggu sebentar.
+              {status === 'redirecting'
+                ? 'Menghubungkan ke portal autentikasi SANG BULELENG. Mohon tunggu sebentar.'
+                : 'Sedang menghubungkan akun SSO SANG BULELENG Anda ke platform ASN CORPU. Mohon tunggu sebentar.'}
             </p>
           </div>
         ) : (
@@ -107,14 +212,24 @@ export default function SsoCallback({ onLoginSuccess, onBackToHome }) {
             <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 w-full leading-relaxed">
               {errorMessage}
             </p>
-            <button
-              type="button"
-              onClick={handleBack}
-              className="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-[#1D315F] text-white font-semibold text-sm hover:bg-[#152747] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D315F] transition-colors flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              Kembali ke Beranda
-            </button>
+            <div className="w-full flex flex-col gap-2.5">
+              <button
+                type="button"
+                onClick={handleRetrySsoLogin}
+                className="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-[#1D315F] text-white font-semibold text-sm hover:bg-[#152747] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D315F] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <KeyRound className="w-4 h-4 text-[#3FCDC1]" aria-hidden="true" />
+                Coba Masuk SSO Lagi
+              </button>
+              <button
+                type="button"
+                onClick={handleBack}
+                className="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-white text-slate-700 border border-slate-300 font-semibold text-sm hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D315F] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                Kembali ke Beranda
+              </button>
+            </div>
           </div>
         )}
       </div>
