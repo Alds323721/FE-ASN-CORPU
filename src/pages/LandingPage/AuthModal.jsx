@@ -1028,7 +1028,7 @@ export default function AuthModal({
                     ) : (
                       <>
                         <KeyRound className="w-4 h-4 sm:w-5 sm:h-5 text-[#3FCDC1]" aria-hidden="true" />
-                        <span>Masuk dengan SSO SANG BULELENG</span>
+                        <span>Masuk dengan SSO</span>
                       </>
                     )}
                   </button>
