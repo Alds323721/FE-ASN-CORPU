@@ -1,6 +1,8 @@
 import React from 'react';
 import { Menu, Search, HelpCircle, X } from 'lucide-react';
 import NotificationBell from '../NotificationBell';
+import AdminKomunitasThemeToggle from '../../Admin-Komunitas/components/AdminKomunitasThemeToggle';
+import { useAdminKomunitasTheme } from '../../Admin-Komunitas/utils/adminKomunitasTheme';
 
 const AdminKomunitasHeader = ({
   setIsOpen,
@@ -11,6 +13,7 @@ const AdminKomunitasHeader = ({
   onNavigate,
   filterSlot = null,
 }) => {
+  const { isDark } = useAdminKomunitasTheme();
   const hasSearch = typeof setSearchQuery === 'function';
 
   return (
@@ -67,6 +70,8 @@ const AdminKomunitasHeader = ({
       </div>
 
       <div className="flex items-center gap-2 shrink-0">
+        <AdminKomunitasThemeToggle />
+
         {typeof onNavigate === 'function' && (
           <button
             type="button"
@@ -79,7 +84,7 @@ const AdminKomunitasHeader = ({
           </button>
         )}
 
-        <NotificationBell onNavigate={onNavigate} isDark={false} />
+        <NotificationBell onNavigate={onNavigate} isDark={isDark} />
       </div>
     </header>
   );

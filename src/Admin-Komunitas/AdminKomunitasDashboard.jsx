@@ -11,6 +11,7 @@ import AdminKomunitasShell from '../components/layout/AdminKomunitasShell';
 import DashboardRequestAksesCard from './DashboardRequestAksesCard';
 import AnimatedNumber from './components/AnimatedCounter';
 import { GlassTableRowsSkeleton } from './components/GlassSkeletons';
+import { useAdminKomunitasTheme } from './utils/adminKomunitasTheme';
 
 const StatPill = ({ title, value, suffix = '', subtitle, icon: Icon, trend, trendValue, progressPercent = null, loading = false }) => {
   if (loading) {
@@ -76,6 +77,7 @@ const StatPill = ({ title, value, suffix = '', subtitle, icon: Icon, trend, tren
 };
 
 const LineChartMockup = ({ data = [], loading = false, mode = 'area' }) => {
+  const { isDark } = useAdminKomunitasTheme();
   const chartData = Array.isArray(data) ? data : [];
   const [hoveredPoint, setHoveredPoint] = useState(null);
   const [pinnedPoint, setPinnedPoint] = useState(null);
@@ -193,14 +195,14 @@ const LineChartMockup = ({ data = [], loading = false, mode = 'area' }) => {
             >
               <defs>
                 <linearGradient id="komunitasChartStroke" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#2563EB" />
-                  <stop offset="55%" stopColor="#6366F1" />
-                  <stop offset="100%" stopColor="#A855F7" />
+                  <stop offset="0%" stopColor={isDark ? '#2DD4BF' : '#2563EB'} />
+                  <stop offset="55%" stopColor={isDark ? '#38BDF8' : '#6366F1'} />
+                  <stop offset="100%" stopColor={isDark ? '#F59E0B' : '#A855F7'} />
                 </linearGradient>
                 <linearGradient id="komunitasChartFill" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.28" />
-                  <stop offset="60%" stopColor="#8B5CF6" stopOpacity="0.14" />
-                  <stop offset="100%" stopColor="#A855F7" stopOpacity="0.02" />
+                  <stop offset="0%" stopColor={isDark ? '#14B8A6' : '#3B82F6'} stopOpacity={isDark ? '0.38' : '0.28'} />
+                  <stop offset="60%" stopColor={isDark ? '#06B6D4' : '#8B5CF6'} stopOpacity="0.14" />
+                  <stop offset="100%" stopColor={isDark ? '#06B6D4' : '#A855F7'} stopOpacity={isDark ? '0.0' : '0.02'} />
                 </linearGradient>
               </defs>
 
@@ -210,7 +212,7 @@ const LineChartMockup = ({ data = [], loading = false, mode = 'area' }) => {
                   y1={activeCoord.y}
                   x2={activeCoord.x}
                   y2="100"
-                  stroke="#6366F1"
+                  stroke={isDark ? '#2DD4BF' : '#6366F1'}
                   strokeOpacity="0.45"
                   strokeWidth="1.5"
                   strokeDasharray="3 3"
@@ -275,13 +277,19 @@ const LineChartMockup = ({ data = [], loading = false, mode = 'area' }) => {
                     {isActive && (
                       <span
                         aria-hidden="true"
-                        className="absolute inset-0 -m-1.5 rounded-full bg-[#6366F1]/35 komunitas-chart-node-halo"
+                        className={`absolute inset-0 -m-1.5 rounded-full komunitas-chart-node-halo ${
+                          isDark ? 'bg-teal-400/30' : 'bg-[#6366F1]/35'
+                        }`}
                       />
                     )}
                     <span
-                      className={`relative block w-3.5 h-3.5 rounded-full border-2 transition-all duration-200 ${isActive
-                        ? 'scale-125 bg-gradient-to-tr from-[#2563EB] to-[#A855F7] border-white shadow-md ring-2 ring-[#6366F1]/30'
-                        : 'bg-white border-[#4F46E5] hover:border-[#2563EB] hover:scale-110 shadow-xs'
+                      className={`relative block w-3.5 h-3.5 rounded-full border-2 transition-all duration-200 ${isDark
+                        ? (isActive
+                          ? 'scale-125 bg-slate-900 border-teal-300 shadow-md ring-2 ring-teal-400/30'
+                          : 'bg-[#0F172A] border-teal-400 hover:border-teal-300 hover:scale-110 shadow-xs')
+                        : (isActive
+                          ? 'scale-125 bg-gradient-to-tr from-[#2563EB] to-[#A855F7] border-white shadow-md ring-2 ring-[#6366F1]/30'
+                          : 'bg-white border-[#4F46E5] hover:border-[#2563EB] hover:scale-110 shadow-xs')
                         }`}
                     />
                   </span>
@@ -324,13 +332,15 @@ const LineChartMockup = ({ data = [], loading = false, mode = 'area' }) => {
                   >
                     <div
                       className={`w-full rounded-t-[10px] komunitas-chart-bar-grow transition-all duration-200 relative overflow-hidden ${isActive
-                        ? 'ring-2 ring-[#6366F1]/45 brightness-110 shadow-md'
+                        ? (isDark ? 'ring-2 ring-teal-400/50 brightness-110 shadow-md' : 'ring-2 ring-[#6366F1]/45 brightness-110 shadow-md')
                         : 'opacity-90 group-hover:opacity-100'
                         }`}
                       style={{
                         height: `${Math.max(pct, 4)}%`,
                         animationDelay: `${i * 75}ms`,
-                        background: 'linear-gradient(180deg, #3B82F6 0%, #6366F1 58%, #A855F7 100%)',
+                        background: isDark
+                          ? 'linear-gradient(180deg, #2DD4BF 0%, #38BDF8 58%, #F59E0B 100%)'
+                          : 'linear-gradient(180deg, #3B82F6 0%, #6366F1 58%, #A855F7 100%)',
                       }}
                     >
                       <div className="absolute inset-x-0 top-0 h-1/3 bg-white/25 pointer-events-none" aria-hidden="true" />

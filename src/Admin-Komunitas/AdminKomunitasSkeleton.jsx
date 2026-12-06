@@ -1,16 +1,27 @@
 import React from 'react';
 import adminKomunitasBg from '../assets/admin-komunitas-bg.webp';
+import adminKomunitasDarkBg from '../assets/Gemini_Generated_Image-optimized.webp';
+import { useAdminKomunitasTheme } from './utils/adminKomunitasTheme';
 
 const AdminKomunitasSkeleton = ({ variant = 'dashboard' }) => {
+  const { theme, isDark } = useAdminKomunitasTheme();
+
   return (
-    <div className="admin-komunitas-shell min-h-screen flex w-full bg-gradient-to-b from-[#F6FCFE] via-[#F4FAFE] to-[#F0F9FD] relative overflow-x-hidden">
+    <div
+      data-komunitas-theme={theme}
+      className={`admin-komunitas-shell min-h-screen flex w-full relative overflow-x-hidden ${
+        isDark ? 'bg-[#060D1A]' : 'bg-gradient-to-b from-[#F6FCFE] via-[#F4FAFE] to-[#F0F9FD]'
+      }`}
+    >
       <img
-        src={adminKomunitasBg}
+        src={isDark ? adminKomunitasDarkBg : adminKomunitasBg}
         alt=""
         aria-hidden="true"
-        width={1024}
-        height={571}
-        className="fixed inset-0 w-full h-full object-contain object-center pointer-events-none select-none z-0"
+        width={isDark ? 1376 : 1024}
+        height={isDark ? 768 : 571}
+        className={`fixed inset-0 w-full h-full object-center pointer-events-none select-none z-0 ${
+          isDark ? 'object-cover' : 'object-contain'
+        }`}
       />
 
       {/* Compact Closed Sidebar Skeleton (matches default collapsed state) */}

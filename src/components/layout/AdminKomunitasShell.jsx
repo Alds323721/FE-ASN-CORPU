@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import adminKomunitasBg from '../../assets/admin-komunitas-bg.webp';
+import adminKomunitasDarkBg from '../../assets/Gemini_Generated_Image-optimized.webp';
 import AdminKomunitasSidebar from './AdminKomunitasSidebar';
 import AdminKomunitasHeader from './AdminKomunitasHeader';
+import { useAdminKomunitasTheme } from '../../Admin-Komunitas/utils/adminKomunitasTheme';
 
 const AdminKomunitasShell = ({
   activeMenu = 'admin-komunitas',
@@ -14,20 +16,28 @@ const AdminKomunitasShell = ({
   mainClassName = '',
   children,
 }) => {
+  const { theme, isDark } = useAdminKomunitasTheme();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
 
   return (
-    <div className="admin-komunitas-shell min-h-screen flex w-full bg-gradient-to-b from-[#F6FCFE] via-[#F4FAFE] to-[#F0F9FD] relative overflow-x-hidden">
-      {/* Uncropped sharp WebP light technology background canvas */}
+    <div
+      data-komunitas-theme={theme}
+      className={`admin-komunitas-shell min-h-screen flex w-full relative overflow-x-hidden ${
+        isDark ? 'bg-[#060D1A]' : 'bg-gradient-to-b from-[#F6FCFE] via-[#F4FAFE] to-[#F0F9FD]'
+      }`}
+    >
+      {/* Uncropped sharp WebP background canvas */}
       <img
-        src={adminKomunitasBg}
+        src={isDark ? adminKomunitasDarkBg : adminKomunitasBg}
         alt=""
         aria-hidden="true"
-        width={1024}
-        height={571}
+        width={isDark ? 1376 : 1024}
+        height={isDark ? 768 : 571}
         fetchPriority="high"
-        className="fixed inset-0 w-full h-full object-contain object-center pointer-events-none select-none z-0"
+        className={`fixed inset-0 w-full h-full object-center pointer-events-none select-none z-0 ${
+          isDark ? 'object-cover' : 'object-contain'
+        }`}
       />
 
       <AdminKomunitasSidebar

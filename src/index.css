@@ -1393,3 +1393,4 @@ body:has(.admin-komunitas-shell) .swal2-popup .swal2-html-container {
 }
 
 @import "./Admin-BKPSDM/admin-bkpsdm-light.css";
+@import "./Admin-Komunitas/admin-komunitas-dark.css";

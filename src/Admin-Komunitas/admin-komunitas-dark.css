@@ -1,0 +1,650 @@
+/* Admin Komunitas Dark Mode: Dark Frosted Glassmorphism (aligned with Admin-BKPSDM DESIGN.md) */
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] {
+  --bg-canvas: #060d1a;
+  --bg-glass-shell: rgba(15, 23, 42, 0.65);
+  --bg-card-solid: rgba(15, 23, 42, 0.65);
+  --bg-subtle: rgba(2, 6, 23, 0.45);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --color-primary: #2dd4bf;
+  --color-primary-hover: #5eead4;
+  --color-primary-soft: rgba(20, 184, 166, 0.18);
+
+  --status-success-bg: rgba(16, 185, 129, 0.2);
+  --status-success-text: #6ee7b7;
+  --status-warning-bg: rgba(245, 158, 11, 0.2);
+  --status-warning-text: #fcd34d;
+  --status-danger-bg: rgba(244, 63, 94, 0.2);
+  --status-danger-text: #fda4af;
+
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+
+  font-family: "Sk-Modernist", "Urbanist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f1f5f9;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] h1,
+.admin-komunitas-shell[data-komunitas-theme="dark"] h2,
+.admin-komunitas-shell[data-komunitas-theme="dark"] h3,
+.admin-komunitas-shell[data-komunitas-theme="dark"] h4,
+.admin-komunitas-shell[data-komunitas-theme="dark"] h5,
+.admin-komunitas-shell[data-komunitas-theme="dark"] h6,
+.admin-komunitas-shell[data-komunitas-theme="dark"] th {
+  font-family: "Urbanist", "Sk-Modernist", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] .font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] ::selection {
+  background-color: rgba(20, 184, 166, 0.3);
+  color: #99f6e4;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 2px;
+}
+
+/* Primary Dark Glass Surfaces */
+.admin-komunitas-shell[data-komunitas-theme="dark"] .ios-glass,
+.admin-komunitas-shell[data-komunitas-theme="dark"] .app-glass-shell,
+.admin-komunitas-shell[data-komunitas-theme="dark"] .ui-clean-card,
+.admin-komunitas-shell[data-komunitas-theme="dark"] .ui-glass-banner,
+.admin-komunitas-shell[data-komunitas-theme="dark"] .ui-glass-tabs {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  color: #f1f5f9;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] header.ios-glass {
+  background: rgba(15, 23, 42, 0.72);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] header .ios-glass {
+  background: rgba(2, 6, 23, 0.55);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] header .ios-glass:focus-within {
+  border-color: rgba(45, 212, 191, 0.75);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] .ui-glass-subcard {
+  background: rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+  color: #f1f5f9;
+}
+
+/* Floating Glass Dock Sidebar */
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside.ios-glass:hover {
+  background: rgba(15, 23, 42, 0.75);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside > button[class~="-right-3.5"] {
+  background-color: rgba(15, 23, 42, 0.85);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside > button[class~="-right-3.5"]:hover {
+  background-color: #1e293b;
+  border-color: rgba(45, 212, 191, 0.55);
+  color: #5eead4;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside [class~="bg-white"][class~="border-[#F1F5F9]"] {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside nav button[aria-current="page"] {
+  background: linear-gradient(90deg, rgba(20, 184, 166, 0.3), rgba(20, 184, 166, 0.15));
+  color: #ffffff;
+  border: 1px solid rgba(45, 212, 191, 0.5);
+  box-shadow: 0 10px 25px -5px rgba(20, 184, 166, 0.25);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside nav button[aria-current="page"] span[class~="bg-[#1D4ED8]"] {
+  background-color: #2dd4bf;
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.9);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside nav button[aria-current="page"] svg {
+  color: #5eead4;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside nav button:not([aria-current="page"]) {
+  color: #cbd5e1;
+  border: 1px solid transparent;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside nav button:not([aria-current="page"]):hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside nav button:not([aria-current="page"]) svg {
+  color: #94a3b8;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside nav button:not([aria-current="page"]):hover svg {
+  color: #5eead4;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside [role="tooltip"] {
+  background-color: rgba(15, 23, 42, 0.95);
+  border-color: rgba(20, 184, 166, 0.4);
+  color: #f1f5f9;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside [role="tooltip"] [class~="from-[#2563EB]"] {
+  background: linear-gradient(180deg, #2dd4bf, #38bdf8);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside [class~="bg-[#EFF6FF]"] {
+  background-color: rgba(20, 184, 166, 0.18);
+  border-color: rgba(45, 212, 191, 0.35);
+  color: #5eead4;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside [class~="bg-[#EFF6FF]"]:hover {
+  background-color: rgba(20, 184, 166, 0.28);
+  color: #ffffff;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] aside [class~="hover:bg-[#FEE2E2]/70"]:hover {
+  background-color: rgba(244, 63, 94, 0.2);
+  border-color: rgba(251, 113, 133, 0.4);
+  color: #fecdd3;
+}
+
+/* Light Utility Surfaces -> Dark Glass / Subtle Dark Containers */
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-white"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-white/95"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-white/90"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-white/85"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-white/80"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-white/75"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-white/70"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-white/60"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-white/45"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-white/40"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#F8FAFC]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#F4F6FA]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-slate-100"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-slate-100/70"] {
+  background-color: rgba(15, 23, 42, 0.56);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-slate-200"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-slate-200/90"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-slate-200/85"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-slate-200/80"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-slate-200/70"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-slate-200/65"] {
+  background-color: rgba(30, 41, 59, 0.72);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:bg-white"]:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:bg-white/80"]:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:bg-white/75"]:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:bg-white/70"]:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:bg-white/60"]:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:bg-white/50"]:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:bg-[#F4F6FA]"]:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Tables */
+.admin-komunitas-shell[data-komunitas-theme="dark"] thead,
+.admin-komunitas-shell[data-komunitas-theme="dark"] thead tr {
+  background-color: rgba(2, 6, 23, 0.45);
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] tbody[class~="divide-slate-200/50"] > :not(:last-child),
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="divide-slate-200/50"] > :not(:last-child) {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Inputs, Selects & Textareas */
+.admin-komunitas-shell[data-komunitas-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(#header-search-input):not([class~="bg-transparent"]),
+.admin-komunitas-shell[data-komunitas-theme="dark"] textarea,
+.admin-komunitas-shell[data-komunitas-theme="dark"] select {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(#header-search-input):not([class~="bg-transparent"]):hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] textarea:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] select:hover {
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(#header-search-input):not([class~="bg-transparent"]):focus,
+.admin-komunitas-shell[data-komunitas-theme="dark"] textarea:focus,
+.admin-komunitas-shell[data-komunitas-theme="dark"] select:focus {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(45, 212, 191, 0.7);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] #header-search-input,
+.admin-komunitas-shell[data-komunitas-theme="dark"] input[class~="bg-transparent"] {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: #f8fafc;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] select option {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+/* Modals (Apple iOS Dark Glassmorphism matching Admin-BKPSDM DESIGN.md) */
+.admin-komunitas-shell[data-komunitas-theme="dark"] .ui-glass-modal-backdrop {
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] .ui-glass-modal {
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.84) 100%);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 28px;
+  box-shadow:
+    0 30px 70px -15px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+  color: #f1f5f9;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Light Borders -> Subtle Dark Glass Borders */
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-white"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-white/90"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-white/85"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-white/80"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-white/75"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-[#E2E8F0]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-[#F1F5F9]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-slate-200"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-slate-200/90"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-slate-200/80"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-slate-200/70"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-slate-300"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-slate-300/80"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-gray-300"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-blue-100"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-blue-200"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-blue-200/80"] {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:border-slate-300"]:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:border-blue-200"]:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Typography Colors (WCAG AA >= 4.5:1 on #0F172A) */
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-[#1E293B]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-slate-800"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-slate-900"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-gray-800"] {
+  color: #ffffff;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-[#475569]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-slate-600"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-gray-700"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-gray-600"] {
+  color: #cbd5e1;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-gray-500"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-slate-500"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-slate-300"] {
+  color: #94a3b8;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:text-[#1E293B]"]:hover {
+  color: #ffffff;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="placeholder-[#475569]"]::placeholder {
+  color: #94a3b8;
+  opacity: 0.9;
+}
+
+/* Brand Primary Mapping (#1D4ED8 / #EFF6FF -> Teal #2DD4BF / #5EEAD4) */
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-[#1D4ED8]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-[#1E40AF]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:text-[#1D4ED8]"]:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] .group:hover [class~="group-hover:text-[#1D4ED8]"] {
+  color: #5eead4;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#EFF6FF]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#EFF6FF]/90"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-blue-50"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-blue-50/90"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-blue-50/45"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-blue-100"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-blue-100/80"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-blue-100/75"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-blue-200/70"] {
+  background-color: rgba(20, 184, 166, 0.18);
+  border-color: rgba(45, 212, 191, 0.35);
+  color: #5eead4;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:bg-blue-50"]:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:bg-blue-100"]:hover {
+  background-color: rgba(20, 184, 166, 0.28);
+  color: #ffffff;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-[#1D4ED8]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:border-[#1D4ED8]"]:hover {
+  border-color: rgba(45, 212, 191, 0.55);
+}
+
+/* Solid Primary CTA Buttons & Active Pills */
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#1D4ED8]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] button[class~="from-[#2563EB]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] button[class~="from-[#6366F1]"] {
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.92), rgba(20, 184, 166, 0.92));
+  border-color: rgba(94, 234, 212, 0.45);
+  color: #020617;
+  box-shadow: 0 8px 24px rgba(20, 184, 166, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#1D4ED8]"]:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:bg-[#1E40AF]"]:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] button[class~="from-[#2563EB]"]:hover,
+.admin-komunitas-shell[data-komunitas-theme="dark"] button[class~="from-[#6366F1]"]:hover {
+  background: linear-gradient(180deg, #5eead4, #2dd4bf);
+  color: #020617;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#1D4ED8]"] *,
+.admin-komunitas-shell[data-komunitas-theme="dark"] button[class~="from-[#2563EB]"] *,
+.admin-komunitas-shell[data-komunitas-theme="dark"] button[class~="from-[#6366F1]"] * {
+  color: #020617;
+}
+
+/* Progress Bar Accent in StatPill */
+.admin-komunitas-shell[data-komunitas-theme="dark"] div[class~="from-[#2563EB]"][class~="to-[#A855F7]"] {
+  background: linear-gradient(90deg, #2dd4bf, #38bdf8, #f59e0b);
+}
+
+/* Semantic Status Accents (Admin-BKPSDM DESIGN.md Section 3C) */
+/* Success (Emerald) */
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#DCFCE7]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-emerald-100"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-emerald-100/80"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-emerald-50"] {
+  background-color: rgba(16, 185, 129, 0.2);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-[#15803D]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-emerald-800"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-emerald-700"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-emerald-200"] {
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+/* Warning (Amber) */
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#FEF3C7]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-amber-50"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-amber-50/85"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-amber-50/90"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-amber-100"] {
+  background-color: rgba(245, 158, 11, 0.2);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fcd34d;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-[#B45309]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-amber-950"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-amber-900"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-amber-800"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-amber-700"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-amber-600"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-amber-500"] {
+  color: #fcd34d;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-amber-200"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-amber-300"] {
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+/* Danger (Rose / Red) */
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#FEE2E2]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-red-50"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-red-100"] {
+  background-color: rgba(244, 63, 94, 0.2);
+  border-color: rgba(251, 113, 133, 0.35);
+  color: #fda4af;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:bg-red-50"]:hover {
+  background-color: rgba(244, 63, 94, 0.22);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-[#B91C1C]"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-red-900"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-red-800"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-red-700"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-red-600"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="hover:text-red-700"]:hover {
+  color: #fda4af;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-red-200"] {
+  border-color: rgba(251, 113, 133, 0.35);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#B91C1C]"] {
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.92), rgba(225, 29, 72, 0.92));
+  border-color: rgba(253, 164, 175, 0.35);
+  color: #ffffff;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#B91C1C]"] * {
+  color: #ffffff;
+}
+
+/* Info / Indigo / Sky / Purple */
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-indigo-50"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-indigo-50/90"] {
+  background-color: rgba(99, 102, 241, 0.2);
+  border-color: rgba(129, 140, 248, 0.35);
+  color: #a5b4fc;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-indigo-700"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-indigo-800"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-indigo-200"] {
+  color: #a5b4fc;
+  border-color: rgba(129, 140, 248, 0.35);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-sky-50"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-sky-800"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-sky-600"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-sky-200"] {
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-sky-50"] {
+  background-color: rgba(14, 165, 233, 0.2);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-purple-50"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="text-purple-800"],
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="border-purple-200"] {
+  color: #d8b4fe;
+  border-color: rgba(192, 132, 252, 0.35);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-purple-50"] {
+  background-color: rgba(168, 85, 247, 0.2);
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] button[class~="bg-purple-600"] {
+  background-color: #7c3aed;
+  border-color: #8b5cf6;
+  color: #ffffff;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] button[class~="bg-purple-600"] * {
+  color: #ffffff;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] button[class~="bg-amber-600"] {
+  background-color: #b45309;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] button[class~="bg-amber-600"] * {
+  color: #ffffff;
+}
+
+/* Explicit Preservations (must stay after generic color rules) */
+.admin-komunitas-shell[data-komunitas-theme="dark"] .komunitas-theme-toggle-btn {
+  background-color: rgba(15, 23, 42, 0.65);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fcd34d;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] .komunitas-theme-toggle-btn:hover {
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #fde68a;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] .komunitas-theme-toggle-btn span,
+.admin-komunitas-shell[data-komunitas-theme="dark"] .komunitas-theme-toggle-btn svg {
+  color: inherit;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="bg-[#1E293B]/95"] {
+  background-color: rgba(15, 23, 42, 0.95);
+  border-color: rgba(45, 212, 191, 0.4);
+  color: #ffffff;
+}
+
+.admin-komunitas-shell[data-komunitas-theme="dark"] [class~="from-[#1D4ED8]"][class~="to-[#3B82F6]"] {
+  background: rgba(20, 184, 166, 0.25);
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  color: #5eead4;
+}
+
+/* SweetAlert2 Dark Frosted Glassmorphism Overrides when Admin Komunitas is in Dark Mode */
+body:not(.swal2-no-backdrop):not(.swal2-toast-shown):has(.admin-komunitas-shell[data-komunitas-theme="dark"]) .swal2-container.swal2-backdrop-show:not(.swal2-backdrop-hide):has(> .swal2-popup:not(.swal2-toast)) {
+  background: rgba(2, 6, 23, 0.55) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+body:has(.admin-komunitas-shell[data-komunitas-theme="dark"]) .swal2-popup:not(.swal2-toast) {
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.62) 0%, rgba(15, 23, 42, 0.74) 100%) !important;
+  backdrop-filter: blur(28px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 28px !important;
+  box-shadow:
+    0 30px 70px -15px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22) !important;
+  color: #f1f5f9 !important;
+}
+
+body:has(.admin-komunitas-shell[data-komunitas-theme="dark"]) .swal2-popup.swal2-toast {
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.74) 0%, rgba(15, 23, 42, 0.84) 100%) !important;
+  backdrop-filter: blur(24px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 20px 45px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2) !important;
+  color: #f8fafc !important;
+}
+
+body:has(.admin-komunitas-shell[data-komunitas-theme="dark"]) .swal2-popup .swal2-title {
+  color: #ffffff !important;
+}
+
+body:has(.admin-komunitas-shell[data-komunitas-theme="dark"]) .swal2-popup .swal2-html-container {
+  color: #cbd5e1 !important;
+}
+
+body:has(.admin-komunitas-shell[data-komunitas-theme="dark"]) .swal2-popup .swal2-input,
+body:has(.admin-komunitas-shell[data-komunitas-theme="dark"]) .swal2-popup .swal2-textarea,
+body:has(.admin-komunitas-shell[data-komunitas-theme="dark"]) .swal2-popup .swal2-select {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  color: #f8fafc !important;
+}
+
+body:has(.admin-komunitas-shell[data-komunitas-theme="dark"]) .swal2-popup .swal2-confirm {
+  background: linear-gradient(180deg, rgba(45, 212, 191, 0.92), rgba(20, 184, 166, 0.92)) !important;
+  color: #020617 !important;
+  border: 1px solid rgba(94, 234, 212, 0.45) !important;
+  border-radius: 14px !important;
+  font-weight: 700 !important;
+}
+
+body:has(.admin-komunitas-shell[data-komunitas-theme="dark"]) .swal2-popup .swal2-cancel {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+}
+
+body:has(.admin-komunitas-shell[data-komunitas-theme="dark"]) .swal2-popup.swal2-toast .swal2-timer-progress-bar {
+  background: rgba(45, 212, 191, 0.85) !important;
+}
