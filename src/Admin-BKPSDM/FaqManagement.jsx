@@ -5,7 +5,9 @@ import AdminLoadingSkeleton from '../components/AdminLoadingSkeleton';
 import AdminBkpsdmProfile from '../components/AdminBkpsdmProfile';
 import { logout } from '../utils/auth';
 import { getCachedAdminData, setCachedAdminData } from './utils/adminPageCache';
-import dashboardBg from '../assets/dashboard_bg.webp';
+import AdminBkpsdmBackground from './components/AdminBkpsdmBackground';
+import AdminBkpsdmThemeToggle from './components/AdminBkpsdmThemeToggle';
+import { useAdminBkpsdmTheme } from './utils/adminBkpsdmTheme';
 import logoBuleleng from '../assets/logo-removebg-preview 1.png';
 import asnCorpuLogo from '../assets/ASN-CORPU.png';
 import {
@@ -265,6 +267,7 @@ const AdminHeader = ({ setIsOpen, searchTerm, setSearchTerm, onNavigate }) => {
           />
         </div>
 
+        <AdminBkpsdmThemeToggle />
         <AdminBkpsdmProfile onNavigate={onNavigate} variant="header" />
       </div>
     </header>
@@ -348,6 +351,7 @@ const StatCard = ({
 };
 
 export default function FaqManagement({ onNavigate, onLogout }) {
+  const { theme } = useAdminBkpsdmTheme();
   const [cachedFaqs] = useState(() => getCachedAdminData('faq-management'));
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
@@ -541,19 +545,11 @@ export default function FaqManagement({ onNavigate, onLogout }) {
   }
 
   return (
-    <div className="admin-dashboard-container relative min-h-screen text-slate-100 font-sk-modernist flex overflow-x-hidden selection:bg-teal-500/30 selection:text-teal-200">
-      {/* Background Wallpaper Layer (Full visibility without cropping or blur) */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#060D1A]">
-        <img
-          src={dashboardBg}
-          alt=""
-          aria-hidden="true"
-          width={1024}
-          height={571}
-          fetchPriority="high"
-          className="w-full h-full object-fill"
-        />
-      </div>
+    <div
+      data-admin-theme={theme}
+      className="admin-dashboard-container relative min-h-screen text-slate-100 font-sk-modernist flex overflow-x-hidden selection:bg-teal-500/30 selection:text-teal-200"
+    >
+      <AdminBkpsdmBackground />
 
       {/* Floating Glass Dock Sidebar */}
       <AdminSidebar

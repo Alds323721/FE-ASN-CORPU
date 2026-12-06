@@ -1,20 +1,16 @@
 import React from 'react';
-import dashboardBg from '../assets/dashboard_bg.webp';
+import AdminBkpsdmBackground from '../Admin-BKPSDM/components/AdminBkpsdmBackground';
+import { useAdminBkpsdmTheme } from '../Admin-BKPSDM/utils/adminBkpsdmTheme';
 
 const AdminLoadingSkeleton = () => {
+  const { theme } = useAdminBkpsdmTheme();
+
   return (
-    <div className="min-h-screen flex relative overflow-hidden font-sans admin-dashboard-container admin-skeleton-shell">
-      {/* Background Wallpaper Layer (Full visibility without cropping or blur) */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#060D1A]">
-        <img
-          src={dashboardBg}
-          alt=""
-          aria-hidden="true"
-          width={1024}
-          height={571}
-          className="w-full h-full object-fill"
-        />
-      </div>
+    <div
+      data-admin-theme={theme}
+      className="min-h-screen flex relative overflow-hidden font-sans admin-dashboard-container admin-skeleton-shell"
+    >
+      <AdminBkpsdmBackground />
 
       {/* Sidebar Skeleton (Floating dock) */}
       <div className="hidden lg:flex w-20 lg:my-3 lg:ml-4 backdrop-blur-[16px] bg-slate-900/65 border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.45)] h-[calc(100vh-1.5rem)] rounded-3xl fixed left-0 top-0 flex-col z-50 p-3 items-center">

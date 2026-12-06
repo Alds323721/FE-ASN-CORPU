@@ -2,7 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import api from '../api/axios';
 import AdminLoadingSkeleton from '../components/AdminLoadingSkeleton';
 import AdminBkpsdmProfile from '../components/AdminBkpsdmProfile';
-import dashboardBg from '../assets/dashboard_bg.webp';
+import AdminBkpsdmBackground from './components/AdminBkpsdmBackground';
+import AdminBkpsdmThemeToggle from './components/AdminBkpsdmThemeToggle';
+import { useAdminBkpsdmTheme } from './utils/adminBkpsdmTheme';
 import logoBuleleng from '../assets/logo-removebg-preview 1.png';
 import asnCorpuLogo from '../assets/ASN-CORPU.png';
 import { logout } from '../utils/auth';
@@ -238,6 +240,7 @@ const AdminHeader = ({ setIsOpen, onNavigate }) => {
         </div>
       </div>
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <AdminBkpsdmThemeToggle />
         <AdminBkpsdmProfile onNavigate={onNavigate} variant="header" />
       </div>
     </header>
@@ -344,6 +347,7 @@ const StatCard = ({ title, value, subtitle, icon: Icon, trend, trendValue, accen
 };
 
 const DynamicChart = ({ data, isEntered = false }) => {
+  const { isLight } = useAdminBkpsdmTheme();
   const [hoveredPoint, setHoveredPoint] = useState(null);
   const [lineDrawn, setLineDrawn] = useState(false);
 
@@ -413,7 +417,7 @@ const DynamicChart = ({ data, isEntered = false }) => {
             <span className="text-[10px] text-slate-400 w-8 sm:w-10 text-right pr-2 font-urbanist font-medium">
               {Math.round(val).toLocaleString()}
             </span>
-            <div className="flex-1 border-t border-white/10 border-dashed" />
+            <div className={`flex-1 border-t border-dashed ${isLight ? 'border-slate-300/60' : 'border-white/10'}`} />
           </div>
         ))}
       </div>
@@ -423,14 +427,14 @@ const DynamicChart = ({ data, isEntered = false }) => {
         <svg className="w-full h-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
           <defs>
             <linearGradient id="bkpsdmChartAreaGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.4" />
-              <stop offset="60%" stopColor="#06b6d4" stopOpacity="0.12" />
-              <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.0" />
+              <stop offset="0%" stopColor={isLight ? '#2563EB' : '#14b8a6'} stopOpacity={isLight ? '0.20' : '0.4'} />
+              <stop offset="60%" stopColor={isLight ? '#6366F1' : '#06b6d4'} stopOpacity={isLight ? '0.08' : '0.12'} />
+              <stop offset="100%" stopColor={isLight ? '#A855F7' : '#06b6d4'} stopOpacity="0.0" />
             </linearGradient>
             <linearGradient id="bkpsdmChartStroke" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#2dd4bf" />
-              <stop offset="50%" stopColor="#38bdf8" />
-              <stop offset="100%" stopColor="#f59e0b" />
+              <stop offset="0%" stopColor={isLight ? '#2563EB' : '#2dd4bf'} />
+              <stop offset="50%" stopColor={isLight ? '#6366F1' : '#38bdf8'} />
+              <stop offset="100%" stopColor={isLight ? '#A855F7' : '#f59e0b'} />
             </linearGradient>
             <filter id="bkpsdmChartGlow" x="-20%" y="-20%" width="140%" height="140%">
               <feGaussianBlur stdDeviation="3" result="blur" />
@@ -458,7 +462,7 @@ const DynamicChart = ({ data, isEntered = false }) => {
             strokeLinecap="round"
             strokeLinejoin="round"
             vectorEffect="non-scaling-stroke"
-            filter="url(#bkpsdmChartGlow)"
+            filter={isLight ? undefined : 'url(#bkpsdmChartGlow)'}
             strokeDasharray="1000"
             strokeDashoffset={lineDrawn ? "0" : "1000"}
             style={{
@@ -489,15 +493,21 @@ const DynamicChart = ({ data, isEntered = false }) => {
                 {/* Glowing Ping Ring for Peak or Hovered Point */}
                 {(isHovered || isPeak) && (
                   <span
-                    className={`absolute w-6 h-6 rounded-full opacity-70 animate-ping pointer-events-none ${isPeak && !isHovered ? 'bg-amber-400/30 border border-amber-400/60' : 'bg-teal-400/30 border border-teal-400/60'
+                    className={`absolute w-6 h-6 rounded-full opacity-70 animate-ping pointer-events-none ${isLight
+                      ? (isPeak && !isHovered ? 'bg-amber-500/20 border border-amber-500/45' : 'bg-blue-500/20 border border-blue-500/50')
+                      : (isPeak && !isHovered ? 'bg-amber-400/30 border border-amber-400/60' : 'bg-teal-400/30 border border-teal-400/60')
                       }`}
                   />
                 )}
                 {/* Circular Core Node */}
                 <span
-                  className={`w-3.5 h-3.5 rounded-full border-2 transition-all duration-200 block shadow-md ${isHovered
-                    ? 'scale-125 bg-slate-900 border-teal-300 shadow-teal-400/60'
-                    : (isPeak ? 'bg-slate-900 border-amber-400' : 'bg-[#1a1d24] border-teal-400')
+                  className={`w-3.5 h-3.5 rounded-full border-2 transition-all duration-200 block shadow-md ${isLight
+                    ? (isHovered
+                      ? 'scale-125 bg-white border-[#1D4ED8] shadow-blue-500/30'
+                      : (isPeak ? 'bg-white border-[#B45309]' : 'bg-white border-[#1D4ED8]'))
+                    : (isHovered
+                      ? 'scale-125 bg-slate-900 border-teal-300 shadow-teal-400/60'
+                      : (isPeak ? 'bg-slate-900 border-amber-400' : 'bg-[#1a1d24] border-teal-400'))
                     }`}
                 />
               </div>
@@ -513,7 +523,10 @@ const DynamicChart = ({ data, isEntered = false }) => {
               left: `${points[hoveredPoint].x}%`
             }}
           >
-            <div className="backdrop-blur-2xl bg-slate-900/95 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl border border-teal-400/40 shadow-xl whitespace-nowrap flex items-center gap-1.5">
+            <div className={`admin-chart-tooltip text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-xl whitespace-nowrap flex items-center gap-1.5 ${isLight
+              ? 'backdrop-blur-md bg-[#1E293B]/95 text-white border border-slate-700/60'
+              : 'backdrop-blur-2xl bg-slate-900/95 text-white border border-teal-400/40'
+              }`}>
               <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
               <span>{points[hoveredPoint].month}: {points[hoveredPoint].count.toLocaleString()} Sertifikat</span>
             </div>
@@ -530,9 +543,13 @@ const DynamicChart = ({ data, isEntered = false }) => {
             <span
               key={idx}
               className={`text-[11px] text-center w-8 -ml-4 first:ml-0 last:-ml-8 transition-all duration-500 cursor-pointer font-urbanist ${lineDrawn ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-                } ${isHovered
-                  ? 'text-teal-300 font-bold'
-                  : (isPeak ? 'text-amber-300 font-semibold' : 'text-slate-400 font-medium')
+                } ${isLight
+                  ? (isHovered
+                    ? 'text-[#1D4ED8] font-bold'
+                    : (isPeak ? 'text-[#B45309] font-semibold' : 'text-[#475569] font-medium'))
+                  : (isHovered
+                    ? 'text-teal-300 font-bold'
+                    : (isPeak ? 'text-amber-300 font-semibold' : 'text-slate-400 font-medium'))
                 }`}
               style={{ transitionDelay: `${300 + idx * 80}ms` }}
               onMouseEnter={() => setHoveredPoint(idx)}
@@ -548,6 +565,7 @@ const DynamicChart = ({ data, isEntered = false }) => {
 };
 
 const AdminDashboard = ({ onNavigate, onLogout }) => {
+  const { theme } = useAdminBkpsdmTheme();
   const [cachedDashboard] = useState(() => getCachedAdminData('admin-dashboard'));
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
@@ -627,19 +645,11 @@ const AdminDashboard = ({ onNavigate, onLogout }) => {
   if (loading) return <AdminLoadingSkeleton />;
 
   return (
-    <div className="min-h-screen text-slate-100 flex font-sk-modernist admin-dashboard-container relative overflow-x-hidden selection:bg-teal-500/30 selection:text-teal-200">
-      {/* Background Wallpaper Layer (Full visibility without cropping or blur) */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#060D1A]">
-        <img
-          src={dashboardBg}
-          alt=""
-          aria-hidden="true"
-          width={1024}
-          height={571}
-          fetchPriority="high"
-          className="w-full h-full object-fill"
-        />
-      </div>
+    <div
+      data-admin-theme={theme}
+      className="min-h-screen text-slate-100 flex font-sk-modernist admin-dashboard-container relative overflow-x-hidden selection:bg-teal-500/30 selection:text-teal-200"
+    >
+      <AdminBkpsdmBackground />
 
       {/* Interactive Floating Dock Sidebar */}
       <AdminSidebar

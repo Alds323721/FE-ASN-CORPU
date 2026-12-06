@@ -3,7 +3,9 @@ import api from '../api/axios';
 import { adminSwalFire, createAdminToast } from './utils/adminAlerts';
 import AdminLoadingSkeleton from '../components/AdminLoadingSkeleton';
 import AdminBkpsdmProfile from '../components/AdminBkpsdmProfile';
-import dashboardBg from '../assets/dashboard_bg.webp';
+import AdminBkpsdmBackground from './components/AdminBkpsdmBackground';
+import AdminBkpsdmThemeToggle from './components/AdminBkpsdmThemeToggle';
+import { useAdminBkpsdmTheme } from './utils/adminBkpsdmTheme';
 import logoBuleleng from '../assets/logo-removebg-preview 1.png';
 import asnCorpuLogo from '../assets/ASN-CORPU.png';
 import { logout } from '../utils/auth';
@@ -240,6 +242,7 @@ const AdminHeader = ({ setIsOpen, onNavigate }) => {
         </div>
       </div>
       <div className="flex items-center gap-3">
+        <AdminBkpsdmThemeToggle />
         <AdminBkpsdmProfile onNavigate={onNavigate} variant="header" />
       </div>
     </header>
@@ -292,6 +295,7 @@ const AdminHeader = ({ setIsOpen, onNavigate }) => {
 };
 
       export default function CategoryManagement({onNavigate, onLogout}) {
+  const { theme } = useAdminBkpsdmTheme();
   const [cachedCategories] = useState(() => getCachedAdminData('category-management'));
   const [sidebarOpen, setSidebarOpen] = useState(false);
       const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
@@ -481,19 +485,11 @@ const AdminHeader = ({ setIsOpen, onNavigate }) => {
   }
 
       return (
-      <div className="min-h-screen text-slate-100 flex font-sk-modernist admin-dashboard-container relative overflow-x-hidden selection:bg-teal-500/30 selection:text-teal-200">
-        {/* Background Wallpaper Layer (Full visibility without cropping or blur) */}
-        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#060D1A]">
-          <img
-            src={dashboardBg}
-            alt=""
-            aria-hidden="true"
-            width={1024}
-            height={571}
-            fetchPriority="high"
-            className="w-full h-full object-fill"
-          />
-        </div>
+      <div
+        data-admin-theme={theme}
+        className="min-h-screen text-slate-100 flex font-sk-modernist admin-dashboard-container relative overflow-x-hidden selection:bg-teal-500/30 selection:text-teal-200"
+      >
+        <AdminBkpsdmBackground />
 
         <AdminSidebar
           activeMenu="category-management"

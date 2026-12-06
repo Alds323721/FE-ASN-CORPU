@@ -1391,3 +1391,5 @@ body:has(.admin-komunitas-shell) .swal2-popup .swal2-html-container {
     animation-iteration-count: 1 !important;
   }
 }
+
+@import "./Admin-BKPSDM/admin-bkpsdm-light.css";

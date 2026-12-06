@@ -1,0 +1,157 @@
+// @vitest-environment jsdom
+import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
+const { mockApiGet } = vi.hoisted(() => ({
+  mockApiGet: vi.fn(),
+}));
+
+vi.mock('../../api/axios', () => ({
+  default: {
+    get: mockApiGet,
+    post: vi.fn(() => Promise.resolve({ data: {} })),
+    put: vi.fn(() => Promise.resolve({ data: {} })),
+  },
+}));
+
+vi.mock('../../components/NotificationBell', () => ({
+  default: ({ isDark }) => (
+    <div data-testid="notification-bell-mock" data-is-dark={String(isDark)} />
+  ),
+}));
+
+vi.mock('../../utils/auth', () => ({
+  getUser: vi.fn(() => ({
+    pengguna_id: '1',
+    nama_lengkap: 'Admin Sistem',
+    peran: 'admin_bkpsdm',
+    roles: ['admin_bkpsdm'],
+    active_role: 'admin_bkpsdm',
+  })),
+  getUserRoles: vi.fn(() => ['admin_bkpsdm']),
+  getActiveRole: vi.fn(() => 'admin_bkpsdm'),
+  setActiveRole: vi.fn(),
+  canSwitchRole: vi.fn(() => false),
+  getRoleLabel: vi.fn(() => 'Admin BKPSDM'),
+  getRoleAwareDisplayName: vi.fn(() => 'Admin BKPSDM'),
+  logout: vi.fn(),
+  getToken: vi.fn(() => 'test-token'),
+}));
+
+import AdminDashboard from '../AdminDashboard';
+import UserManagement from '../UserManagement';
+import { ADMIN_BKPSDM_THEME_STORAGE_KEY } from '../utils/adminBkpsdmTheme';
+
+const setupApiMocks = () => {
+  mockApiGet.mockImplementation((url) => {
+    if (url.includes('/admin-bkpsdm/dashboard')) {
+      return Promise.resolve({
+        data: {
+          data: {
+            statistik: {
+              total_peserta: 120,
+              user_aktif: 45,
+              total_komunitas: 8,
+              sertifikat_terverifikasi: 64,
+            },
+            trend_sertifikat: [
+              { bulan: 'Jan', jumlah: 10 },
+              { bulan: 'Feb', jumlah: 18 },
+            ],
+          },
+        },
+      });
+    }
+    if (url.includes('/admin-bkpsdm/approval')) {
+      return Promise.resolve({ data: { data: [] } });
+    }
+    if (url.includes('/admin-bkpsdm/komunitas')) {
+      return Promise.resolve({ data: { data: [] } });
+    }
+    if (url.includes('/admin-bkpsdm/users')) {
+      return Promise.resolve({
+        data: {
+          data: [],
+          meta: { current_page: 1, last_page: 1, per_page: 20, total: 0, from: 0, to: 0 },
+          stats: { total: 0, aktif: 0, admin_komunitas: 0, belum_aktivasi: 0 },
+        },
+      });
+    }
+    return Promise.resolve({ data: { data: [] } });
+  });
+};
+
+describe('Admin BKPSDM Dark/Light Theme Switch', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    setupApiMocks();
+  });
+
+  afterEach(() => {
+    cleanup();
+    localStorage.clear();
+    vi.clearAllMocks();
+  });
+
+  it('defaults to dark mode, toggles to light mode with background swap and persistence, and toggles back to dark mode', async () => {
+    const { container } = render(<AdminDashboard onNavigate={vi.fn()} onLogout={vi.fn()} />);
+
+    const toggleBtn = await screen.findByTestId('admin-theme-toggle');
+    const rootShell = container.querySelector('.admin-dashboard-container');
+
+    expect(rootShell).not.toBeNull();
+    expect(rootShell.getAttribute('data-admin-theme')).toBe('dark');
+    expect(toggleBtn.getAttribute('aria-pressed')).toBe('false');
+    expect(toggleBtn.getAttribute('aria-label')).toBe('Beralih ke Mode Terang');
+
+    const getBgSrc = () => {
+      const bgImg = container.querySelector('div.fixed.inset-0 img');
+      return decodeURIComponent(bgImg ? bgImg.getAttribute('src') || '' : '');
+    };
+    expect(getBgSrc()).toContain('dashboard_bg.webp');
+
+    const bellBefore = screen.getByTestId('notification-bell-mock');
+    expect(bellBefore.getAttribute('data-is-dark')).toBe('true');
+
+    fireEvent.click(toggleBtn);
+
+    await waitFor(() => {
+      expect(rootShell.getAttribute('data-admin-theme')).toBe('light');
+    });
+
+    expect(localStorage.getItem(ADMIN_BKPSDM_THEME_STORAGE_KEY)).toBe('light');
+    expect(toggleBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(toggleBtn.getAttribute('aria-label')).toBe('Beralih ke Mode Gelap');
+    expect(getBgSrc()).toContain('BG-Ligth Mode-Admin BKPSDM.webp');
+    expect(screen.getByTestId('notification-bell-mock').getAttribute('data-is-dark')).toBe('false');
+
+    fireEvent.click(toggleBtn);
+
+    await waitFor(() => {
+      expect(rootShell.getAttribute('data-admin-theme')).toBe('dark');
+    });
+
+    expect(localStorage.getItem(ADMIN_BKPSDM_THEME_STORAGE_KEY)).toBe('dark');
+    expect(toggleBtn.getAttribute('aria-pressed')).toBe('false');
+    expect(getBgSrc()).toContain('dashboard_bg.webp');
+    expect(screen.getByTestId('notification-bell-mock').getAttribute('data-is-dark')).toBe('true');
+  });
+
+  it('persists light mode across Admin BKPSDM pages and forwards isDark={false} to NotificationBell', async () => {
+    localStorage.setItem(ADMIN_BKPSDM_THEME_STORAGE_KEY, 'light');
+
+    const { container } = render(<UserManagement onNavigate={vi.fn()} onLogout={vi.fn()} />);
+
+    const toggleBtn = await screen.findByTestId('admin-theme-toggle');
+    const rootShell = container.querySelector('.admin-dashboard-container');
+
+    expect(rootShell.getAttribute('data-admin-theme')).toBe('light');
+    expect(toggleBtn.getAttribute('aria-pressed')).toBe('true');
+
+    const bgImg = container.querySelector('div.fixed.inset-0 img');
+    expect(decodeURIComponent(bgImg?.getAttribute('src') || '')).toContain('BG-Ligth Mode-Admin BKPSDM.webp');
+
+    const bell = screen.getByTestId('notification-bell-mock');
+    expect(bell.getAttribute('data-is-dark')).toBe('false');
+  });
+});
