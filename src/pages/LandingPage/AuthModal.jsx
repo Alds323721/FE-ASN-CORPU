@@ -1017,8 +1017,9 @@ export default function AuthModal({
                   <button
                     type="button"
                     onClick={handleSsoLogin}
-                    disabled={ssoLoading || loading}
-                    className="w-full min-h-[44px] bg-[#1D315F] text-white font-semibold py-2.5 sm:py-3 px-4 rounded-lg hover:bg-[#152747] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D315F] transition-colors text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    disabled={true}
+                    aria-disabled="true"
+                    className="w-full min-h-[44px] bg-[#1D315F] text-white font-semibold py-2.5 sm:py-3 px-4 rounded-lg hover:bg-[#152747] disabled:hover:bg-[#1D315F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D315F] transition-colors text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {ssoLoading ? (
                       <>
