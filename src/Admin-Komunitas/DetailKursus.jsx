@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import AdminKomunitasSkeleton from './AdminKomunitasSkeleton';
 import api from '../api/axios';
 import Swal from 'sweetalert2';
@@ -42,7 +42,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
   const [courseThumbnailFile, setCourseThumbnailFile] = useState(null);
   const [courseThumbnailPreview, setCourseThumbnailPreview] = useState('');
   const [savingBasicInfo, setSavingBasicInfo] = useState(false);
-  const [kuesionerQuestions, setKuesionerQuestions] = useState([]);
+  const [kuesionerQuestions, setKuesionerQuestions] = useState(null);
 
   // Modal State: Tambah & Edit Modul
   const [showAddModuleModal, setShowAddModuleModal] = useState(false);
@@ -140,16 +140,28 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
   const [categories, setCategories] = useState([]);
 
   // Ulasan & Rating Peserta State
+  const REVIEWS_PER_PAGE = 5;
   const [reviewsData, setReviewsData] = useState({
     statistik: {
       total_ulasan: 0,
       rata_rata: 0,
       distribusi: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }
     },
-    ulasan: []
+    ulasan: [],
+    meta: {
+      current_page: 1,
+      last_page: 1,
+      per_page: REVIEWS_PER_PAGE,
+      total: 0,
+      from: 0,
+      to: 0
+    }
   });
   const [loadingReviews, setLoadingReviews] = useState(false);
+  const [reviewsError, setReviewsError] = useState(null);
   const [selectedReviewStar, setSelectedReviewStar] = useState('all');
+  const [reviewPage, setReviewPage] = useState(1);
+  const reviewsRequestSeqRef = useRef(0);
 
   const fetchCourseData = async () => {
     const id = localStorage.getItem('adminKomunitasCourseId');
@@ -157,14 +169,21 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       if (onNavigate) onNavigate('katalog-kursus');
       return;
     }
+    const initialReviewsSeq = ++reviewsRequestSeqRef.current;
     try {
       setLoading(true);
+      setKuesionerQuestions(null);
+      setSelectedReviewStar('all');
+      setReviewPage(1);
+      setReviewsError(null);
       const [resCourse, resModul, resPostTest, resKategori, resUlasan] = await Promise.allSettled([
         api.get(`/admin-komunitas/pembelajaran/${id}`),
         api.get(`/admin-komunitas/pembelajaran/${id}/modul`),
         api.get(`/admin-komunitas/pembelajaran/${id}/post-test`),
         api.get('/kategori-kursus'),
-        api.get(`/admin-komunitas/pembelajaran/${id}/ulasan`)
+        api.get(`/admin-komunitas/pembelajaran/${id}/ulasan`, {
+          params: { page: 1, per_page: REVIEWS_PER_PAGE, rating: 'all' }
+        })
       ]);
 
       if (resKategori && resKategori.status === 'fulfilled') {
@@ -210,11 +229,21 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       if (resPostTest.status === 'fulfilled') {
         setPostTest(resPostTest.value.data.data);
       }
-      if (resUlasan && resUlasan.status === 'fulfilled') {
-        setReviewsData(resUlasan.value.data?.data || {
-          statistik: { total_ulasan: 0, rata_rata: 0, distribusi: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 } },
-          ulasan: []
-        });
+      if (initialReviewsSeq === reviewsRequestSeqRef.current) {
+        if (resUlasan && resUlasan.status === 'fulfilled') {
+          const payload = resUlasan.value.data?.data || {
+            statistik: { total_ulasan: 0, rata_rata: 0, distribusi: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 } },
+            ulasan: [],
+            meta: { current_page: 1, last_page: 1, per_page: REVIEWS_PER_PAGE, total: 0, from: 0, to: 0 }
+          };
+          setReviewsData(payload);
+          setReviewPage(payload.meta?.current_page || 1);
+          setReviewsError(null);
+        } else if (resUlasan && resUlasan.status === 'rejected') {
+          setReviewsError(
+            resUlasan.reason?.response?.data?.message || 'Gagal memuat ulasan peserta. Silakan coba lagi.'
+          );
+        }
       }
     } catch (error) {
       console.error('Error fetching course details:', error);
@@ -223,20 +252,45 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
     }
   };
 
-  const handleRefreshReviews = async () => {
+  const fetchCourseReviews = async ({ page = 1, rating = 'all' } = {}) => {
     const id = localStorage.getItem('adminKomunitasCourseId') || course?.pembelajaran_id;
     if (!id) return;
+    const requestSeq = ++reviewsRequestSeqRef.current;
     try {
       setLoadingReviews(true);
-      const res = await api.get(`/admin-komunitas/pembelajaran/${id}/ulasan`);
+      setReviewsError(null);
+      const res = await api.get(`/admin-komunitas/pembelajaran/${id}/ulasan`, {
+        params: { page, per_page: REVIEWS_PER_PAGE, rating }
+      });
+      if (requestSeq !== reviewsRequestSeqRef.current) return;
       if (res.data?.data) {
         setReviewsData(res.data.data);
+        setReviewPage(res.data.data.meta?.current_page || page);
       }
     } catch (err) {
+      if (requestSeq !== reviewsRequestSeqRef.current) return;
       console.error('Error refreshing reviews:', err);
+      setReviewsError(err.response?.data?.message || 'Gagal memuat ulasan peserta. Silakan coba lagi.');
     } finally {
-      setLoadingReviews(false);
+      if (requestSeq === reviewsRequestSeqRef.current) {
+        setLoadingReviews(false);
+      }
     }
+  };
+
+  const handleSelectReviewStar = (star) => {
+    setSelectedReviewStar(star);
+    setReviewPage(1);
+    fetchCourseReviews({ page: 1, rating: star });
+  };
+
+  const handleReviewPageChange = (nextPage) => {
+    setReviewPage(nextPage);
+    fetchCourseReviews({ page: nextPage, rating: selectedReviewStar });
+  };
+
+  const handleRefreshReviews = () => {
+    fetchCourseReviews({ page: reviewPage, rating: selectedReviewStar });
   };
 
   useEffect(() => {
@@ -1778,10 +1832,10 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
           <p>Kursus <b>"${course.judul_pembelajaran}"</b> akan diajukan ke tim <b>BKPSDM</b> untuk proses review dan persetujuan publikasi.</p>
           <div class="bg-teal-50 border border-teal-200 rounded-lg p-3 text-xs text-teal-800 space-y-1">
             <div class="font-semibold">Kelengkapan Kursus Saat Ini:</div>
-            <div>â€¢ Jumlah Modul: <b>${modules.length}</b> modul</div>
-            <div>â€¢ Total Materi: <b>${totalMateri}</b> materi</div>
-            <div>â€¢ Bank Soal Post Test: <b>${postTest?.soal_post_test?.length || 0}</b> butir soal</div>
-            <div>â€¢ Surat Keabsahan: <b>${(course.surat_pernyataan_url || suratFile) ? 'Sudah Dilampirkan' : 'Tidak Dilampirkan (Opsional - Tetap Dapat Diajukan)'}</b></div>
+            <div>Jumlah Modul: <b>${modules.length}</b> modul</div>
+            <div>Total Materi: <b>${totalMateri}</b> materi</div>
+            <div>Bank Soal Post Test: <b>${postTest?.soal_post_test?.length || 0}</b> butir soal</div>
+            <div>Surat Keabsahan: <b>${(course.surat_pernyataan_url || suratFile) ? 'Sudah Dilampirkan' : 'Tidak Dilampirkan (Opsional - Tetap Dapat Diajukan)'}</b></div>
           </div>
           <p class="text-xs text-emerald-800 bg-emerald-50 p-2.5 rounded border border-emerald-200">
             Catatan: Surat Keabsahan bersifat <b>opsional</b>. Kursus ini dapat langsung diajukan dan diverifikasi oleh Admin BKPSDM.
@@ -2025,9 +2079,13 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
             <CourseReviewsCard
               reviewsData={reviewsData}
               loadingReviews={loadingReviews}
+              reviewsError={reviewsError}
               handleRefreshReviews={handleRefreshReviews}
               selectedReviewStar={selectedReviewStar}
-              setSelectedReviewStar={setSelectedReviewStar}
+              setSelectedReviewStar={handleSelectReviewStar}
+              reviewPage={reviewPage}
+              onReviewPageChange={handleReviewPageChange}
+              perPage={REVIEWS_PER_PAGE}
             />
 
             {/* Sticky Action Bar inside Shell */}
