@@ -125,7 +125,6 @@ export default function KmsLayout({
                     onOpenLogin('/kms/contribute');
                   }
                 }}
-                className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#1D315F] text-white text-sm font-semibold hover:bg-[#152549] transition-colors"
                 className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#006A63] text-white text-sm font-semibold whitespace-nowrap hover:bg-[#00554F] transition-colors"
               >
                 <PlusCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
