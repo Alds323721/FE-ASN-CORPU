@@ -50,6 +50,41 @@ const QUICK_TOPICS = [
   'Kepegawaian',
 ];
 
+function AnimatedCounter({ value, duration = 700 }) {
+  const target = Number(value) || 0;
+  const isTestOrReduced =
+    import.meta.env.MODE === 'test' ||
+    (typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+
+  const [display, setDisplay] = useState(isTestOrReduced ? target : 0);
+
+  useEffect(() => {
+    if (isTestOrReduced || target <= 0) {
+      setDisplay(target);
+      return undefined;
+    }
+
+    let frameId = 0;
+    const startTime = performance.now();
+
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(target * eased));
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [target, duration, isTestOrReduced]);
+
+  return <>{display}</>;
+}
+
 export default function KmsHomePage({ auth, onNavigate, onOpenLogin }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [activeFeedTab, setActiveFeedTab] = useState('latest');
@@ -221,24 +256,24 @@ export default function KmsHomePage({ auth, onNavigate, onOpenLogin }) {
                 {!loading && !error && data?.stats ? (
                   <div className="grid grid-cols-3 gap-3 pt-2 border-t border-white/15">
                     <div className="rounded-xl bg-white/10 border border-white/15 px-3 py-3">
-                      <p className="text-xl font-extrabold text-white leading-none">
-                        {data.stats.total_published}
+                      <p className="text-xl font-extrabold text-white leading-none tabular-nums">
+                        <AnimatedCounter value={data.stats.total_published} />
                       </p>
                       <p className="text-[11px] text-[#CBD5E1] mt-1.5 font-medium leading-tight">
                         Pengetahuan Terpublikasi
                       </p>
                     </div>
                     <div className="rounded-xl bg-white/10 border border-white/15 px-3 py-3">
-                      <p className="text-xl font-extrabold text-[#93C5FD] leading-none">
-                        {data.stats.total_categories}
+                      <p className="text-xl font-extrabold text-[#93C5FD] leading-none tabular-nums">
+                        <AnimatedCounter value={data.stats.total_categories} />
                       </p>
                       <p className="text-[11px] text-[#CBD5E1] mt-1.5 font-medium leading-tight">
                         Kategori
                       </p>
                     </div>
                     <div className="rounded-xl bg-white/10 border border-white/15 px-3 py-3">
-                      <p className="text-xl font-extrabold text-[#5EEAD4] leading-none">
-                        {data.stats.total_contributors}
+                      <p className="text-xl font-extrabold text-[#5EEAD4] leading-none tabular-nums">
+                        <AnimatedCounter value={data.stats.total_contributors} />
                       </p>
                       <p className="text-[11px] text-[#CBD5E1] mt-1.5 font-medium leading-tight">
                         Kontributor
