@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  BookMarked,
-  LogIn,
   LogOut,
   Menu,
   PlusCircle,
@@ -10,6 +8,9 @@ import {
   X,
   ArrowLeft,
 } from 'lucide-react';
+import asnCorpuLogo from '../../assets/ASN-CORPU.png';
+import pemkabLogo from '../../assets/logo-removebg-preview 1.png';
+import lanRiLogo from '../../assets/logo-lan-ri.webp';
 import { getRoleAwareDisplayName, getRoleLabel } from '../../utils/auth';
 import NotificationBell from '../../components/NotificationBell';
 
@@ -99,10 +100,12 @@ export default function KmsLayout({
               onClick={(e) => handleLinkClick(e, '/kms')}
               className="inline-flex items-center gap-2.5 min-h-[44px] text-[#1D315F] font-bold tracking-tight truncate"
             >
-              <span className="w-9 h-9 rounded-lg bg-[#1D315F] text-white flex items-center justify-center shrink-0">
-                <BookMarked className="w-5 h-5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 shrink-0">
+                <img src={asnCorpuLogo} alt="ASN CORPU" className="h-8 w-auto object-contain" />
+                <img src={pemkabLogo} alt="Pemkab Buleleng" className="h-8 w-auto object-contain" />
+                <img src={lanRiLogo} alt="LAN RI" className="h-7 w-auto object-contain" />
               </span>
-              <span className="flex flex-col leading-none">
+              <span className="hidden sm:flex flex-col leading-none">
                 <span className="text-sm sm:text-base font-extrabold text-[#1D315F]">KMS ASN CORPU</span>
                 <span className="text-[11px] font-medium text-[#4B5563]">Repository Pengetahuan</span>
               </span>
@@ -140,14 +143,14 @@ export default function KmsLayout({
                     onOpenLogin('/kms/contribute');
                   }
                 }}
-                className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#006A63] text-white text-sm font-semibold hover:bg-[#00554F] transition-colors"
+                className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#1D315F] text-white text-sm font-semibold hover:bg-[#152549] transition-colors"
               >
                 <PlusCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Kontribusi Pengetahuan</span>
               </button>
             )}
 
-            {auth.authenticated ? (
+            {auth.authenticated && (
               <div className="hidden md:flex items-center gap-2 pl-2 border-l border-[#E5E7EB]">
                 <button
                   type="button"
@@ -175,15 +178,6 @@ export default function KmsLayout({
                   <LogOut className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onOpenLogin(currentSubPath)}
-                className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#1D315F] text-white text-sm font-semibold hover:bg-[#152549] transition-colors"
-              >
-                <LogIn className="w-4 h-4" aria-hidden="true" />
-                <span>Masuk LMS</span>
-              </button>
             )}
 
             <button
@@ -223,7 +217,7 @@ export default function KmsLayout({
                     onOpenLogin('/kms/contribute');
                   }
                 }}
-                className="w-full flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#006A63] text-white text-sm font-semibold"
+                className="w-full flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#1D315F] hover:bg-[#152549] text-white text-sm font-semibold transition-colors"
               >
                 <PlusCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Kontribusi Pengetahuan</span>

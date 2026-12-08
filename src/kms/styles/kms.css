@@ -93,11 +93,43 @@
   margin: 1rem 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .kms-shell *,
-  .kms-shell *::before,
-  .kms-shell *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+@keyframes kmsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kms-reveal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kms-reveal {
+    animation: kmsFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .kms-reveal-delay-1 {
+    animation-delay: 80ms;
+  }
+
+  .kms-reveal-delay-2 {
+    animation-delay: 160ms;
+  }
+
+  .kms-reveal-delay-3 {
+    animation-delay: 240ms;
+  }
+
+  .kms-card-interactive {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+  }
+
+  .kms-card-interactive:hover {
+    transform: translateY(-2px);
   }
 }
