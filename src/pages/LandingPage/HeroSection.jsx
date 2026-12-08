@@ -12,12 +12,13 @@ import {
   MonitorPlay,
   ExternalLink,
   CheckCircle2,
-  ShieldCheck
+  ShieldCheck,
+  BookMarked
 } from 'lucide-react';
 import sloganWhiteImg from '../../assets/slogan_asn_buleleng_white.png';
 import asnTeamImg from '../../assets/asn_workers_team.webp';
 
-export default function HeroSection({ onAuthClick }) {
+export default function HeroSection({ onAuthClick, onKmsClick }) {
   const [heroReentryKey, setHeroReentryKey] = React.useState(0);
   const hasScrolledDownRef = React.useRef(false);
 
@@ -45,6 +46,14 @@ export default function HeroSection({ onAuthClick }) {
       onAuthClick('dashboard');
     } else {
       window.location.href = '/LMS';
+    }
+  };
+
+  const handleKmsClick = () => {
+    if (onKmsClick) {
+      onKmsClick();
+    } else {
+      window.location.href = '/kms';
     }
   };
 
@@ -114,9 +123,9 @@ export default function HeroSection({ onAuthClick }) {
               Sistem Pembelajaran Pengembangan Kompetensi secara Terintegrasi bagi Aparatur Sipil Negara di Lingkungan Pemerintah Kabupaten Buleleng
             </p>
 
-            {/* 2 Tombol Bulat Beranimasi (HCDP & IDP + LMS) di Kolom Kiri, Tepat di Atas 6 Feature Cards */}
+            {/* 3 Tombol Bulat Beranimasi (HCDP & IDP + LMS + KMS) di Kolom Kiri, Tepat di Atas 6 Feature Cards */}
             <div key={`buttons-hero-${heroReentryKey}`} className="block pt-3 pb-2 sm:pt-4 sm:pb-3 w-full">
-              <div className="flex items-center justify-start gap-4 sm:gap-6 lg:gap-7">
+              <div className="flex flex-wrap items-center justify-start gap-4 sm:gap-5 lg:gap-6">
 
                 {/* TOMBOL BULAT 1: HCDP & IDP (BIRU) */}
                 <div className="relative group shrink-0 flex flex-col items-center animate-entrance-pop [animation-delay:460ms]">
@@ -213,6 +222,49 @@ export default function HeroSection({ onAuthClick }) {
                           {/* Judul Tombol */}
                           <span className="text-[11px] sm:text-xs lg:text-xs xl:text-sm font-black text-[#1D315F] tracking-wider uppercase leading-none drop-shadow-2xs">
                             LMS
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* TOMBOL BULAT 3: KMS (KNOWLEDGE REPOSITORY SESUAI PENEMPATAN PORTAL) */}
+                <div className="relative group shrink-0 flex flex-col items-center animate-entrance-pop [animation-delay:640ms]">
+                  <div className="animate-float flex flex-col items-center">
+                    <div className="z-30 mb-2 sm:mb-2.5 px-2.5 sm:px-3 py-0.5 rounded-full bg-[#5661F6] text-white text-[7px] sm:text-[7.5px] lg:text-[8px] font-black tracking-normal uppercase shadow-md border border-white/30 select-none whitespace-nowrap">
+                      KNOWLEDGE REPOSITORY
+                    </div>
+
+                    <div className="relative">
+                      <div
+                        className="absolute -inset-2 sm:-inset-2.5 rounded-full blur-md opacity-85 group-hover:opacity-100 pointer-events-none animate-orbit-light transition-opacity duration-300"
+                        style={{
+                          background: 'conic-gradient(from 90deg, transparent 0%, transparent 40%, rgba(86,97,246,0.25) 60%, rgba(129,140,248,0.85) 85%, #818CF8 95%, #FFFFFF 100%)'
+                        }}
+                      />
+                      <div className="absolute -inset-1 rounded-full bg-indigo-500/20 blur-sm pointer-events-none" />
+
+                      <div className="relative p-[3px] sm:p-1 rounded-full overflow-hidden shadow-[0_0_24px_rgba(86,97,246,0.35),0_8px_24px_rgba(86,97,246,0.22)] group-hover:scale-105 transition-transform duration-300">
+                        <div
+                          className="absolute inset-[-100%] animate-orbit-light pointer-events-none"
+                          style={{
+                            background: 'conic-gradient(from 90deg, rgba(86,97,246,0.15) 0%, rgba(86,97,246,0.22) 45%, rgba(99,102,241,0.5) 70%, #5661F6 85%, #A5B4FC 95%, #FFFFFF 100%)'
+                          }}
+                        />
+
+                        <button
+                          type="button"
+                          onClick={handleKmsClick}
+                          className="relative flex flex-col items-center justify-center w-22 h-22 sm:w-26 sm:h-26 lg:w-24 lg:h-24 xl:w-26 xl:h-26 rounded-full bg-gradient-to-b from-white via-[#F5F7FF] to-[#EEF2FF] border-2 border-indigo-200/90 text-[#1D315F] cursor-pointer active:scale-95 transition-all duration-200 text-center p-2 overflow-hidden z-10"
+                          title="Masuk ke Knowledge Management System (KMS)"
+                        >
+                          <div className="w-9 h-9 sm:w-11 sm:h-11 lg:w-10 lg:h-10 xl:w-11 xl:h-11 rounded-full border border-indigo-300/60 bg-indigo-50/70 flex items-center justify-center mb-1 group-hover:bg-indigo-100/80 transition-colors">
+                            <BookMarked className="w-5 h-5 sm:w-6 sm:h-6 lg:w-5 lg:h-5 xl:w-5.5 xl:h-5.5 text-[#5661F6] stroke-[2.2]" />
+                          </div>
+
+                          <span className="text-[11px] sm:text-xs lg:text-xs xl:text-sm font-black text-[#1D315F] tracking-wider uppercase leading-none drop-shadow-2xs">
+                            KMS
                           </span>
                         </button>
                       </div>

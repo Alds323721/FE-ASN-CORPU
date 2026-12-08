@@ -14,6 +14,7 @@ import HelpCenter from './pages/HelpCenter'
 import Certificates from './pages/Certificates'
 import PublicCertificateVerification from './pages/PublicCertificateVerification'
 import SsoCallback from './pages/SsoCallback'
+import KmsRouter from './kms/KmsRouter'
 import LoadingSkeleton from './components/LoadingSkeleton'
 import AdminLoadingSkeleton from './components/AdminLoadingSkeleton'
 import CourseReviewSkeleton from './components/CourseReviewSkeleton'
@@ -76,6 +77,7 @@ const routePaths = {
   'validasi-sertifikat': '/validasi-sertifikat',
   'sso-callback': '/sso/callback',
   'sso-login': '/sso/login',
+  'kms': '/kms',
 };
 
 function App() {
@@ -93,6 +95,11 @@ function App() {
     // Rute Publik Validasi Sertifikat (Bisa diakses siapa saja tanpa login saat scan QR Code)
     if (path.startsWith('/validasi-sertifikat') || path.startsWith('/verify-certificate')) {
       return 'validasi-sertifikat';
+    }
+
+    // Rute Publik & Terintegrasi Modul KMS (harus dicek sebelum checkNewTabTimeout & auth guard)
+    if (path === '/kms' || path.startsWith('/kms/')) {
+      return 'kms';
     }
 
     // Keamanan: Cek apakah tab baru dibuka lebih dari 5 menit setelah login
@@ -228,6 +235,7 @@ function App() {
     if (activeRole === 'admin_komunitas' && userRoles.includes('admin_komunitas')) return 'admin-komunitas';
     return 'dashboard';
   })
+  const [kmsLocation, setKmsLocation] = useState(() => `${window.location.pathname}${window.location.search}`)
   const [isLoading, setIsLoading] = useState(true)
   const [isTransitioning, setIsTransitioning] = useState(false)
   const [showLoginSuccess, setShowLoginSuccess] = useState(false)
@@ -264,6 +272,11 @@ function App() {
       }
       if (path.startsWith('/validasi-sertifikat') || path.startsWith('/verify-certificate')) {
         setCurrentRoute('validasi-sertifikat');
+        return;
+      }
+      if (path === '/kms' || path.startsWith('/kms/')) {
+        setCurrentRoute('kms');
+        setKmsLocation(`${window.location.pathname}${window.location.search}`);
         return;
       }
 
@@ -345,11 +358,25 @@ function App() {
     });
   };
 
-  const handleLoginSuccess = () => {
+  const handleLoginSuccess = (intendedRoute) => {
     setShowLoginSuccess(true);
     setSessionTimeoutAlert(false);
     sessionStorage.setItem('tab_session_initialized', 'true');
     setTimeout(() => setShowLoginSuccess(false), 3000);
+
+    const savedKmsReturn = sessionStorage.getItem('kms_return_to');
+    const kmsTarget = (typeof intendedRoute === 'string' && (intendedRoute === '/kms' || intendedRoute.startsWith('/kms/')))
+      ? intendedRoute
+      : ((savedKmsReturn && (savedKmsReturn === '/kms' || savedKmsReturn.startsWith('/kms/'))) ? savedKmsReturn : null);
+
+    if (kmsTarget) {
+      sessionStorage.removeItem('kms_return_to');
+      window.history.replaceState({ route: 'kms' }, '', kmsTarget);
+      setCurrentRoute('kms');
+      setKmsLocation(kmsTarget);
+      window.scrollTo(0, 0);
+      return;
+    }
 
     const activeRole = getActiveRole();
     const userRoles = getUserRoles();
@@ -409,6 +436,18 @@ function App() {
     if (route === 'validasi-sertifikat') {
       setIsTransitioning(false);
       setCurrentRoute('validasi-sertifikat');
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (route === 'kms' || (typeof route === 'string' && (route === '/kms' || route.startsWith('/kms/') || route.startsWith('/kms?')))) {
+      const targetPath = (typeof route === 'string' && route.startsWith('/kms')) ? route : '/kms';
+      setIsTransitioning(false);
+      if (window.location.pathname + window.location.search !== targetPath) {
+        window.history.pushState({ route: 'kms' }, '', targetPath);
+      }
+      setCurrentRoute('kms');
+      setKmsLocation(targetPath);
       window.scrollTo(0, 0);
       return;
     }
@@ -508,6 +547,18 @@ function App() {
         initialCode = decodeURIComponent(pathParts.slice(2).join('/'));
       }
       return <PublicCertificateVerification initialCode={initialCode} onNavigate={handleNavigate} />;
+    }
+
+    // Rute Publik & Terintegrasi Knowledge Management System (/kms dan /kms/*)
+    if (currentRoute === 'kms') {
+      return (
+        <KmsRouter
+          currentPath={kmsLocation}
+          onNavigate={handleNavigate}
+          onLoginSuccess={handleLoginSuccess}
+          onLogout={handleLogout}
+        />
+      );
     }
 
     // Rute Landing Page Utama (/ atau /LMS)

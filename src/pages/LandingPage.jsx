@@ -47,9 +47,10 @@ export default function LandingPage({ onLogin, onNavigate }) {
       />
       
       <main className="flex-grow pt-16 sm:pt-18">
-        {/* 4. Tombol hanya 2 (HCDP & IDP -> website IDP, LMS -> /LMS), 5. Font Selamat datang di */}
+        {/* 4. Tombol bulat portal (HCDP & IDP, LMS, KMS) */}
         <HeroSection 
           onAuthClick={() => handleAuthClick('dashboard')} 
+          onKmsClick={() => onNavigate && onNavigate('kms')}
           onSearch={handleSearch}
         />
         

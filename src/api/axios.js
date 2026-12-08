@@ -101,7 +101,10 @@ api.interceptors.response.use(
                 !error.config?.url?.includes('/sso/callback') &&
                 !error.config?.url?.includes('/sso/login-url') &&
                 !error.config?.url?.includes('/sertifikat/validasi') &&
-                !error.config?.url?.includes('/kategori-kursus')
+                !error.config?.url?.includes('/kategori-kursus') &&
+                !error.config?.url?.includes('/kms/public') &&
+                !error.config?.url?.includes('/kms/attachments/') &&
+                !error.config?.headers?.['X-Kms-Public']
             ) {
                 clearAuth();
                 window.location.href = '/';

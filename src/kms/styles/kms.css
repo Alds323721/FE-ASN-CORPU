@@ -1,0 +1,103 @@
+.kms-shell {
+  --kms-navy: #1D315F;
+  --kms-teal: #006A63;
+  --kms-royal: #5661F6;
+  --kms-surface-page: #FFFFFF;
+  --kms-surface-soft: #F4F7FB;
+  --kms-border: #E5E7EB;
+  --kms-text-primary: #111827;
+  --kms-text-secondary: #4B5563;
+  --kms-warn-bg: #FEF3C7;
+  --kms-warn-fg: #92400E;
+
+  font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  color: var(--kms-text-primary);
+  background-color: var(--kms-surface-page);
+}
+
+.kms-shell .kms-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.kms-shell a[href]:focus-visible,
+.kms-shell button:focus-visible,
+.kms-shell input:focus-visible,
+.kms-shell select:focus-visible,
+.kms-shell textarea:focus-visible {
+  outline: 2px solid #1D315F;
+  outline-offset: 2px;
+}
+
+.kms-shell button:not(:disabled),
+.kms-shell a[href],
+.kms-shell select:not(:disabled) {
+  cursor: pointer;
+}
+
+.kms-shell button:disabled {
+  cursor: not-allowed;
+}
+
+.kms-prose {
+  color: #111827;
+  line-height: 1.75;
+  font-size: 0.975rem;
+}
+
+.kms-prose h2,
+.kms-prose h3,
+.kms-prose h4 {
+  color: #1D315F;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.kms-prose h2 {
+  font-size: 1.375rem;
+}
+
+.kms-prose h3 {
+  font-size: 1.125rem;
+}
+
+.kms-prose p {
+  margin-bottom: 0.9rem;
+}
+
+.kms-prose ul,
+.kms-prose ol {
+  margin-bottom: 1rem;
+  padding-left: 1.4rem;
+}
+
+.kms-prose ul {
+  list-style-type: disc;
+}
+
+.kms-prose ol {
+  list-style-type: decimal;
+}
+
+.kms-prose a {
+  color: #006A63;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.kms-prose blockquote {
+  border-left: 3px solid #5661F6;
+  background-color: #F4F7FB;
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kms-shell *,
+  .kms-shell *::before,
+  .kms-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

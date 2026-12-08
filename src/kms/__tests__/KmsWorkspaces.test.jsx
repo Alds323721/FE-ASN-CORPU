@@ -1,0 +1,260 @@
+// @vitest-environment jsdom
+import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
+const {
+  mockGetCategories,
+  mockGetGuidelines,
+  mockCreateDraft,
+  mockGetMyContributions,
+  mockGetReviewerAssignmentDetail,
+  mockEvaluateReview,
+  mockGetAdminSubmissionDetail,
+  mockApproveSubmission,
+  mockGetAdminGuidelines,
+  mockUpdateAdminSettings,
+} = vi.hoisted(() => ({
+  mockGetCategories: vi.fn(),
+  mockGetGuidelines: vi.fn(),
+  mockCreateDraft: vi.fn(),
+  mockGetMyContributions: vi.fn(),
+  mockGetReviewerAssignmentDetail: vi.fn(),
+  mockEvaluateReview: vi.fn(),
+  mockGetAdminSubmissionDetail: vi.fn(),
+  mockApproveSubmission: vi.fn(),
+  mockGetAdminGuidelines: vi.fn(),
+  mockUpdateAdminSettings: vi.fn(),
+}));
+
+vi.mock('../services/kmsApi', () => ({
+  default: {
+    getCategories: mockGetCategories,
+    getGuidelines: mockGetGuidelines,
+    createDraft: mockCreateDraft,
+    getMyContributions: mockGetMyContributions,
+    getReviewerAssignmentDetail: mockGetReviewerAssignmentDetail,
+    evaluateReview: mockEvaluateReview,
+    getAdminSubmissionDetail: mockGetAdminSubmissionDetail,
+    approveSubmission: mockApproveSubmission,
+    getAdminGuidelines: mockGetAdminGuidelines,
+    updateAdminSettings: mockUpdateAdminSettings,
+    getAttachmentPreviewUrl: (id) => `/api/kms/attachments/${id}/preview`,
+    downloadAttachment: vi.fn(),
+  },
+}));
+
+import KmsContributePage from '../pages/KmsContributePage';
+import KmsMyContributionsPage from '../pages/KmsMyContributionsPage';
+import KmsReviewDetailPage from '../pages/KmsReviewDetailPage';
+import KmsAdminSubmissionsPage from '../pages/admin/KmsAdminSubmissionsPage';
+import KmsAdminGuidelinesPage from '../pages/admin/KmsAdminGuidelinesPage';
+
+const mockContributorAuth = {
+  authenticated: true,
+  user: { pengguna_id: 'u-1', nama_lengkap: 'ASN Uji', unit_kerja: 'BKPSDM' },
+  roles: ['peserta'],
+  activeRole: 'peserta',
+  canContribute: true,
+  isReviewer: true,
+  isAdminBkpsdm: true,
+};
+
+describe('Wave 4 KMS Contributor, Reviewer, and Admin Workspaces', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('KmsContributePage memuat batas PDF dinamis, menyimpan draft, dan menutup modal pratinjau dengan Escape', async () => {
+    mockGetCategories.mockResolvedValueOnce({
+      data: { data: [{ category_id: 1, name: 'Tata Kelola SPBE' }] },
+    });
+    mockGetGuidelines.mockResolvedValueOnce({
+      data: { data: { technical_standards: { pdf_max_size_kb: 8192 } } },
+    });
+    mockCreateDraft.mockResolvedValueOnce({
+      data: { data: { knowledge_id: 'k-new' } },
+    });
+
+    const onNavigate = vi.fn();
+    render(<KmsContributePage auth={mockContributorAuth} onNavigate={onNavigate} />);
+
+    expect(await screen.findByText(/Unggah Dokumen PDF \(Maksimal 8 MB\)/)).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText(/Judul Pengetahuan/), {
+      target: { value: 'Panduan Baru Pengelolaan SPBE' },
+    });
+    fireEvent.change(screen.getByLabelText(/Deskripsi Singkat/), {
+      target: { value: 'Ringkasan lengkap implementasi SPBE pada perangkat daerah.' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Pratinjau' }));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Simpan Draft' }));
+    await waitFor(() => {
+      expect(mockCreateDraft).toHaveBeenCalledTimes(1);
+      expect(onNavigate).toHaveBeenCalledWith('/kms/contributions/k-new/edit');
+    });
+  });
+
+  it('KmsMyContributionsPage menampilkan daftar pengajuan dan catatan revisi', async () => {
+    mockGetMyContributions.mockResolvedValueOnce({
+      data: {
+        data: [
+          {
+            knowledge_id: 'k-1',
+            document_code: 'KMS-2026-ABCD',
+            title: 'SOP Pengarsipan Digital',
+            status: 'revision_requested',
+            content_type: 'pdf',
+            visibility: 'public',
+            current_version: 1,
+            updated_at: '2026-12-01T08:00:00Z',
+            category: { name: 'Regulasi' },
+            submissions: [{ submission_cycle: 1, admin_notes: 'Perbaiki lampiran halaman 3.' }],
+          },
+        ],
+      },
+    });
+
+    const onNavigate = vi.fn();
+    render(<KmsMyContributionsPage onNavigate={onNavigate} />);
+
+    expect(await screen.findByText('SOP Pengarsipan Digital')).toBeTruthy();
+    expect(screen.getByText(/Perbaiki lampiran halaman 3\./)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Perbaiki Revisi' }));
+    expect(onNavigate).toHaveBeenCalledWith('/kms/contributions/k-1/edit');
+  });
+
+  it('KmsReviewDetailPage mengirim skor rubrik dan rekomendasi evaluasi SME', async () => {
+    mockGetReviewerAssignmentDetail.mockResolvedValueOnce({
+      data: {
+        data: {
+          review_id: 'rev-1',
+          status: 'in_progress',
+          knowledge: {
+            title: 'Kajian Keamanan Siber Daerah',
+            summary: 'Penjelasan ringkas pengamanan layanan web.',
+            status: 'under_review',
+            content_type: 'article',
+            content_body: '<p>Isi kajian keamanan siber.</p>',
+            contributor: { nama_lengkap: 'Budi', unit_kerja: 'Kominfo' },
+            revisions: [],
+          },
+          submission: { submission_id: 'sub-1', submission_cycle: 1, revision_number: 1, status: 'under_review', reviews: [] },
+        },
+      },
+    });
+    mockEvaluateReview.mockResolvedValue({ data: { data: { status: 'completed' } } });
+    mockGetReviewerAssignmentDetail.mockResolvedValueOnce({
+      data: {
+        data: {
+          review_id: 'rev-1',
+          status: 'completed',
+          recommendation: 'approve',
+          notes: 'Substansi valid dan siap disetujui.',
+          knowledge: {
+            title: 'Kajian Keamanan Siber Daerah',
+            summary: 'Penjelasan ringkas pengamanan layanan web.',
+            status: 'under_review',
+            content_type: 'article',
+            content_body: '<p>Isi kajian keamanan siber.</p>',
+            contributor: { nama_lengkap: 'Budi', unit_kerja: 'Kominfo' },
+            revisions: [],
+          },
+        },
+      },
+    });
+
+    render(<KmsReviewDetailPage reviewId="rev-1" onNavigate={vi.fn()} />);
+
+    expect(await screen.findByText('Form Evaluasi SME')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(/Catatan Evaluasi Reviewer/), {
+      target: { value: 'Substansi valid dan siap disetujui.' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Kirim Hasil Evaluasi' }));
+
+    await waitFor(() => {
+      expect(mockEvaluateReview).toHaveBeenCalledWith('rev-1', {
+        recommendation: 'approve',
+        evaluation_scores: { originalitas: 4, validitas: 4, relevansi: 4, struktur: 4 },
+        notes: 'Substansi valid dan siap disetujui.',
+      });
+    });
+  });
+
+  it('KmsAdminSubmissionsPage memanggil approveSubmission dengan publish_now=true', async () => {
+    const subDetail = {
+      submission_id: 'sub-9',
+      submission_cycle: 1,
+      revision_number: 1,
+      status: 'submitted',
+      knowledge: {
+        knowledge_id: 'k-9',
+        document_code: 'KMS-2026-0009',
+        title: 'Panduan Layanan Terpadu',
+        summary: 'Ringkasan layanan terpadu ASN.',
+        status: 'submitted',
+        content_type: 'article',
+        visibility: 'public',
+        content_body: '<p>Materi lengkap.</p>',
+        contributor: { nama_lengkap: 'Sari', unit_kerja: 'BKPSDM' },
+        revisions: [],
+        activity_logs: [],
+      },
+      reviews: [],
+    };
+
+    mockGetAdminSubmissionDetail.mockResolvedValue({
+      data: { data: subDetail, active_reviewers: [] },
+    });
+    mockApproveSubmission.mockResolvedValueOnce({ data: { data: { status: 'published' } } });
+
+    render(<KmsAdminSubmissionsPage submissionId="sub-9" onNavigate={vi.fn()} />);
+
+    expect(await screen.findByText('Panel Keputusan Admin BKPSDM')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Setujui dan Publikasikan Langsung' }));
+
+    await waitFor(() => {
+      expect(mockApproveSubmission).toHaveBeenCalledWith('sub-9', {
+        admin_notes: null,
+        publish_now: true,
+      });
+    });
+  });
+
+  it('KmsAdminGuidelinesPage menyimpan konfigurasi standar teknis dinamis ke backend', async () => {
+    mockGetAdminGuidelines.mockResolvedValueOnce({
+      data: {
+        data: {
+          guidelines: [
+            { section_key: 'general', title: 'Panduan Umum', subtitle: 'Sub', content_body: 'Body umum', checklist_items: ['Poin 1'] },
+          ],
+          settings: [
+            { setting_key: 'pdf_max_size_kb', typed_value: 10240 },
+            { setting_key: 'max_attachments_per_knowledge', typed_value: 5 },
+          ],
+        },
+      },
+    });
+    mockUpdateAdminSettings.mockResolvedValueOnce({ data: { data: {} } });
+
+    render(<KmsAdminGuidelinesPage onNavigate={vi.fn()} />);
+
+    const pdfInput = await screen.findByLabelText('Ukuran Maksimal PDF (KB)');
+    fireEvent.change(pdfInput, { target: { value: '15360' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Simpan Standar Teknis' }));
+
+    await waitFor(() => {
+      expect(mockUpdateAdminSettings).toHaveBeenCalledWith(
+        expect.objectContaining({ pdf_max_size_kb: 15360 })
+      );
+    });
+  });
+});

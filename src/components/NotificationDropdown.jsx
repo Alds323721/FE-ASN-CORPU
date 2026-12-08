@@ -43,14 +43,22 @@ const getTypeIcon = (type, isDark = false) => {
   switch (type) {
     case 'module_approved':
     case 'access_approved':
+    case 'kms_submission_approved':
+    case 'kms_knowledge_published':
       return <CheckCircle2 className={`w-4 h-4 shrink-0 ${isDark ? 'text-emerald-300' : 'text-emerald-700'}`} aria-hidden="true" />;
     case 'module_rejected':
     case 'access_rejected':
+    case 'kms_submission_rejected':
       return <XCircle className={`w-4 h-4 shrink-0 ${isDark ? 'text-rose-300' : 'text-red-700'}`} aria-hidden="true" />;
+    case 'kms_revision_requested':
+      return <AlertCircle className={`w-4 h-4 shrink-0 ${isDark ? 'text-amber-300' : 'text-amber-700'}`} aria-hidden="true" />;
     case 'certificate_issued':
       return <Award className={`w-4 h-4 shrink-0 ${isDark ? 'text-amber-300' : 'text-amber-700'}`} aria-hidden="true" />;
     case 'course_published':
     case 'module_submitted':
+    case 'kms_submission_received':
+    case 'kms_review_assigned':
+    case 'kms_review_completed':
       return <BookOpen className={`w-4 h-4 shrink-0 ${isDark ? 'text-teal-300' : 'text-teal-700'}`} aria-hidden="true" />;
     default:
       return <Info className={`w-4 h-4 shrink-0 ${isDark ? 'text-sky-300' : 'text-[#1D315F]'}`} aria-hidden="true" />;
@@ -448,7 +456,7 @@ const NotificationDropdown = forwardRef(function NotificationDropdown(
                               <span>Tandai dibaca</span>
                             </button>
                           )}
-                          {item.data?.url && (
+                          {(item.data?.url || item.data?.route) && (
                             <button
                               type="button"
                               onClick={() => onSelectNotification(item)}

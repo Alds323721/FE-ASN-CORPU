@@ -1,0 +1,242 @@
+// @vitest-environment jsdom
+import React, { useState } from 'react';
+import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
+const {
+  mockFetchNotifications,
+  mockFetchUnreadNotificationCount,
+  mockMarkNotificationAsRead,
+  mockGetAdminCategories,
+  mockUseKmsAuth,
+} = vi.hoisted(() => ({
+  mockFetchNotifications: vi.fn(),
+  mockFetchUnreadNotificationCount: vi.fn(),
+  mockMarkNotificationAsRead: vi.fn(),
+  mockGetAdminCategories: vi.fn(),
+  mockUseKmsAuth: vi.fn(),
+}));
+
+vi.mock('../../utils/auth', () => ({
+  isAuthenticated: () => true,
+  getUser: () => ({ pengguna_id: 'u-1', nama_lengkap: 'ASN Uji', unit_kerja: 'BKPSDM' }),
+  getUserRoles: () => ['peserta'],
+  getActiveRole: () => 'peserta',
+  getRoleAwareDisplayName: (_role, name) => name || 'ASN Uji',
+  getRoleLabel: () => 'ASN / Peserta',
+}));
+
+vi.mock('../../services/notificationService', () => ({
+  fetchNotifications: mockFetchNotifications,
+  fetchUnreadNotificationCount: mockFetchUnreadNotificationCount,
+  markNotificationAsRead: mockMarkNotificationAsRead,
+  markAllNotificationsAsRead: vi.fn(),
+  deleteNotification: vi.fn(),
+  deleteAllNotifications: vi.fn(),
+}));
+
+vi.mock('../../services/pushNotificationService', () => ({
+  getNotificationPermissionState: () => 'granted',
+  requestPermissionAndRegisterToken: vi.fn(),
+  syncExistingPermissionToken: vi.fn(),
+  subscribeForegroundMessages: vi.fn().mockResolvedValue(() => {}),
+}));
+
+vi.mock('../hooks/useKmsAuth', () => ({
+  default: mockUseKmsAuth,
+  useKmsAuth: mockUseKmsAuth,
+}));
+
+vi.mock('../services/kmsApi', () => ({
+  default: {
+    getAdminCategories: mockGetAdminCategories,
+    getCapabilities: vi.fn().mockResolvedValue({ data: { data: {} } }),
+    getGuidelines: vi.fn().mockResolvedValue({
+      data: { data: { sections: [{ section_key: 'general', title: 'Panduan Umum', subtitle: 'Sub', content_body: 'Isi panduan', checklist_items: [] }], technical_standards: {} } },
+    }),
+    getCategories: vi.fn().mockResolvedValue({ data: { data: [] } }),
+    getRepository: vi.fn().mockResolvedValue({
+      data: { data: [], meta: { current_page: 1, last_page: 1, total: 0, available_years: [], available_unit_kerjas: [] } },
+    }),
+    getHome: vi.fn().mockResolvedValue({
+      data: { data: { stats: { total_published: 0, total_categories: 0, total_contributors: 0 }, categories: [], latest: [], popular: [], guidelines_preview: [] } },
+    }),
+  },
+}));
+
+vi.mock('../../pages/LandingPage/AuthModal', () => ({
+  default: () => null,
+}));
+
+import NotificationBell from '../../components/NotificationBell';
+import KmsRouter from '../KmsRouter';
+
+describe('Wave 5 KMS Notification Deep Links and Admin Guard', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockFetchUnreadNotificationCount.mockResolvedValue(2);
+    mockMarkNotificationAsRead.mockResolvedValue({ data: { read_at: '2026-12-08T10:00:00Z' }, meta: { unread_count: 1 } });
+  });
+
+  afterEach(() => {
+    cleanup();
+    window.history.pushState({}, '', '/');
+  });
+
+  it('NotificationBell menavigasi deep-link KMS via data.route maupun fallback data.url', async () => {
+    mockFetchNotifications.mockResolvedValueOnce({
+      data: [
+        {
+          id: 'notif-1',
+          type: 'kms_review_assigned',
+          title: 'Penugasan Review Pengetahuan KMS',
+          body: 'Anda ditugaskan mereview SOP Pengarsipan.',
+          created_at: '2026-12-08T09:50:00Z',
+          read_at: null,
+          data: {
+            route: '/kms/review/rev-42',
+            url: '/kms/review/rev-42',
+          },
+        },
+        {
+          id: 'notif-2',
+          type: 'kms_knowledge_published',
+          title: 'Pengetahuan KMS Dipublikasikan',
+          body: 'Panduan SPBE kini aktif di Repository KMS.',
+          created_at: '2026-12-08T09:30:00Z',
+          read_at: '2026-12-08T09:40:00Z',
+          data: {
+            url: '/kms/knowledge/panduan-spbe',
+          },
+        },
+      ],
+      meta: { unread_count: 1, current_page: 1, last_page: 1 },
+    });
+
+    const onNavigate = vi.fn();
+    render(<NotificationBell onNavigate={onNavigate} />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Notifikasi/ }));
+
+    expect(await screen.findByText('Penugasan Review Pengetahuan KMS')).toBeTruthy();
+    expect(screen.getByText('Pengetahuan KMS Dipublikasikan')).toBeTruthy();
+
+    fireEvent.click(screen.getByText('Penugasan Review Pengetahuan KMS'));
+    await waitFor(() => {
+      expect(mockMarkNotificationAsRead).toHaveBeenCalledWith('notif-1');
+      expect(onNavigate).toHaveBeenCalledWith('/kms/review/rev-42');
+    });
+
+    // Buka ulang dropdown untuk menguji notifikasi kedua dengan fallback data.url tanpa data.route
+    mockFetchNotifications.mockResolvedValueOnce({
+      data: [
+        {
+          id: 'notif-2',
+          type: 'kms_knowledge_published',
+          title: 'Pengetahuan KMS Dipublikasikan',
+          body: 'Panduan SPBE kini aktif di Repository KMS.',
+          created_at: '2026-12-08T09:30:00Z',
+          read_at: '2026-12-08T09:40:00Z',
+          data: {
+            url: '/kms/knowledge/panduan-spbe',
+          },
+        },
+      ],
+      meta: { unread_count: 1, current_page: 1, last_page: 1 },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Notifikasi/ }));
+    expect(await screen.findByText('Pengetahuan KMS Dipublikasikan')).toBeTruthy();
+
+    const openButtons = screen.getAllByRole('button', { name: 'Buka' });
+    fireEvent.click(openButtons[0]);
+    await waitFor(() => {
+      expect(onNavigate).toHaveBeenCalledWith('/kms/knowledge/panduan-spbe');
+    });
+  });
+
+  it('KmsRouter memblokir pengguna non-admin di /kms/admin/categories tanpa memanggil API admin', async () => {
+    window.history.pushState({}, '', '/kms/admin/categories');
+    mockUseKmsAuth.mockReturnValue({
+      authenticated: true,
+      user: { pengguna_id: 'u-1', nama_lengkap: 'ASN Uji', unit_kerja: 'BKPSDM' },
+      roles: ['peserta'],
+      activeRole: 'peserta',
+      canContribute: true,
+      isReviewer: false,
+      isAdminBkpsdm: false,
+    });
+    mockFetchNotifications.mockResolvedValue({ data: [], meta: { unread_count: 0, current_page: 1, last_page: 1 } });
+
+    const onNavigate = vi.fn();
+    render(<KmsRouter onNavigate={onNavigate} onLoginSuccess={vi.fn()} onLogout={vi.fn()} />);
+
+    expect(screen.getByText('Akses Terbatas Admin BKPSDM')).toBeTruthy();
+    expect(mockGetAdminCategories).not.toHaveBeenCalled();
+
+    await waitFor(() => {
+      expect(mockFetchUnreadNotificationCount).toHaveBeenCalled();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Kembali ke Beranda KMS' }));
+    expect(onNavigate).toHaveBeenCalledWith('/kms');
+  });
+
+  it('KmsRouter langsung berpindah halaman saat tautan navbar diklik tanpa refresh browser', async () => {
+    window.history.pushState({}, '', '/kms/guidelines');
+    mockUseKmsAuth.mockReturnValue({
+      authenticated: false,
+      user: null,
+      roles: [],
+      activeRole: null,
+      canContribute: false,
+      isReviewer: false,
+      isAdminBkpsdm: false,
+    });
+
+    function AppWrapper() {
+      const [kmsPath, setKmsPath] = useState('/kms/guidelines');
+      const handleNav = (next) => {
+        window.history.pushState({ route: 'kms' }, '', next);
+        setKmsPath(next);
+      };
+      return <KmsRouter currentPath={kmsPath} onNavigate={handleNav} onLoginSuccess={vi.fn()} onLogout={vi.fn()} />;
+    }
+
+    render(<AppWrapper />);
+
+    expect(await screen.findByText('Panduan Pengelolaan dan Kontribusi Konten KMS')).toBeTruthy();
+
+    fireEvent.click(screen.getAllByRole('link', { name: 'Repository' })[0]);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Repository Pengetahuan' })).toBeTruthy();
+
+    fireEvent.click(screen.getAllByRole('link', { name: 'Beranda' })[0]);
+    expect(await screen.findByText(/Pusat Pengetahuan Terintegrasi/)).toBeTruthy();
+  });
+
+  it('KmsRouter memblokir pengguna terautentikasi non-Admin Komunitas pada /kms/contribute dan menyembunyikan tombol kontribusi', async () => {
+    window.history.pushState({}, '', '/kms/contribute');
+    mockUseKmsAuth.mockReturnValue({
+      authenticated: true,
+      user: { pengguna_id: 'u-peserta', nama_lengkap: 'Peserta Biasa', unit_kerja: 'Dinas Pendidikan' },
+      roles: ['peserta'],
+      activeRole: 'peserta',
+      loadingCapabilities: false,
+      canContribute: false,
+      isReviewer: false,
+      isAdminBkpsdm: false,
+    });
+    mockFetchUnreadNotificationCount.mockResolvedValue(0);
+
+    const onNavigate = vi.fn();
+    render(<KmsRouter onNavigate={onNavigate} onLoginSuccess={vi.fn()} onLogout={vi.fn()} />);
+
+    expect(screen.getByText('Akses Terbatas Admin Komunitas')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Kontribusi Saya' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Kontribusi Pengetahuan' })).toBeNull();
+
+    await waitFor(() => {
+      expect(mockFetchUnreadNotificationCount).toHaveBeenCalled();
+    });
+  });
+});

@@ -128,6 +128,10 @@ export default function NotificationBell({ onNavigate, isDark = false }) {
         onNavigate('course-detail');
         return;
       }
+      if (url.startsWith('/kms')) {
+        onNavigate(url);
+        return;
+      }
     }
 
     if (url && url.startsWith('/')) {
