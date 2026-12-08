@@ -112,6 +112,24 @@ export default function KmsLayout({
             </a>
           </div>
 
+          <nav aria-label="Navigasi KMS" className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => (
+              <a
+                key={item.path}
+                href={item.path}
+                onClick={(e) => handleLinkClick(e, item.path)}
+                aria-current={item.active ? 'page' : undefined}
+                className={`inline-flex items-center min-h-[44px] px-3.5 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors ${
+                  item.active
+                    ? 'bg-[#F4F7FB] text-[#1D315F] underline decoration-2 decoration-[#1D315F] underline-offset-4'
+                    : 'text-[#4B5563] hover:text-[#1D315F] hover:bg-[#F4F7FB]'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
           <div className="flex items-center gap-3 shrink-0">
             {auth.authenticated && <NotificationBell onNavigate={onNavigate} />}
 
@@ -125,7 +143,7 @@ export default function KmsLayout({
                     onOpenLogin('/kms/contribute');
                   }
                 }}
-                className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#006A63] text-white text-sm font-semibold whitespace-nowrap hover:bg-[#00554F] transition-colors"
+                className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#1D315F] text-white text-sm font-semibold whitespace-nowrap hover:bg-[#152549] transition-colors"
               >
                 <PlusCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Kontribusi Pengetahuan</span>

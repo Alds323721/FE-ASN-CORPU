@@ -22,6 +22,96 @@ const getInitialSectionFromUrl = () => {
   return params.get('section') || 'general';
 };
 
+function renderInlineBold(text) {
+  const parts = String(text || '').split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-[#111827]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+function renderFormattedContent(content) {
+  if (!content) return null;
+  const lines = String(content).split(/\r?\n/);
+  const blocks = [];
+  let listItems = [];
+  let listType = null;
+
+  const flushList = (keyPrefix) => {
+    if (listItems.length === 0) return;
+    if (listType === 'ol') {
+      blocks.push(
+        <ol key={`${keyPrefix}-ol`} className="list-decimal pl-5 space-y-1.5 text-sm text-[#4B5563] leading-relaxed">
+          {listItems.map((item, idx) => (
+            <li key={idx}>{renderInlineBold(item)}</li>
+          ))}
+        </ol>
+      );
+    } else {
+      blocks.push(
+        <ul key={`${keyPrefix}-ul`} className="list-disc pl-5 space-y-1.5 text-sm text-[#4B5563] leading-relaxed">
+          {listItems.map((item, idx) => (
+            <li key={idx}>{renderInlineBold(item)}</li>
+          ))}
+        </ul>
+      );
+    }
+    listItems = [];
+    listType = null;
+  };
+
+  lines.forEach((rawLine, index) => {
+    const line = rawLine.trim();
+    if (!line) {
+      flushList(`b-${index}`);
+      return;
+    }
+
+    const headingMatch = line.match(/^#{2,4}\s+(.+)$/);
+    if (headingMatch) {
+      flushList(`h-${index}`);
+      blocks.push(
+        <h3 key={`h-${index}`} className="text-base font-bold text-[#1D315F] pt-2">
+          {renderInlineBold(headingMatch[1])}
+        </h3>
+      );
+      return;
+    }
+
+    const orderedMatch = line.match(/^\d+\.\s+(.+)$/);
+    if (orderedMatch) {
+      if (listType && listType !== 'ol') flushList(`ol-${index}`);
+      listType = 'ol';
+      listItems.push(orderedMatch[1]);
+      return;
+    }
+
+    const bulletMatch = line.match(/^[-*]\s+(.+)$/);
+    if (bulletMatch) {
+      if (listType && listType !== 'ul') flushList(`ul-${index}`);
+      listType = 'ul';
+      listItems.push(bulletMatch[1]);
+      return;
+    }
+
+    flushList(`p-${index}`);
+    blocks.push(
+      <p key={`p-${index}`} className="text-sm text-[#4B5563] leading-relaxed">
+        {renderInlineBold(line)}
+      </p>
+    );
+  });
+
+  flushList('end');
+  return blocks;
+}
+
 export default function KmsGuidelinesPage({ auth, onNavigate, onOpenLogin }) {
   const [sections, setSections] = useState([]);
   const [standards, setStandards] = useState({});
@@ -111,21 +201,21 @@ export default function KmsGuidelinesPage({ auth, onNavigate, onOpenLogin }) {
                   type="button"
                   onClick={() => selectSection(sec.section_key)}
                   aria-pressed={selected}
-                  className={`w-full text-left p-4 rounded-xl border transition-all min-h-[44px] flex items-start gap-3 ${
+                  className={`kms-card-interactive w-full text-left p-4 rounded-xl border transition-all min-h-[44px] flex items-start gap-3 ${
                     selected
-                      ? 'border-[#5661F6] bg-[#F4F7FB] shadow-xs'
-                      : 'border-[#E5E7EB] bg-white hover:border-[#1D315F]'
+                      ? 'border-[#0284C7] border-l-4 border-l-[#0284C7] bg-[#F0F9FF] shadow-sm'
+                      : 'border-[#E5E7EB] bg-white hover:border-[#0284C7] hover:bg-[#F8FAFC]'
                   }`}
                 >
                   <span
-                    className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                      selected ? 'bg-[#1D315F] text-white' : 'bg-[#F4F7FB] text-[#1D315F]'
+                    className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                      selected ? 'bg-[#1D315F] text-white' : 'bg-[#F1F5F9] text-[#1D315F]'
                     }`}
                   >
                     <Icon className="w-4 h-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#4338CA]">
+                    <span className={`text-[11px] font-bold uppercase tracking-wider ${selected ? 'text-[#0284C7]' : 'text-[#64748B]'}`}>
                       {meta.badge}
                     </span>
                     <p className="text-sm font-bold text-[#1D315F] leading-snug mt-0.5">
@@ -210,8 +300,8 @@ export default function KmsGuidelinesPage({ auth, onNavigate, onOpenLogin }) {
               </div>
             )}
 
-            <div className="pt-4 border-t border-[#E5E7EB] space-y-3 text-sm text-[#4B5563] whitespace-pre-line leading-relaxed">
-              {activeSection.content_body}
+            <div className="pt-4 border-t border-[#E5E7EB] space-y-3">
+              {renderFormattedContent(activeSection.content_body)}
             </div>
           </article>
         </div>

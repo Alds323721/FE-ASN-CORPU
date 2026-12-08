@@ -283,7 +283,7 @@ export default function KmsHomePage({ auth, onNavigate, onOpenLogin }) {
               </div>
 
               {data.categories?.length > 0 ? (
-                <div className="flex flex-wrap gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {data.categories.map((cat) => (
                     <a
                       key={cat.category_id}
@@ -292,10 +292,13 @@ export default function KmsHomePage({ auth, onNavigate, onOpenLogin }) {
                         e.preventDefault();
                         onNavigate(`/kms/repository?category=${encodeURIComponent(cat.slug)}`);
                       }}
-                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg border border-[#E5E7EB] bg-white text-sm font-semibold text-[#1D315F] hover:border-[#5661F6] hover:bg-[#F4F7FB] transition-colors"
+                      className="group kms-card-interactive flex items-center justify-between gap-3 min-h-[52px] px-4 py-3 rounded-xl border border-[#E5E7EB] bg-white text-sm font-semibold text-[#1D315F] hover:border-[#0284C7] hover:bg-[#F8FAFC] hover:shadow-sm transition-all"
                     >
-                      <span>{cat.name}</span>
-                      <span className="px-2 py-0.5 rounded-full text-xs bg-[#F4F7FB] text-[#4B5563]">
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <span className="w-2 h-2 rounded-full bg-[#0284C7] shrink-0 group-hover:scale-125 transition-transform" aria-hidden="true" />
+                        <span className="truncate">{cat.name}</span>
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F1F5F9] text-[#1D315F] group-hover:bg-[#0284C7] group-hover:text-white transition-colors shrink-0">
                         {cat.published_count ?? 0}
                       </span>
                     </a>
@@ -458,15 +461,20 @@ export default function KmsHomePage({ auth, onNavigate, onOpenLogin }) {
                   const target = `/kms/guidelines?section=${encodeURIComponent(section.section_key)}`;
 
                   return (
-                    <div
+                    <a
                       key={section.section_key}
-                      className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-5 space-y-4"
+                      href={target}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(target);
+                      }}
+                      className="group kms-card-interactive flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-5 space-y-4 hover:border-[#0284C7] hover:shadow-md transition-all"
                     >
                       <div className="space-y-3">
                         <div className={`w-10 h-10 rounded-lg border flex items-center justify-center ${style.accent}`}>
                           <Icon className="w-5 h-5" aria-hidden="true" />
                         </div>
-                        <h3 className="text-base font-bold text-[#1D315F] leading-snug">
+                        <h3 className="text-base font-bold text-[#1D315F] leading-snug group-hover:text-[#0284C7] transition-colors">
                           {section.title}
                         </h3>
                         <p className="text-xs text-[#4B5563] leading-relaxed">
@@ -474,18 +482,11 @@ export default function KmsHomePage({ auth, onNavigate, onOpenLogin }) {
                         </p>
                       </div>
 
-                      <a
-                        href={target}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate(target);
-                        }}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006A63] hover:underline min-h-[44px]"
-                      >
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006A63] group-hover:underline min-h-[44px]">
                         <span>{style.cta}</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
-                    </div>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                      </span>
+                    </a>
                   );
                 })}
               </div>
