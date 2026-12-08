@@ -6,9 +6,11 @@ const {
   mockGetCategories,
   mockGetGuidelines,
   mockCreateDraft,
+  mockSubmitContribution,
   mockGetMyContributions,
   mockGetReviewerAssignmentDetail,
   mockEvaluateReview,
+  mockGetAdminSubmissions,
   mockGetAdminSubmissionDetail,
   mockApproveSubmission,
   mockGetAdminGuidelines,
@@ -17,9 +19,11 @@ const {
   mockGetCategories: vi.fn(),
   mockGetGuidelines: vi.fn(),
   mockCreateDraft: vi.fn(),
+  mockSubmitContribution: vi.fn(),
   mockGetMyContributions: vi.fn(),
   mockGetReviewerAssignmentDetail: vi.fn(),
   mockEvaluateReview: vi.fn(),
+  mockGetAdminSubmissions: vi.fn(),
   mockGetAdminSubmissionDetail: vi.fn(),
   mockApproveSubmission: vi.fn(),
   mockGetAdminGuidelines: vi.fn(),
@@ -31,9 +35,11 @@ vi.mock('../services/kmsApi', () => ({
     getCategories: mockGetCategories,
     getGuidelines: mockGetGuidelines,
     createDraft: mockCreateDraft,
+    submitContribution: mockSubmitContribution,
     getMyContributions: mockGetMyContributions,
     getReviewerAssignmentDetail: mockGetReviewerAssignmentDetail,
     evaluateReview: mockEvaluateReview,
+    getAdminSubmissions: mockGetAdminSubmissions,
     getAdminSubmissionDetail: mockGetAdminSubmissionDetail,
     approveSubmission: mockApproveSubmission,
     getAdminGuidelines: mockGetAdminGuidelines,
@@ -101,6 +107,74 @@ describe('Wave 4 KMS Contributor, Reviewer, and Admin Workspaces', () => {
       expect(mockCreateDraft).toHaveBeenCalledTimes(1);
       expect(onNavigate).toHaveBeenCalledWith('/kms/contributions/k-new/edit');
     });
+  });
+
+  it('KmsContributePage mewajibkan Surat Pernyataan PDF sebelum submit dan mengirimnya bersama pengajuan', async () => {
+    const createObjectUrlSpy = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-surat');
+    const revokeObjectUrlSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+
+    mockGetCategories.mockResolvedValueOnce({
+      data: { data: [{ category_id: 1, name: 'Tata Kelola SPBE' }] },
+    });
+    mockGetGuidelines.mockResolvedValueOnce({
+      data: { data: { technical_standards: { pdf_max_size_kb: 10240 } } },
+    });
+    mockCreateDraft.mockResolvedValueOnce({
+      data: {
+        data: {
+          knowledge_id: 'k-stmt',
+          statement_letter: {
+            attachment_id: 'att-stmt-1',
+            original_name: 'surat-pernyataan.pdf',
+            file_size_bytes: 1024,
+            revision_number: 1,
+          },
+        },
+      },
+    });
+    mockSubmitContribution.mockResolvedValueOnce({ data: { data: { status: 'submitted' } } });
+
+    const onNavigate = vi.fn();
+    render(<KmsContributePage auth={mockContributorAuth} onNavigate={onNavigate} />);
+
+    await screen.findByText('Surat Pernyataan Keabsahan Materi *');
+
+    fireEvent.change(screen.getByLabelText(/Judul Pengetahuan/), {
+      target: { value: 'Panduan Resmi Pengelolaan Arsip' },
+    });
+    fireEvent.change(screen.getByLabelText(/Jenis Konten/), {
+      target: { value: 'article' },
+    });
+    fireEvent.change(screen.getByLabelText(/Deskripsi Singkat/), {
+      target: { value: 'Ringkasan pedoman arsip dinamis elektronik untuk seluruh perangkat daerah.' },
+    });
+    fireEvent.change(screen.getByLabelText(/Isi Artikel Pengetahuan/), {
+      target: { value: 'Isi lengkap artikel pengelolaan arsip dinamis elektronik bagi seluruh ASN.' },
+    });
+
+    // Submit tanpa Surat Pernyataan wajib diblokir dengan error yang jelas
+    fireEvent.click(screen.getByRole('button', { name: 'Submit ke Admin BKPSDM' }));
+    expect(await screen.findAllByText(/Surat Pernyataan keabsahan materi \(PDF\) wajib diunggah/)).toBeTruthy();
+    expect(mockSubmitContribution).not.toHaveBeenCalled();
+
+    // Unggah Surat Pernyataan PDF -> error hilang & submit berhasil
+    const fileInput = document.getElementById('kms-statement-letter-upload');
+    const pdfFile = new File(['%PDF-1.4\n%%EOF'], 'surat-pernyataan.pdf', { type: 'application/pdf' });
+    fireEvent.change(fileInput, { target: { files: [pdfFile] } });
+
+    expect(await screen.findByText('surat-pernyataan.pdf')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Submit ke Admin BKPSDM' }));
+
+    await waitFor(() => {
+      expect(mockCreateDraft).toHaveBeenCalledTimes(1);
+      const sentFormData = mockCreateDraft.mock.calls[0][0];
+      expect(sentFormData.get('statement_letter')).toBe(pdfFile);
+      expect(mockSubmitContribution).toHaveBeenCalledWith('k-stmt', '');
+      expect(onNavigate).toHaveBeenCalledWith('/kms/my-contributions');
+    });
+
+    createObjectUrlSpy.mockRestore();
+    revokeObjectUrlSpy.mockRestore();
   });
 
   it('KmsMyContributionsPage menampilkan daftar pengajuan dan catatan revisi', async () => {
@@ -189,7 +263,7 @@ describe('Wave 4 KMS Contributor, Reviewer, and Admin Workspaces', () => {
     });
   });
 
-  it('KmsAdminSubmissionsPage memanggil approveSubmission dengan publish_now=true', async () => {
+  it('KmsAdminSubmissionsPage memanggil approveSubmission dengan publish_now=true dan dapat mempratinjau Surat Pernyataan', async () => {
     const subDetail = {
       submission_id: 'sub-9',
       submission_cycle: 1,
@@ -205,6 +279,13 @@ describe('Wave 4 KMS Contributor, Reviewer, and Admin Workspaces', () => {
         visibility: 'public',
         content_body: '<p>Materi lengkap.</p>',
         contributor: { nama_lengkap: 'Sari', unit_kerja: 'BKPSDM' },
+        statement_letter: {
+          attachment_id: 'att-surat-9',
+          original_name: 'Surat_Pernyataan_Layanan_Terpadu.pdf',
+          file_size_bytes: 204800,
+          revision_number: 1,
+          created_at: '2026-12-08T10:00:00Z',
+        },
         revisions: [],
         activity_logs: [],
       },
@@ -219,6 +300,14 @@ describe('Wave 4 KMS Contributor, Reviewer, and Admin Workspaces', () => {
     render(<KmsAdminSubmissionsPage submissionId="sub-9" onNavigate={vi.fn()} />);
 
     expect(await screen.findByText('Panel Keputusan Admin BKPSDM')).toBeTruthy();
+    expect(screen.getAllByText('Surat_Pernyataan_Layanan_Terpadu.pdf').length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Pratinjau Surat Pernyataan' }));
+    const iframe = await screen.findByTitle('Pratinjau Surat_Pernyataan_Layanan_Terpadu.pdf');
+    expect(iframe.getAttribute('src')).toContain('/api/kms/attachments/att-surat-9/preview');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Tutup pratinjau surat pernyataan' }));
+
     fireEvent.click(screen.getByRole('button', { name: 'Setujui dan Publikasikan Langsung' }));
 
     await waitFor(() => {

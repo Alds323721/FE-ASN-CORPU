@@ -30,12 +30,47 @@
 
 .kms-shell button:not(:disabled),
 .kms-shell a[href],
-.kms-shell select:not(:disabled) {
+.kms-shell select:not(:disabled),
+.kms-shell label[for] {
   cursor: pointer;
 }
 
 .kms-shell button:disabled {
   cursor: not-allowed;
+}
+
+.kms-shell .kms-file-input:focus-visible + .kms-file-trigger {
+  outline: 2px solid #1D315F;
+  outline-offset: 2px;
+}
+
+.kms-dialog {
+  padding: 0;
+  border: 1px solid #E5E7EB;
+  border-radius: 1rem;
+  background-color: #FFFFFF;
+  color: #111827;
+  margin: auto;
+  width: min(960px, calc(100vw - 1.5rem));
+  max-width: calc(100vw - 1.5rem);
+  max-height: min(90dvh, 880px);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+}
+
+.kms-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.kms-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.kms-dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.56);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .kms-prose {

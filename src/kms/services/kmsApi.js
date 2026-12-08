@@ -84,6 +84,11 @@ export const kmsApi = {
   uploadAttachment(id, formData) {
     return api.post(`/kms/contributor/knowledge/${encodeURIComponent(id)}/attachments`, formData);
   },
+  uploadStatementLetter(id, file) {
+    const fd = new FormData();
+    fd.append('statement_letter', file);
+    return api.post(`/kms/contributor/knowledge/${encodeURIComponent(id)}/statement-letter`, fd);
+  },
   deleteAttachment(attachmentId) {
     return api.delete(`/kms/contributor/attachments/${encodeURIComponent(attachmentId)}`);
   },

@@ -1,9 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
+  AlertTriangle,
   Archive,
   ArrowLeft,
   CheckCircle2,
+  Download,
+  ExternalLink,
   Eye,
+  FileCheck2,
   Globe,
   RotateCcw,
   Search,
@@ -13,6 +17,7 @@ import {
 import kmsApi from '../../services/kmsApi';
 import KmsAdminNav from '../../components/KmsAdminNav';
 import KnowledgeContentPreview from '../../components/KnowledgeContentPreview';
+import KmsStatementLetterPreviewModal, { formatStatementFileSize } from '../../components/KmsStatementLetterPreviewModal';
 import WorkflowTimeline from '../../components/WorkflowTimeline';
 import { formatKmsDate } from '../../components/KnowledgeCard';
 import { ContentTypeBadge, StatusBadge, VisibilityBadge } from '../../components/StatusBadge';
@@ -32,6 +37,26 @@ export default function KmsAdminSubmissionsPage({ submissionId = null, onNavigat
   const [actionNote, setActionNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [actionFeedback, setActionFeedback] = useState({ type: '', message: '' });
+  const [statementPreview, setStatementPreview] = useState({
+    open: false,
+    attachment: null,
+    knowledgeTitle: '',
+    contributorName: '',
+  });
+
+  const openStatementPreview = (attachment, knowledgeTitle = '', contributorName = '') => {
+    if (!attachment) return;
+    setStatementPreview({
+      open: true,
+      attachment,
+      knowledgeTitle,
+      contributorName,
+    });
+  };
+
+  const closeStatementPreview = () => {
+    setStatementPreview((prev) => ({ ...prev, open: false }));
+  };
 
   const loadList = useCallback(async () => {
     setLoading(true);
@@ -97,6 +122,7 @@ export default function KmsAdminSubmissionsPage({ submissionId = null, onNavigat
   if (submissionId) {
     const knowledge = detail?.knowledge;
     const status = knowledge?.status;
+    const statementLetter = knowledge?.statement_letter || knowledge?.statement_letters?.[0] || null;
 
     return (
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
@@ -133,6 +159,98 @@ export default function KmsAdminSubmissionsPage({ submissionId = null, onNavigat
                 </p>
               </div>
 
+              <section
+                aria-labelledby="kms-admin-statement-heading"
+                className={`rounded-2xl border p-5 space-y-4 ${
+                  statementLetter
+                    ? 'border-emerald-200 bg-white'
+                    : 'border-amber-300 bg-[#FEF3C7]/45'
+                }`}
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      {statementLetter ? (
+                        <FileCheck2 className="w-5 h-5 text-[#006A63] shrink-0" aria-hidden="true" />
+                      ) : (
+                        <AlertTriangle className="w-5 h-5 text-[#92400E] shrink-0" aria-hidden="true" />
+                      )}
+                      <h2 id="kms-admin-statement-heading" className="text-base font-bold text-[#1D315F]">
+                        Surat Pernyataan Keabsahan Materi
+                      </h2>
+                    </div>
+                    <p className="text-xs text-[#4B5563]">
+                      Dokumen administratif pertanggungjawaban materi yang diunggah oleh Admin Komunitas.
+                    </p>
+                  </div>
+
+                  <span
+                    className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold shrink-0 ${
+                      statementLetter
+                        ? 'bg-[#ECFDF5] text-[#065F46] border border-emerald-200'
+                        : 'bg-[#FEF3C7] text-[#92400E] border border-amber-300'
+                    }`}
+                  >
+                    {statementLetter ? 'Terlampir' : 'Belum Ada Surat'}
+                  </span>
+                </div>
+
+                {statementLetter ? (
+                  <div className="rounded-xl border border-[#E5E7EB] bg-[#F4F7FB] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="min-w-0 space-y-0.5">
+                      <p className="text-sm font-bold text-[#1D315F] truncate">
+                        {statementLetter.original_name}
+                      </p>
+                      <p className="text-xs text-[#4B5563]">
+                        {formatStatementFileSize(statementLetter.file_size_bytes)} | v{statementLetter.revision_number} | Diunggah {formatKmsDate(statementLetter.created_at)}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openStatementPreview(
+                            statementLetter,
+                            knowledge.title,
+                            knowledge.contributor?.nama_lengkap || ''
+                          )
+                        }
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg bg-[#1D315F] text-white text-xs font-semibold hover:bg-[#152549]"
+                      >
+                        <Eye className="w-4 h-4" aria-hidden="true" />
+                        <span>Pratinjau Surat Pernyataan</span>
+                      </button>
+
+                      <a
+                        href={kmsApi.getAttachmentPreviewUrl(statementLetter.attachment_id)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-[#E5E7EB] bg-white text-xs font-semibold text-[#1D315F] hover:border-[#1D315F]"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Tab Baru</span>
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          kmsApi.downloadAttachment(statementLetter.attachment_id, statementLetter.original_name)
+                        }
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-[#E5E7EB] bg-white text-xs font-semibold text-[#006A63] hover:border-[#006A63]"
+                      >
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Unduh</span>
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-xs text-[#92400E] leading-relaxed">
+                    Pengajuan ini belum memiliki berkas Surat Pernyataan. Anda dapat meminta revisi agar Admin Komunitas melampirkan Surat Pernyataan terlebih dahulu.
+                  </p>
+                )}
+              </section>
+
               <KnowledgeContentPreview knowledge={knowledge} />
 
               <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5">
@@ -146,6 +264,37 @@ export default function KmsAdminSubmissionsPage({ submissionId = null, onNavigat
 
             <aside className="lg:col-span-5 rounded-2xl border border-[#E5E7EB] bg-[#F4F7FB] p-6 space-y-5 sticky top-24">
               <h2 className="text-lg font-bold text-[#1D315F]">Panel Keputusan Admin BKPSDM</h2>
+
+              <div
+                className={`rounded-xl border p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs ${
+                  statementLetter
+                    ? 'border-emerald-200 bg-[#ECFDF5] text-[#065F46]'
+                    : 'border-amber-300 bg-[#FEF3C7] text-[#92400E]'
+                }`}
+              >
+                <div className="min-w-0">
+                  <p className="font-bold">Status Surat Pernyataan</p>
+                  <p className="truncate">
+                    {statementLetter ? statementLetter.original_name : 'Belum dilampirkan'}
+                  </p>
+                </div>
+                {statementLetter && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openStatementPreview(
+                        statementLetter,
+                        knowledge.title,
+                        knowledge.contributor?.nama_lengkap || ''
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg bg-white border border-emerald-300 text-[#065F46] font-semibold hover:bg-emerald-50 shrink-0"
+                  >
+                    <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Pratinjau</span>
+                  </button>
+                )}
+              </div>
 
               {actionFeedback.message && (
                 <div
@@ -337,6 +486,14 @@ export default function KmsAdminSubmissionsPage({ submissionId = null, onNavigat
             </aside>
           </div>
         )}
+
+        <KmsStatementLetterPreviewModal
+          open={statementPreview.open}
+          onClose={closeStatementPreview}
+          attachment={statementPreview.attachment}
+          knowledgeTitle={statementPreview.knowledgeTitle}
+          contributorName={statementPreview.contributorName}
+        />
       </div>
     );
   }
@@ -396,6 +553,7 @@ export default function KmsAdminSubmissionsPage({ submissionId = null, onNavigat
         <div className="space-y-3">
           {submissions.map((sub) => {
             const k = sub.knowledge;
+            const letter = k?.statement_letter || null;
             return (
               <article
                 key={sub.submission_id}
@@ -405,6 +563,16 @@ export default function KmsAdminSubmissionsPage({ submissionId = null, onNavigat
                   <div className="flex flex-wrap items-center gap-2">
                     <StatusBadge status={k?.status || sub.status} />
                     {k?.content_type && <ContentTypeBadge contentType={k.content_type} />}
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold ${
+                        letter
+                          ? 'bg-[#ECFDF5] text-[#065F46] border border-emerald-200'
+                          : 'bg-[#FEF3C7] text-[#92400E] border border-amber-300'
+                      }`}
+                    >
+                      <FileCheck2 className="w-3 h-3" aria-hidden="true" />
+                      <span>{letter ? 'Surat Pernyataan Terlampir' : 'Belum Ada Surat'}</span>
+                    </span>
                     <span className="kms-mono text-xs text-[#4B5563]">
                       Siklus #{sub.submission_cycle} | {k?.document_code}
                     </span>
@@ -415,19 +583,46 @@ export default function KmsAdminSubmissionsPage({ submissionId = null, onNavigat
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate(`/kms/admin/submissions/${sub.submission_id}`)}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#1D315F] text-white text-xs font-semibold hover:bg-[#152549] shrink-0"
-                >
-                  <Eye className="w-4 h-4" aria-hidden="true" />
-                  <span>Periksa & Kelola</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {letter && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openStatementPreview(
+                          letter,
+                          k?.title || '',
+                          sub.submitter?.nama_lengkap || ''
+                        )
+                      }
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#1D315F] bg-white text-[#1D315F] text-xs font-semibold hover:bg-[#F4F7FB]"
+                    >
+                      <FileCheck2 className="w-4 h-4" aria-hidden="true" />
+                      <span>Pratinjau Surat</span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(`/kms/admin/submissions/${sub.submission_id}`)}
+                    className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#1D315F] text-white text-xs font-semibold hover:bg-[#152549]"
+                  >
+                    <Eye className="w-4 h-4" aria-hidden="true" />
+                    <span>Periksa & Kelola</span>
+                  </button>
+                </div>
               </article>
             );
           })}
         </div>
       )}
+
+      <KmsStatementLetterPreviewModal
+        open={statementPreview.open}
+        onClose={closeStatementPreview}
+        attachment={statementPreview.attachment}
+        knowledgeTitle={statementPreview.knowledgeTitle}
+        contributorName={statementPreview.contributorName}
+      />
     </div>
   );
 }

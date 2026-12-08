@@ -1,9 +1,10 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
   Eye,
+  FileCheck2,
   FileText,
   Save,
   Send,
@@ -13,8 +14,11 @@ import {
 } from 'lucide-react';
 import kmsApi from '../services/kmsApi';
 import KnowledgeContentPreview from '../components/KnowledgeContentPreview';
+import KmsStatementLetterPreviewModal, { formatStatementFileSize } from '../components/KmsStatementLetterPreviewModal';
 import { StatusBadge } from '../components/StatusBadge';
 import { KmsErrorState, KmsLoadingSkeleton } from '../components/KmsStateFeedback';
+
+const STATEMENT_MAX_SIZE_BYTES = 5 * 1024 * 1024;
 
 export default function KmsContributePage({ knowledgeId = null, auth, onNavigate }) {
   const isEdit = Boolean(knowledgeId);
@@ -40,6 +44,12 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
   });
   const [pdfFile, setPdfFile] = useState(null);
   const [existingAttachments, setExistingAttachments] = useState([]);
+  const [statementFile, setStatementFile] = useState(null);
+  const [existingStatementLetter, setExistingStatementLetter] = useState(null);
+  const [statementBlobUrl, setStatementBlobUrl] = useState('');
+  const [statementError, setStatementError] = useState('');
+  const [statementPreviewOpen, setStatementPreviewOpen] = useState(false);
+  const statementInputRef = useRef(null);
   const [existingStatus, setExistingStatus] = useState('draft');
   const [currentVersion, setCurrentVersion] = useState(1);
   const [revisionNoteBanner, setRevisionNoteBanner] = useState('');
@@ -73,6 +83,7 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
           setExistingStatus(item.status);
           setCurrentVersion(item.current_version || 1);
           setExistingAttachments(item.attachments || []);
+          setExistingStatementLetter(item.statement_letter || null);
           setForm({
             title: item.title || '',
             summary: item.summary || '',
@@ -119,6 +130,43 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
     return () => window.removeEventListener('keydown', onKey);
   }, [showPreview]);
 
+  useEffect(() => {
+    if (!statementFile) {
+      setStatementBlobUrl('');
+      return undefined;
+    }
+    const url = URL.createObjectURL(statementFile);
+    setStatementBlobUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [statementFile]);
+
+  const handleStatementFileChange = (e) => {
+    const file = e.target.files?.[0] || null;
+    if (!file) {
+      setStatementFile(null);
+      return;
+    }
+
+    const isPdfName = file.name.toLowerCase().endsWith('.pdf');
+    const isPdfMime = !file.type || file.type === 'application/pdf' || file.type === 'application/x-pdf';
+    if (!isPdfName || !isPdfMime) {
+      setStatementFile(null);
+      setStatementError('Format Surat Pernyataan harus berupa dokumen PDF (.pdf).');
+      e.target.value = '';
+      return;
+    }
+
+    if (file.size > STATEMENT_MAX_SIZE_BYTES) {
+      setStatementFile(null);
+      setStatementError('Ukuran Surat Pernyataan tidak boleh melebihi 5 MB.');
+      e.target.value = '';
+      return;
+    }
+
+    setStatementError('');
+    setStatementFile(file);
+  };
+
   const buildFormData = () => {
     const fd = new FormData();
     fd.append('title', form.title.trim());
@@ -141,6 +189,9 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
     if (pdfFile) {
       fd.append('pdf_file', pdfFile);
     }
+    if (statementFile) {
+      fd.append('statement_letter', statementFile);
+    }
     return fd;
   };
 
@@ -161,7 +212,10 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
         const res = await kmsApi.updateContribution(knowledgeId, fd);
         const updated = res?.data?.data;
         setExistingAttachments(updated?.attachments || []);
+        setExistingStatementLetter(updated?.statement_letter || null);
         setPdfFile(null);
+        setStatementFile(null);
+        setStatementError('');
         setFeedback({ type: 'success', message: 'Perubahan draft berhasil disimpan.' });
       } else {
         const res = await kmsApi.createDraft(fd);
@@ -180,16 +234,35 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
 
   const handleSubmitOrResubmit = async (e) => {
     e.preventDefault();
-    setSubmitting(true);
     setFeedback({ type: '', message: '' });
+
+    if (!statementFile && !existingStatementLetter) {
+      const msg = 'Surat Pernyataan keabsahan materi (PDF) wajib diunggah sebelum mengajukan materi ke Admin BKPSDM.';
+      setStatementError(msg);
+      setFeedback({ type: 'error', message: msg });
+      if (statementInputRef.current) {
+        statementInputRef.current.focus();
+        statementInputRef.current.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+
+    setStatementError('');
+    setSubmitting(true);
     try {
       let targetId = knowledgeId;
       const fd = buildFormData();
       if (isEdit) {
-        await kmsApi.updateContribution(targetId, fd);
+        const updateRes = await kmsApi.updateContribution(targetId, fd);
+        if (updateRes?.data?.data?.statement_letter) {
+          setExistingStatementLetter(updateRes.data.data.statement_letter);
+        }
       } else {
         const createRes = await kmsApi.createDraft(fd);
         targetId = createRes?.data?.data?.knowledge_id;
+        if (createRes?.data?.data?.statement_letter) {
+          setExistingStatementLetter(createRes.data.data.statement_letter);
+        }
       }
 
       if (existingStatus === 'revision_requested') {
@@ -203,6 +276,18 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
       setFeedback({ type: 'error', message: extractApiError(err) });
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleDeleteStatementLetter = async () => {
+    if (!existingStatementLetter?.attachment_id) return;
+    setFeedback({ type: '', message: '' });
+    try {
+      await kmsApi.deleteAttachment(existingStatementLetter.attachment_id);
+      setExistingStatementLetter(null);
+      setFeedback({ type: 'success', message: 'Surat Pernyataan berhasil dihapus.' });
+    } catch (err) {
+      setFeedback({ type: 'error', message: extractApiError(err) });
     }
   };
 
@@ -498,6 +583,133 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
               className="w-full p-3.5 rounded-lg border border-[#E5E7EB] text-sm text-[#111827] disabled:bg-slate-100"
             />
           </div>
+
+          <section
+            aria-labelledby="kms-statement-heading"
+            className={`rounded-xl border p-4 sm:p-5 space-y-3.5 ${
+              statementError
+                ? 'border-red-300 bg-[#FEF2F2]'
+                : statementFile || existingStatementLetter
+                  ? 'border-emerald-200 bg-[#ECFDF5]/60'
+                  : 'border-amber-300 bg-[#FEF3C7]/45'
+            }`}
+          >
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="space-y-1">
+                <h2 id="kms-statement-heading" className="text-sm font-bold text-[#1D315F] flex items-center gap-2">
+                  <FileCheck2 className="w-4 h-4 text-[#006A63] shrink-0" aria-hidden="true" />
+                  <span>Surat Pernyataan Keabsahan Materi *</span>
+                </h2>
+                <p id="kms-statement-help" className="text-xs text-[#4B5563] leading-relaxed">
+                  Admin Komunitas wajib melampirkan Surat Pernyataan dalam format PDF (.pdf, maksimal 5 MB) sebelum mengirim pengajuan ke Admin BKPSDM. Draft tetap dapat disimpan terlebih dahulu.
+                </p>
+              </div>
+              <span
+                className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold shrink-0 ${
+                  statementFile || existingStatementLetter
+                    ? 'bg-[#ECFDF5] text-[#065F46] border border-emerald-200'
+                    : 'bg-[#FEF3C7] text-[#92400E] border border-amber-300'
+                }`}
+              >
+                {statementFile || existingStatementLetter ? 'Terlampir' : 'Wajib Sebelum Submit'}
+              </span>
+            </div>
+
+            {isEditable && (
+              <div>
+                <input
+                  ref={statementInputRef}
+                  id="kms-statement-letter-upload"
+                  name="statement_letter"
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  disabled={!isEditable}
+                  aria-invalid={statementError ? 'true' : 'false'}
+                  aria-describedby={statementError ? 'kms-statement-help kms-statement-error' : 'kms-statement-help'}
+                  onChange={handleStatementFileChange}
+                  className="sr-only kms-file-input"
+                />
+                <label
+                  htmlFor="kms-statement-letter-upload"
+                  className="kms-file-trigger inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg border border-[#1D315F] bg-white text-xs font-semibold text-[#1D315F] hover:bg-[#F4F7FB]"
+                >
+                  <Upload className="w-4 h-4" aria-hidden="true" />
+                  <span>
+                    {statementFile
+                      ? 'Ganti Berkas Surat Pernyataan'
+                      : existingStatementLetter
+                        ? 'Unggah Surat Pernyataan Baru (PDF)'
+                        : 'Unggah Surat Pernyataan (PDF)'}
+                  </span>
+                </label>
+              </div>
+            )}
+
+            {statementError && (
+              <p
+                id="kms-statement-error"
+                role="alert"
+                className="text-xs font-semibold text-[#991B1B] flex items-start gap-1.5"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{statementError}</span>
+              </p>
+            )}
+
+            {(statementFile || existingStatementLetter) && (
+              <div className="rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <FileText className="w-4 h-4 text-[#006A63] shrink-0" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-[#1D315F] truncate">
+                      {statementFile ? statementFile.name : existingStatementLetter.original_name}
+                    </p>
+                    <p className="text-[11px] text-[#4B5563]">
+                      {statementFile
+                        ? `Berkas baru (${formatStatementFileSize(statementFile.size)}) akan disimpan saat simpan atau submit`
+                        : `Tersimpan di server (${formatStatementFileSize(existingStatementLetter.file_size_bytes)}) | v${existingStatementLetter.revision_number}`}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setStatementPreviewOpen(true)}
+                    className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-[#E5E7EB] bg-[#F4F7FB] text-xs font-semibold text-[#1D315F] hover:border-[#1D315F]"
+                  >
+                    <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Pratinjau Surat</span>
+                  </button>
+
+                  {isEditable && statementFile && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setStatementFile(null);
+                        if (statementInputRef.current) statementInputRef.current.value = '';
+                      }}
+                      className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-lg border border-red-200 bg-white text-xs font-semibold text-[#991B1B] hover:bg-[#FEF2F2]"
+                    >
+                      <X className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Batal Pilih</span>
+                    </button>
+                  )}
+
+                  {isEditable && !statementFile && existingStatementLetter && existingStatementLetter.revision_number >= currentVersion && (
+                    <button
+                      type="button"
+                      onClick={handleDeleteStatementLetter}
+                      aria-label={`Hapus Surat Pernyataan ${existingStatementLetter.original_name}`}
+                      className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-lg border border-red-200 bg-white text-xs font-semibold text-[#991B1B] hover:bg-[#FEF2F2]"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Hapus</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+          </section>
         </div>
 
         <aside className="lg:col-span-4 space-y-5">
@@ -539,6 +751,23 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
               <p className="font-bold text-[#1D315F]">Identitas Kontributor</p>
               <p className="text-[#111827]">{auth.user?.nama_lengkap || '-'}</p>
               <p className="text-[#4B5563]">{auth.user?.unit_kerja || 'Pemkab Buleleng'}</p>
+            </div>
+
+            <div
+              className={`rounded-xl border p-3.5 text-xs space-y-1 ${
+                statementFile || existingStatementLetter
+                  ? 'border-emerald-200 bg-[#ECFDF5] text-[#065F46]'
+                  : 'border-amber-300 bg-[#FEF3C7] text-[#92400E]'
+              }`}
+            >
+              <p className="font-bold">Kelengkapan Surat Pernyataan</p>
+              <p>
+                {statementFile
+                  ? `Siap dikirim: ${statementFile.name}`
+                  : existingStatementLetter
+                    ? `Terlampir: ${existingStatementLetter.original_name}`
+                    : 'Wajib unggah Surat Pernyataan (PDF) sebelum submit ke Admin BKPSDM.'}
+              </p>
             </div>
 
             {existingStatus === 'revision_requested' && (
@@ -643,6 +872,17 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
           </div>
         </div>
       )}
+
+      <KmsStatementLetterPreviewModal
+        open={statementPreviewOpen}
+        onClose={() => setStatementPreviewOpen(false)}
+        attachment={!statementFile ? existingStatementLetter : null}
+        localFileUrl={statementFile ? statementBlobUrl : ''}
+        localFileName={statementFile?.name || ''}
+        localFileSize={statementFile?.size || 0}
+        knowledgeTitle={form.title || 'Draft Pengetahuan'}
+        contributorName={auth.user?.nama_lengkap || ''}
+      />
     </div>
   );
 }
