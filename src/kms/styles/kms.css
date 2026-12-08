@@ -44,6 +44,66 @@
   outline-offset: 2px;
 }
 
+.kms-shell .kms-hero-action:focus-visible {
+  outline: 2px solid #7DD3FC;
+  outline-offset: 3px;
+}
+
+.kms-tablist {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+}
+
+.kms-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.kms-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.kms-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid #0284C7;
+}
+
+.kms-toolbar-toggle {
+  min-inline-size: 2.5rem;
+  min-block-size: 2.5rem;
+  border: 1px solid transparent;
+  color: #475569;
+  background-color: transparent;
+}
+
+.kms-toolbar-toggle[aria-pressed="true"] {
+  background-color: #1D315F;
+  border-color: #1D315F;
+  color: #FFFFFF;
+}
+
+@media (hover: hover) {
+  .kms-toolbar-toggle:not([aria-pressed="true"]):hover {
+    background-color: #F1F5F9;
+    color: #1D315F;
+  }
+}
+
+@media (forced-colors: active) {
+  .kms-toolbar-toggle[aria-pressed="true"] {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+}
+
 .kms-dialog {
   padding: 0;
   border: 1px solid #E5E7EB;
@@ -166,5 +226,13 @@
 
   .kms-card-interactive:hover {
     transform: translateY(-2px);
+  }
+
+  .kms-hero-action {
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, scale 150ms ease-out;
+  }
+
+  .kms-hero-action:active {
+    scale: 0.98;
   }
 }

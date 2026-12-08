@@ -78,15 +78,15 @@ export default function KmsLayout({
   return (
     <div className="kms-shell min-h-screen flex flex-col bg-white text-[#111827]">
       <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 shrink-0">
+        <div className="w-full px-3 sm:px-4 lg:px-5 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('portal');
               }}
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-2.5 rounded-lg text-xs font-semibold text-[#4B5563] hover:text-[#1D315F] hover:bg-[#F4F7FB] transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 min-h-[44px] pl-1.5 pr-2.5 rounded-lg text-xs font-semibold text-[#4B5563] hover:text-[#1D315F] hover:bg-[#F4F7FB] transition-colors shrink-0"
               title="Kembali ke Portal Buleleng ASN CORPU"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -98,7 +98,7 @@ export default function KmsLayout({
             <a
               href="/kms"
               onClick={(e) => handleLinkClick(e, '/kms')}
-              className="inline-flex items-center gap-2.5 min-h-[44px] text-[#1D315F] font-bold tracking-tight whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 min-h-[44px] text-[#1D315F] font-bold tracking-tight whitespace-nowrap shrink-0"
             >
               <span className="inline-flex items-center gap-1.5 shrink-0">
                 <img src={asnCorpuLogo} alt="ASN CORPU" className="h-8 w-auto object-contain" />
@@ -130,7 +130,7 @@ export default function KmsLayout({
             ))}
           </nav>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             {auth.authenticated && <NotificationBell onNavigate={onNavigate} />}
 
             {(!auth.authenticated || auth.canContribute) && (

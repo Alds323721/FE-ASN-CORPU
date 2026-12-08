@@ -26,7 +26,7 @@ export default function KnowledgeCard({ item, onNavigate }) {
       <a
         href={detailPath}
         onClick={handleOpen}
-        className="group flex flex-col justify-between h-full rounded-xl border border-[#E5E7EB] bg-white p-5 hover:border-[#5661F6]/60 hover:shadow-md transition-all text-left"
+        className="group flex flex-col justify-between h-full rounded-xl border border-[#E5E7EB] bg-white p-5 hover:border-[#0284C7]/70 hover:shadow-md transition-all text-left"
       >
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -35,7 +35,7 @@ export default function KnowledgeCard({ item, onNavigate }) {
           </div>
 
           {item.category?.name && (
-            <p className="text-xs font-semibold text-[#5661F6] mb-1">
+            <p className="text-xs font-semibold text-[#0284C7] mb-1">
               {item.category.name}
             </p>
           )}
