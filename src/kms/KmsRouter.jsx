@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Lock } from 'lucide-react';
 import AuthModal from '../pages/LandingPage/AuthModal';
 import useKmsAuth from './hooks/useKmsAuth';
 import KmsLayout from './components/KmsLayout';
+import { KmsPageTransitionLoader } from './components/KmsStateFeedback';
 import KmsHomePage from './pages/KmsHomePage';
 import KmsRepositoryPage from './pages/KmsRepositoryPage';
 import KmsKnowledgeDetailPage from './pages/KmsKnowledgeDetailPage';
@@ -76,10 +77,34 @@ export default function KmsRouter({ currentPath, onNavigate, onLoginSuccess, onL
   const auth = useKmsAuth();
   const [showAuth, setShowAuth] = useState(false);
   const [intendedReturnPath, setIntendedReturnPath] = useState('/kms');
+  const [isRouteLoading, setIsRouteLoading] = useState(false);
 
   const activeLocation = currentPath || `${window.location.pathname}${window.location.search}`;
   const [activePathname, activeSearch = ''] = activeLocation.split('?');
   const routeInfo = parseKmsRoute(activePathname);
+  const prevPathRef = useRef(routeInfo.path);
+
+  useEffect(() => {
+    if (prevPathRef.current === routeInfo.path) {
+      return undefined;
+    }
+    prevPathRef.current = routeInfo.path;
+
+    if (import.meta.env.MODE === 'test') {
+      return undefined;
+    }
+
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    setIsRouteLoading(true);
+    const timer = setTimeout(() => {
+      setIsRouteLoading(false);
+    }, 340);
+
+    return () => clearTimeout(timer);
+  }, [routeInfo.path]);
 
   const openLoginModal = (returnPath = '/kms') => {
     const safeReturn = returnPath && returnPath.startsWith('/kms') ? returnPath : '/kms';
@@ -214,6 +239,7 @@ export default function KmsRouter({ currentPath, onNavigate, onLoginSuccess, onL
         onLogout={onLogout}
       >
         {renderPage()}
+        {isRouteLoading && <KmsPageTransitionLoader />}
       </KmsLayout>
 
       <AuthModal

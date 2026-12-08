@@ -381,11 +381,11 @@ export default function KmsHomePage({ auth, onNavigate, onOpenLogin }) {
               </div>
             </div>
 
-            {/* Right Column: Solid Architectural Index Desk */}
+            {/* Right Column: Translucent Index Desk matching Hero Action Buttons */}
             <div className="lg:col-span-5 kms-reveal kms-reveal-delay-1">
-              <div className="rounded-xl bg-white text-[#111827] border border-[#E2E8F0] shadow-xl shadow-black/25 overflow-hidden">
-                <div className="px-5 py-3.5 bg-[#F8FAFC] border-b border-[#E5E7EB] flex items-center justify-between gap-3">
-                  <h2 className="text-sm font-bold text-[#1D315F]">
+              <div className="rounded-xl border border-white/25 bg-white/10 backdrop-blur-sm text-white shadow-xl shadow-black/25 overflow-hidden">
+                <div className="px-5 py-3.5 bg-white/5 border-b border-white/15 flex items-center justify-between gap-3">
+                  <h2 className="text-sm font-bold text-white">
                     Ringkasan &amp; Akses Format
                   </h2>
                   <a
@@ -394,7 +394,7 @@ export default function KmsHomePage({ auth, onNavigate, onOpenLogin }) {
                       e.preventDefault();
                       onNavigate('/kms/repository');
                     }}
-                    className="text-xs font-semibold text-[#0284C7] hover:underline"
+                    className="kms-hero-action text-xs font-semibold text-[#93C5FD] hover:text-white hover:underline rounded px-1 py-0.5 transition-colors"
                   >
                     Buka Katalog
                   </a>
@@ -402,34 +402,34 @@ export default function KmsHomePage({ auth, onNavigate, onOpenLogin }) {
 
                 {/* Editorial Typographic Stats Ledger */}
                 {!loading && !error && data?.stats ? (
-                  <div className="grid grid-cols-3 divide-x divide-[#E5E7EB] border-b border-[#E5E7EB] bg-white">
+                  <div className="grid grid-cols-3 divide-x divide-white/15 border-b border-white/15">
                     <div className="px-4 py-4">
-                      <p className="text-2xl font-extrabold text-[#1D315F] leading-none tabular-nums">
+                      <p className="text-2xl font-extrabold text-white leading-none tabular-nums">
                         <AnimatedCounter value={data.stats.total_published} />
                       </p>
-                      <p className="text-[11px] text-[#4B5563] mt-1.5 font-medium leading-snug">
+                      <p className="text-[11px] text-[#E2E8F0] mt-1.5 font-medium leading-snug">
                         Pengetahuan Terpublikasi
                       </p>
                     </div>
                     <div className="px-4 py-4">
-                      <p className="text-2xl font-extrabold text-[#1D315F] leading-none tabular-nums">
+                      <p className="text-2xl font-extrabold text-white leading-none tabular-nums">
                         <AnimatedCounter value={data.stats.total_categories} />
                       </p>
-                      <p className="text-[11px] text-[#4B5563] mt-1.5 font-medium leading-snug">
+                      <p className="text-[11px] text-[#E2E8F0] mt-1.5 font-medium leading-snug">
                         Kategori Aktif
                       </p>
                     </div>
                     <div className="px-4 py-4">
-                      <p className="text-2xl font-extrabold text-[#1D315F] leading-none tabular-nums">
+                      <p className="text-2xl font-extrabold text-white leading-none tabular-nums">
                         <AnimatedCounter value={data.stats.total_contributors} />
                       </p>
-                      <p className="text-[11px] text-[#4B5563] mt-1.5 font-medium leading-snug">
+                      <p className="text-[11px] text-[#E2E8F0] mt-1.5 font-medium leading-snug">
                         Kontributor
                       </p>
                     </div>
                   </div>
                 ) : (
-                  <div className="px-5 py-4 border-b border-[#E5E7EB] text-xs text-[#4B5563]">
+                  <div className="px-5 py-4 border-b border-white/15 text-xs text-[#E2E8F0]">
                     {loading
                       ? 'Memuat ringkasan koleksi repository...'
                       : 'Statistik repository diperbarui otomatis dari kontribusi perangkat daerah.'}
@@ -438,7 +438,7 @@ export default function KmsHomePage({ auth, onNavigate, onOpenLogin }) {
 
                 {/* Functional Format Shortcuts */}
                 <div className="p-4 sm:p-5 space-y-3">
-                  <p className="text-xs font-semibold text-[#475569]">
+                  <p className="text-xs font-semibold text-[#E2E8F0]">
                     Telusuri langsung berdasarkan jenis materi:
                   </p>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -449,10 +449,10 @@ export default function KmsHomePage({ auth, onNavigate, onOpenLogin }) {
                           key={opt.key}
                           type="button"
                           onClick={() => onNavigate(`/kms/repository?content_type=${encodeURIComponent(opt.key)}`)}
-                          className="group flex items-center gap-2.5 min-h-[44px] px-3 py-2 rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] text-left text-xs font-semibold text-[#1D315F] hover:border-[#0284C7] hover:bg-[#F0F9FF] transition-colors"
+                          className="kms-hero-action group flex items-center gap-2.5 min-h-[44px] px-3 py-2 rounded-lg border border-white/20 bg-white/10 text-left text-xs font-semibold text-white hover:border-[#0284C7] hover:bg-[#0284C7] active:bg-[#0369A1] transition-colors"
                         >
                           <FormatIcon
-                            className="w-4 h-4 text-[#0284C7] shrink-0"
+                            className="w-4 h-4 text-[#93C5FD] group-hover:text-white shrink-0 transition-colors"
                             aria-hidden="true"
                           />
                           <span className="truncate">{opt.label}</span>

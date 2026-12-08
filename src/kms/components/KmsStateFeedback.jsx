@@ -1,10 +1,26 @@
 import React from 'react';
 import { AlertTriangle, Inbox, RefreshCw } from 'lucide-react';
 
+export function KmsPageTransitionLoader({ label = 'Memuat halaman KMS...' }) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed inset-x-0 top-16 bottom-0 z-30 flex items-center justify-center bg-[#0F2043]/15 backdrop-blur-[1px] pointer-events-none"
+    >
+      <span className="kms-spinner-ring" aria-hidden="true" />
+      <span className="sr-only">{label}</span>
+    </div>
+  );
+}
+
 export function KmsLoadingSkeleton({ message = 'Memuat data pengetahuan...', count = 6 }) {
   return (
     <div role="status" aria-live="polite" className="space-y-4">
-      <p className="text-sm font-medium text-[#4B5563]">{message}</p>
+      <div className="flex items-center gap-2.5">
+        <span className="kms-spinner-sm" aria-hidden="true" />
+        <p className="text-sm font-medium text-[#4B5563]">{message}</p>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {Array.from({ length: count }).map((_, idx) => (
           <div
