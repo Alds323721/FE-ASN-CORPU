@@ -79,7 +79,7 @@ export default function KmsLayout({
     <div className="kms-shell min-h-screen flex flex-col bg-white text-[#111827]">
       <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-3 shrink-0">
             <a
               href="/"
               onClick={(e) => {
@@ -98,7 +98,7 @@ export default function KmsLayout({
             <a
               href="/kms"
               onClick={(e) => handleLinkClick(e, '/kms')}
-              className="inline-flex items-center gap-2.5 min-h-[44px] text-[#1D315F] font-bold tracking-tight truncate"
+              className="inline-flex items-center gap-2.5 min-h-[44px] text-[#1D315F] font-bold tracking-tight whitespace-nowrap shrink-0"
             >
               <span className="inline-flex items-center gap-1.5 shrink-0">
                 <img src={asnCorpuLogo} alt="ASN CORPU" className="h-8 w-auto object-contain" />
@@ -112,25 +112,7 @@ export default function KmsLayout({
             </a>
           </div>
 
-          <nav aria-label="Navigasi KMS" className="hidden lg:flex items-center gap-1">
-            {navItems.map((item) => (
-              <a
-                key={item.path}
-                href={item.path}
-                onClick={(e) => handleLinkClick(e, item.path)}
-                aria-current={item.active ? 'page' : undefined}
-                className={`inline-flex items-center min-h-[44px] px-3.5 rounded-lg text-sm font-semibold transition-colors ${
-                  item.active
-                    ? 'bg-[#F4F7FB] text-[#1D315F] underline decoration-2 decoration-[#5661F6] underline-offset-4'
-                    : 'text-[#4B5563] hover:text-[#1D315F] hover:bg-[#F4F7FB]'
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             {auth.authenticated && <NotificationBell onNavigate={onNavigate} />}
 
             {(!auth.authenticated || auth.canContribute) && (
@@ -144,8 +126,9 @@ export default function KmsLayout({
                   }
                 }}
                 className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#1D315F] text-white text-sm font-semibold hover:bg-[#152549] transition-colors"
+                className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#006A63] text-white text-sm font-semibold whitespace-nowrap hover:bg-[#00554F] transition-colors"
               >
-                <PlusCircle className="w-4 h-4" aria-hidden="true" />
+                <PlusCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Kontribusi Pengetahuan</span>
               </button>
             )}
@@ -199,9 +182,8 @@ export default function KmsLayout({
                 key={item.path}
                 href={item.path}
                 onClick={(e) => handleLinkClick(e, item.path)}
-                className={`block w-full px-3 py-3 rounded-lg text-sm font-semibold ${
-                  item.active ? 'bg-[#F4F7FB] text-[#1D315F]' : 'text-[#4B5563]'
-                }`}
+                className={`block w-full px-3 py-3 rounded-lg text-sm font-semibold ${item.active ? 'bg-[#F4F7FB] text-[#1D315F]' : 'text-[#4B5563]'
+                  }`}
               >
                 {item.label}
               </a>
