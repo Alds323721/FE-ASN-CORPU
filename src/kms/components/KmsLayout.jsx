@@ -78,7 +78,7 @@ export default function KmsLayout({
     <div className="kms-shell min-h-screen flex flex-col bg-white text-[#111827]">
       <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-3 shrink-0">
             <a
               href="/"
               onClick={(e) => {
@@ -97,7 +97,7 @@ export default function KmsLayout({
             <a
               href="/kms"
               onClick={(e) => handleLinkClick(e, '/kms')}
-              className="inline-flex items-center gap-2.5 min-h-[44px] text-[#1D315F] font-bold tracking-tight truncate"
+              className="inline-flex items-center gap-2.5 min-h-[44px] text-[#1D315F] font-bold tracking-tight whitespace-nowrap shrink-0"
             >
               <span className="w-9 h-9 rounded-lg bg-[#1D315F] text-white flex items-center justify-center shrink-0">
                 <BookMarked className="w-5 h-5" aria-hidden="true" />
@@ -109,25 +109,7 @@ export default function KmsLayout({
             </a>
           </div>
 
-          <nav aria-label="Navigasi KMS" className="hidden lg:flex items-center gap-1">
-            {navItems.map((item) => (
-              <a
-                key={item.path}
-                href={item.path}
-                onClick={(e) => handleLinkClick(e, item.path)}
-                aria-current={item.active ? 'page' : undefined}
-                className={`inline-flex items-center min-h-[44px] px-3.5 rounded-lg text-sm font-semibold transition-colors ${
-                  item.active
-                    ? 'bg-[#F4F7FB] text-[#1D315F] underline decoration-2 decoration-[#5661F6] underline-offset-4'
-                    : 'text-[#4B5563] hover:text-[#1D315F] hover:bg-[#F4F7FB]'
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             {auth.authenticated && <NotificationBell onNavigate={onNavigate} />}
 
             {(!auth.authenticated || auth.canContribute) && (
@@ -140,15 +122,15 @@ export default function KmsLayout({
                     onOpenLogin('/kms/contribute');
                   }
                 }}
-                className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#006A63] text-white text-sm font-semibold hover:bg-[#00554F] transition-colors"
+                className="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg bg-[#006A63] text-white text-sm font-semibold whitespace-nowrap hover:bg-[#00554F] transition-colors"
               >
-                <PlusCircle className="w-4 h-4" aria-hidden="true" />
+                <PlusCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Kontribusi Pengetahuan</span>
               </button>
             )}
 
             {auth.authenticated ? (
-              <div className="hidden md:flex items-center gap-2 pl-2 border-l border-[#E5E7EB]">
+              <div className="hidden md:flex items-center gap-2 pl-3 border-l border-[#E5E7EB]">
                 <button
                   type="button"
                   onClick={() => onNavigate('dashboard')}
@@ -160,7 +142,7 @@ export default function KmsLayout({
                   ) : (
                     <UserCheck className="w-4 h-4 text-[#1D315F] shrink-0" aria-hidden="true" />
                   )}
-                  <span className="flex flex-col leading-tight max-w-[140px]">
+                  <span className="flex flex-col leading-tight max-w-[160px]">
                     <span className="text-xs font-bold text-[#1D315F] truncate">{displayName}</span>
                     <span className="text-[11px] text-[#4B5563] truncate">{getRoleLabel(auth.activeRole)}</span>
                   </span>
@@ -196,6 +178,26 @@ export default function KmsLayout({
               {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
             </button>
           </div>
+        </div>
+
+        <div className="hidden lg:block border-t border-[#E5E7EB] bg-[#F4F7FB]/70">
+          <nav aria-label="Navigasi KMS" className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2">
+            {navItems.map((item) => (
+              <a
+                key={item.path}
+                href={item.path}
+                onClick={(e) => handleLinkClick(e, item.path)}
+                aria-current={item.active ? 'page' : undefined}
+                className={`inline-flex items-center min-h-[44px] px-3.5 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${
+                  item.active
+                    ? 'border-[#5661F6] text-[#1D315F]'
+                    : 'border-transparent text-[#4B5563] hover:text-[#1D315F] hover:border-[#D1D5DB]'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
         </div>
 
         {mobileMenuOpen && (
