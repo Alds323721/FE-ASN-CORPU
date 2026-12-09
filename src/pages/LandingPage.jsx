@@ -8,8 +8,9 @@ import NewsSection from './LandingPage/NewsSection';
 import HowItWorksSection from './LandingPage/HowItWorksSection';
 import LandingFooter from './LandingPage/LandingFooter';
 import { ChevronUp } from 'lucide-react';
+import { isAuthenticated } from '../utils/auth';
 
-export default function LandingPage({ onLogin, onNavigate }) {
+export default function LandingPage({ onLogin, onNavigate, onLogout }) {
   const [showAuth, setShowAuth] = useState(false);
   const [intendedRoute, setIntendedRoute] = useState('dashboard');
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -27,6 +28,10 @@ export default function LandingPage({ onLogin, onNavigate }) {
   };
 
   const handleAuthClick = (route = 'dashboard') => {
+    if (isAuthenticated() && typeof onNavigate === 'function') {
+      onNavigate(route);
+      return;
+    }
     setIntendedRoute(route);
     setShowAuth(true);
   };
@@ -44,6 +49,7 @@ export default function LandingPage({ onLogin, onNavigate }) {
       {/* 2. Navigasi menu dihilangkan, 3. Logo LAN RI ditambahkan */}
       <LandingNavbar 
         onLoginClick={() => handleAuthClick('dashboard')} 
+        onLogout={onLogout}
       />
       
       <main className="flex-grow pt-16 sm:pt-18">

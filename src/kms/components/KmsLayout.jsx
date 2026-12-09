@@ -1,12 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  ArrowLeft,
+  ArrowLeftRight,
+  Check,
+  ChevronDown,
+  LayoutDashboard,
   LogOut,
   Menu,
   PlusCircle,
   ShieldCheck,
   UserCheck,
   X,
-  ArrowLeft,
 } from 'lucide-react';
 import asnCorpuLogo from '../../assets/ASN-CORPU.png';
 import pemkabLogo from '../../assets/logo-removebg-preview 1.png';
@@ -19,21 +23,34 @@ export default function KmsLayout({
   auth,
   onNavigate,
   onOpenLogin,
+  onSwitchRole,
   onLogout,
   children,
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const accountMenuRef = useRef(null);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return undefined;
+    if (!mobileMenuOpen && !accountMenuOpen) return undefined;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
+        setAccountMenuOpen(false);
+      }
+    };
+    const handleClickOutside = (e) => {
+      if (accountMenuOpen && accountMenuRef.current && !accountMenuRef.current.contains(e.target)) {
+        setAccountMenuOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [mobileMenuOpen, accountMenuOpen]);
 
   const handleLinkClick = (e, targetPath) => {
     e.preventDefault();
@@ -152,31 +169,107 @@ export default function KmsLayout({
 
             {auth.authenticated && (
               <div className="hidden md:flex items-center gap-2 pl-2 border-l border-[#E5E7EB]">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('dashboard')}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-lg border border-[#E5E7EB] bg-[#F4F7FB] text-left hover:border-[#1D315F] transition-colors"
-                  title="Buka Dashboard LMS"
-                >
-                  {auth.isAdminBkpsdm ? (
-                    <ShieldCheck className="w-4 h-4 text-[#006A63] shrink-0" aria-hidden="true" />
-                  ) : (
-                    <UserCheck className="w-4 h-4 text-[#1D315F] shrink-0" aria-hidden="true" />
+                <div className="relative" ref={accountMenuRef}>
+                  <button
+                    type="button"
+                    onClick={() => setAccountMenuOpen((prev) => !prev)}
+                    aria-expanded={accountMenuOpen}
+                    aria-haspopup="menu"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-lg border border-[#E5E7EB] bg-[#F4F7FB] text-left hover:border-[#1D315F] transition-colors"
+                    title="Menu Akun dan Ganti Peran"
+                  >
+                    {auth.isAdminBkpsdm ? (
+                      <ShieldCheck className="w-4 h-4 text-[#006A63] shrink-0" aria-hidden="true" />
+                    ) : (
+                      <UserCheck className="w-4 h-4 text-[#1D315F] shrink-0" aria-hidden="true" />
+                    )}
+                    <span className="flex flex-col leading-tight max-w-[140px]">
+                      <span className="text-xs font-bold text-[#1D315F] truncate">{displayName}</span>
+                      <span className="text-[11px] text-[#4B5563] truncate">{getRoleLabel(auth.activeRole)}</span>
+                    </span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 text-[#4B5563] shrink-0 transition-transform ${accountMenuOpen ? 'rotate-180' : ''}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {accountMenuOpen && (
+                    <div
+                      role="menu"
+                      aria-label="Akun dan ganti peran KMS"
+                      className="absolute right-0 mt-2 w-72 rounded-xl border border-[#E5E7EB] bg-white shadow-lg py-2 z-50"
+                    >
+                      <div className="px-4 py-2.5 border-b border-[#E5E7EB]">
+                        <p className="text-xs font-bold text-[#1D315F] truncate">{displayName}</p>
+                        <p className="text-[11px] text-[#4B5563] truncate">
+                          {auth.user?.unit_kerja || getRoleLabel(auth.activeRole)}
+                        </p>
+                      </div>
+
+                      {Array.isArray(auth.roles) && auth.roles.length > 1 && typeof onSwitchRole === 'function' && (
+                        <div className="px-2 py-2 border-b border-[#E5E7EB] space-y-1">
+                          <p className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-[#4B5563] inline-flex items-center gap-1.5">
+                            <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Ganti Peran Aktif</span>
+                          </p>
+                          {auth.roles.map((role) => {
+                            const isCurrent = role === auth.activeRole;
+                            return (
+                              <button
+                                key={role}
+                                type="button"
+                                role="menuitemradio"
+                                aria-checked={isCurrent}
+                                disabled={Boolean(auth.switchingRole)}
+                                onClick={async () => {
+                                  if (!isCurrent) {
+                                    await onSwitchRole(role);
+                                  }
+                                  setAccountMenuOpen(false);
+                                }}
+                                className={`w-full flex items-center justify-between gap-2 min-h-[40px] px-2.5 rounded-lg text-xs font-semibold transition-colors ${
+                                  isCurrent
+                                    ? 'bg-[#F4F7FB] text-[#1D315F]'
+                                    : 'text-[#4B5563] hover:bg-[#F4F7FB] hover:text-[#1D315F]'
+                                } disabled:opacity-60`}
+                              >
+                                <span className="truncate">{getRoleLabel(role)}</span>
+                                {isCurrent && <Check className="w-3.5 h-3.5 text-[#006A63] shrink-0" aria-hidden="true" />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      <div className="px-2 pt-2 space-y-1">
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setAccountMenuOpen(false);
+                            onNavigate('dashboard');
+                          }}
+                          className="w-full flex items-center gap-2 min-h-[40px] px-2.5 rounded-lg text-xs font-semibold text-[#1D315F] hover:bg-[#F4F7FB]"
+                        >
+                          <LayoutDashboard className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Buka Dashboard LMS</span>
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setAccountMenuOpen(false);
+                            onLogout();
+                          }}
+                          className="w-full flex items-center gap-2 min-h-[40px] px-2.5 rounded-lg text-xs font-semibold text-red-700 hover:bg-red-50"
+                        >
+                          <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Keluar</span>
+                        </button>
+                      </div>
+                    </div>
                   )}
-                  <span className="flex flex-col leading-tight max-w-[140px]">
-                    <span className="text-xs font-bold text-[#1D315F] truncate">{displayName}</span>
-                    <span className="text-[11px] text-[#4B5563] truncate">{getRoleLabel(auth.activeRole)}</span>
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onLogout}
-                  aria-label="Keluar dari sesi"
-                  title="Keluar"
-                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg border border-[#E5E7EB] text-[#4B5563] hover:text-red-700 hover:border-red-300 transition-colors"
-                >
-                  <LogOut className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </div>
               </div>
             )}
 
@@ -223,27 +316,62 @@ export default function KmsLayout({
               </button>
             )}
             {auth.authenticated && (
-              <div className="pt-2 border-t border-[#E5E7EB] flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onNavigate('dashboard');
-                  }}
-                  className="text-xs font-semibold text-[#1D315F] underline min-h-[44px]"
-                >
-                  Ke Dashboard LMS ({displayName})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onLogout();
-                  }}
-                  className="text-xs font-semibold text-red-700 min-h-[44px] px-2"
-                >
-                  Keluar
-                </button>
+              <div className="pt-3 border-t border-[#E5E7EB] space-y-3">
+                {Array.isArray(auth.roles) && auth.roles.length > 1 && typeof onSwitchRole === 'function' && (
+                  <div className="space-y-1.5">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#4B5563]">
+                      Ganti Peran Aktif
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {auth.roles.map((role) => {
+                        const isCurrent = role === auth.activeRole;
+                        return (
+                          <button
+                            key={role}
+                            type="button"
+                            disabled={Boolean(auth.switchingRole)}
+                            onClick={async () => {
+                              if (!isCurrent) {
+                                await onSwitchRole(role);
+                              }
+                              setMobileMenuOpen(false);
+                            }}
+                            className={`inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border text-xs font-semibold ${
+                              isCurrent
+                                ? 'bg-[#1D315F] text-white border-[#1D315F]'
+                                : 'bg-white text-[#1D315F] border-[#E5E7EB]'
+                            }`}
+                          >
+                            <span>{getRoleLabel(role)}</span>
+                            {isCurrent && <Check className="w-3.5 h-3.5" aria-hidden="true" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+                <div className="flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onNavigate('dashboard');
+                    }}
+                    className="text-xs font-semibold text-[#1D315F] underline min-h-[44px]"
+                  >
+                    Ke Dashboard LMS ({displayName})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onLogout();
+                    }}
+                    className="text-xs font-semibold text-red-700 min-h-[44px] px-2"
+                  >
+                    Keluar
+                  </button>
+                </div>
               </div>
             )}
           </div>

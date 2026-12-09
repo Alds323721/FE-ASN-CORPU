@@ -99,9 +99,12 @@ const AdminBkpsdmProfile = ({ currentUser, onNavigate, variant = 'sidebar' }) =>
 
   const handleLogout = () => {
     setIsOpen(false);
+    if (typeof onNavigate === 'function') {
+      onNavigate('logout');
+      return;
+    }
     logout(() => {
-      if (typeof onNavigate === 'function') onNavigate('landing');
-      else window.location.href = '/';
+      window.location.href = '/';
     });
   };
 

@@ -39,7 +39,7 @@ import RootDashboard from './Admin-System/RootDashboard'
 import RootLogAktivitas from './Admin-System/RootLogAktivitas'
 import RootBackupDb from './Admin-System/RootBackupDb'
 import RootEFileManager from './Admin-System/RootEFileManager'
-import { isAuthenticated, getUserRole, getUserRoles, getActiveRole, setActiveRole, logout, clearAuth, checkNewTabTimeout } from './utils/auth'
+import { isAuthenticated, getUserRole, getUserRoles, getActiveRole, setActiveRole, logout, promptLmsExit, clearAuth, checkNewTabTimeout } from './utils/auth'
 
 const routePaths = {
   'portal': '/',
@@ -110,9 +110,14 @@ function App() {
       return 'lms';
     }
 
-    // Root '/' atau '/LMS' sebagai Landing Page utama
-    if (path === '/' || path === '' || path.toLowerCase() === '/lms' || path.toLowerCase() === '/lms/') {
-      return 'lms';
+    // Root '/' sebagai Portal Utama, '/LMS' sebagai gerbang LMS
+    if (path === '/' || path === '') {
+      return 'portal';
+    }
+    if (path.toLowerCase() === '/lms' || path.toLowerCase() === '/lms/') {
+      if (!isAuthenticated()) {
+        return 'lms';
+      }
     }
 
     // Jika belum login dan mengakses rute selain / atau /LMS, arahkan ke Landing Page
@@ -337,7 +342,7 @@ function App() {
     // Sinkronisasi pembersihan sesi antar tab
     const handleStorageChange = (event) => {
       if (event.key === 'access_token' && !event.newValue && isAuthenticated()) {
-        handleLogout();
+        handleTotalLogout();
       }
     };
 
@@ -351,10 +356,17 @@ function App() {
     };
   }, [])
 
-  const handleLogout = () => {
+  const handleTotalLogout = () => {
     logout(() => {
       window.history.replaceState({ route: 'portal' }, '', '/');
       setCurrentRoute('portal');
+    });
+  };
+
+  const handleLogout = () => {
+    promptLmsExit({
+      onSwitchToPortal: () => handleNavigate('portal'),
+      onTotalLogout: handleTotalLogout,
     });
   };
 
@@ -454,7 +466,7 @@ function App() {
 
     // Proteksi: jika belum login, arahkan ke portal
     if (!isAuthenticated()) {
-      handleLogout();
+      handleTotalLogout();
       setIsTransitioning(false);
       window.scrollTo(0, 0);
       return;
@@ -556,21 +568,26 @@ function App() {
           currentPath={kmsLocation}
           onNavigate={handleNavigate}
           onLoginSuccess={handleLoginSuccess}
-          onLogout={handleLogout}
+          onLogout={handleTotalLogout}
         />
       );
     }
 
-    // Rute Landing Page Utama (/ atau /LMS)
-    if (currentRoute === 'portal' || currentRoute === 'lms' || currentRoute === 'landing') {
+    // Rute Portal Utama (/): tetap dapat diakses baik sebelum maupun sesudah login
+    if (currentRoute === 'portal') {
+      return <LandingPage onLogin={handleLoginSuccess} onNavigate={handleNavigate} onLogout={handleTotalLogout} />;
+    }
+
+    // Rute Landing Page LMS (/LMS)
+    if (currentRoute === 'lms' || currentRoute === 'landing') {
       if (!isAuthenticated()) {
-        return <LandingPage onLogin={handleLoginSuccess} onNavigate={handleNavigate} />;
+        return <LandingPage onLogin={handleLoginSuccess} onNavigate={handleNavigate} onLogout={handleTotalLogout} />;
       }
     }
 
     // Jika tidak terautentikasi dan mencoba render rute lain, arahkan ke LandingPage
     if (!isAuthenticated()) {
-      return <LandingPage onLogin={handleLoginSuccess} onNavigate={handleNavigate} />;
+      return <LandingPage onLogin={handleLoginSuccess} onNavigate={handleNavigate} onLogout={handleTotalLogout} />;
     }
 
     const activeRole = getActiveRole();
@@ -721,7 +738,7 @@ function App() {
       return <HelpCenter onNavigate={handleNavigate} />
     }
 
-    return <LandingPage onLogin={handleLoginSuccess} onNavigate={handleNavigate} />;
+    return <LandingPage onLogin={handleLoginSuccess} onNavigate={handleNavigate} onLogout={handleTotalLogout} />;
   };
 
   return (

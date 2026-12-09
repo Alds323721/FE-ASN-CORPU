@@ -185,6 +185,10 @@ const ProfileDropdown = ({ onLogout, onNavigate }) => {
               <button
                 onClick={() => {
                   setIsOpen(false);
+                  if (typeof onLogout === 'function') {
+                    onLogout();
+                    return;
+                  }
                   logout(onLogout);
                 }}
                 className="w-full px-4 py-2.5 text-left text-sm font-semibold text-red-600 hover:bg-red-50 transition-colors flex items-center gap-3 cursor-pointer"

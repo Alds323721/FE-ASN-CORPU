@@ -113,6 +113,21 @@ export default function KmsRouter({ currentPath, onNavigate, onLoginSuccess, onL
     setShowAuth(true);
   };
 
+  const handleSwitchRole = async (targetRole) => {
+    if (typeof auth.switchRole !== 'function') return false;
+    const ok = await auth.switchRole(targetRole);
+    if (!ok) return false;
+
+    if (
+      (routeInfo.requiresAdmin && targetRole !== 'admin_bkpsdm') ||
+      (routeInfo.requiresContributor && targetRole !== 'admin_komunitas')
+    ) {
+      onNavigate('/kms');
+    }
+
+    return true;
+  };
+
   const renderPage = () => {
     if (routeInfo.requiresAuth && !auth.authenticated) {
       return (
@@ -236,6 +251,7 @@ export default function KmsRouter({ currentPath, onNavigate, onLoginSuccess, onL
         auth={auth}
         onNavigate={onNavigate}
         onOpenLogin={openLoginModal}
+        onSwitchRole={handleSwitchRole}
         onLogout={onLogout}
       >
         {renderPage()}

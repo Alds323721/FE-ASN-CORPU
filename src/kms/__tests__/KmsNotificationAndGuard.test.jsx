@@ -23,7 +23,12 @@ vi.mock('../../utils/auth', () => ({
   getUserRoles: () => ['peserta'],
   getActiveRole: () => 'peserta',
   getRoleAwareDisplayName: (_role, name) => name || 'ASN Uji',
-  getRoleLabel: () => 'ASN / Peserta',
+  getRoleLabel: (role) => ({
+    root: 'Admin System (Root)',
+    admin_bkpsdm: 'Admin BKPSDM',
+    admin_komunitas: 'Admin Komunitas',
+    peserta: 'Peserta Pembelajaran',
+  }[role] || role || 'Peserta Pembelajaran'),
 }));
 
 vi.mock('../../services/notificationService', () => ({
@@ -238,5 +243,39 @@ describe('Wave 5 KMS Notification Deep Links and Admin Guard', () => {
     await waitFor(() => {
       expect(mockFetchUnreadNotificationCount).toHaveBeenCalled();
     });
+  });
+
+  it('KmsRouter menyediakan ganti peran langsung di header KMS tanpa keluar ke LMS', async () => {
+    window.history.pushState({}, '', '/kms/admin');
+    const mockSwitchRole = vi.fn().mockResolvedValue(true);
+    mockUseKmsAuth.mockReturnValue({
+      authenticated: true,
+      user: { pengguna_id: 'u-multi', nama_lengkap: 'Multi Role ASN', unit_kerja: 'BKPSDM' },
+      roles: ['peserta', 'admin_komunitas', 'admin_bkpsdm'],
+      activeRole: 'admin_bkpsdm',
+      loadingCapabilities: false,
+      switchingRole: false,
+      canSwitchRole: true,
+      switchRole: mockSwitchRole,
+      canContribute: false,
+      isReviewer: false,
+      isAdminBkpsdm: true,
+    });
+    mockFetchUnreadNotificationCount.mockResolvedValue(0);
+
+    const onNavigate = vi.fn();
+    render(<KmsRouter currentPath="/kms/admin" onNavigate={onNavigate} onLoginSuccess={vi.fn()} onLogout={vi.fn()} />);
+
+    const accountBtn = screen.getByRole('button', { name: /Multi Role ASN/ });
+    fireEvent.click(accountBtn);
+
+    const targetRoleBtn = await screen.findByRole('menuitemradio', { name: 'Admin Komunitas' });
+    fireEvent.click(targetRoleBtn);
+
+    await waitFor(() => {
+      expect(mockSwitchRole).toHaveBeenCalledWith('admin_komunitas');
+      expect(onNavigate).toHaveBeenCalledWith('/kms');
+    });
+    expect(onNavigate).not.toHaveBeenCalledWith('dashboard');
   });
 });

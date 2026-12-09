@@ -255,7 +255,7 @@ export default function KmsAdminSubmissionsPage({ submissionId = null, onNavigat
 
               <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5">
                 <WorkflowTimeline
-                  submissions={[detail]}
+                  submissions={knowledge.submissions?.length ? knowledge.submissions : [detail]}
                   revisions={knowledge.revisions || []}
                   activityLogs={knowledge.activity_logs || []}
                 />

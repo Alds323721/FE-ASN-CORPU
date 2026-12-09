@@ -6,6 +6,7 @@ import {
   Eye,
   FileCheck2,
   FileText,
+  Image as ImageIcon,
   Save,
   Send,
   Trash2,
@@ -24,7 +25,7 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
   const isEdit = Boolean(knowledgeId);
 
   const [categories, setCategories] = useState([]);
-  const [standards, setStandards] = useState({ pdf_max_size_kb: 10240, max_attachments_per_knowledge: 5 });
+  const [standards, setStandards] = useState({ pdf_max_size_kb: 10240, max_attachments_per_knowledge: 5, thumbnail_max_size_kb: 2048 });
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
 
@@ -44,6 +45,12 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
   });
   const [pdfFile, setPdfFile] = useState(null);
   const [existingAttachments, setExistingAttachments] = useState([]);
+  const [thumbnailFile, setThumbnailFile] = useState(null);
+  const [existingThumbnailUrl, setExistingThumbnailUrl] = useState('');
+  const [removeThumbnail, setRemoveThumbnail] = useState(false);
+  const [thumbnailBlobUrl, setThumbnailBlobUrl] = useState('');
+  const [thumbnailError, setThumbnailError] = useState('');
+  const thumbnailInputRef = useRef(null);
   const [statementFile, setStatementFile] = useState(null);
   const [existingStatementLetter, setExistingStatementLetter] = useState(null);
   const [statementBlobUrl, setStatementBlobUrl] = useState('');
@@ -83,6 +90,8 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
           setExistingStatus(item.status);
           setCurrentVersion(item.current_version || 1);
           setExistingAttachments(item.attachments || []);
+          setExistingThumbnailUrl(item.thumbnail_url || '');
+          setRemoveThumbnail(false);
           setExistingStatementLetter(item.statement_letter || null);
           setForm({
             title: item.title || '',
@@ -140,6 +149,47 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
     return () => URL.revokeObjectURL(url);
   }, [statementFile]);
 
+  useEffect(() => {
+    if (!thumbnailFile) {
+      setThumbnailBlobUrl('');
+      return undefined;
+    }
+    const url = URL.createObjectURL(thumbnailFile);
+    setThumbnailBlobUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [thumbnailFile]);
+
+  const handleThumbnailChange = (e) => {
+    const file = e.target.files?.[0] || null;
+    if (!file) {
+      setThumbnailFile(null);
+      return;
+    }
+
+    const lower = file.name.toLowerCase();
+    const validExt = ['.jpg', '.jpeg', '.png', '.webp'].some((ext) => lower.endsWith(ext));
+    const validMime = !file.type || ['image/jpeg', 'image/png', 'image/webp'].includes(file.type);
+    if (!validExt || !validMime) {
+      setThumbnailFile(null);
+      setThumbnailError('Format thumbnail harus berupa gambar JPG, PNG, atau WebP.');
+      e.target.value = '';
+      return;
+    }
+
+    const maxKb = Number(standards.thumbnail_max_size_kb || 2048);
+    if (file.size > maxKb * 1024) {
+      const maxMbLabel = (maxKb / 1024).toFixed(1).replace(/\.0$/, '');
+      setThumbnailFile(null);
+      setThumbnailError(`Ukuran thumbnail tidak boleh melebihi ${maxMbLabel} MB (${maxKb} KB).`);
+      e.target.value = '';
+      return;
+    }
+
+    setThumbnailError('');
+    setRemoveThumbnail(false);
+    setThumbnailFile(file);
+  };
+
   const handleStatementFileChange = (e) => {
     const file = e.target.files?.[0] || null;
     if (!file) {
@@ -189,6 +239,11 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
     if (pdfFile) {
       fd.append('pdf_file', pdfFile);
     }
+    if (thumbnailFile) {
+      fd.append('thumbnail', thumbnailFile);
+    } else if (isEdit && removeThumbnail) {
+      fd.append('remove_thumbnail', '1');
+    }
     if (statementFile) {
       fd.append('statement_letter', statementFile);
     }
@@ -212,6 +267,10 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
         const res = await kmsApi.updateContribution(knowledgeId, fd);
         const updated = res?.data?.data;
         setExistingAttachments(updated?.attachments || []);
+        setExistingThumbnailUrl(updated?.thumbnail_url || '');
+        setThumbnailFile(null);
+        setRemoveThumbnail(false);
+        setThumbnailError('');
         setExistingStatementLetter(updated?.statement_letter || null);
         setPdfFile(null);
         setStatementFile(null);
@@ -717,6 +776,78 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
             <h2 className="text-base font-bold text-[#1D315F]">Metadata dan Pengajuan</h2>
 
             <div>
+              <label htmlFor="kms-thumbnail-upload" className="block text-xs font-bold text-[#1D315F] mb-1.5">
+                Thumbnail Pengetahuan (Opsional)
+              </label>
+              <p className="text-[11px] text-[#4B5563] mb-2">
+                Format JPG, PNG, atau WebP (rasio 16:9, maksimal {(Number(standards.thumbnail_max_size_kb || 2048) / 1024).toFixed(1).replace(/\.0$/, '')} MB).
+              </p>
+
+              {(thumbnailBlobUrl || (!removeThumbnail && existingThumbnailUrl)) ? (
+                <div className="rounded-xl border border-[#E5E7EB] bg-white overflow-hidden mb-2.5">
+                  <div className="aspect-video w-full bg-slate-100">
+                    <img
+                      src={thumbnailBlobUrl || existingThumbnailUrl}
+                      alt="Pratinjau thumbnail pengetahuan"
+                      width="640"
+                      height="360"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-white px-3 py-5 text-center mb-2.5">
+                  <ImageIcon className="w-6 h-6 text-[#4B5563] mx-auto mb-1" aria-hidden="true" />
+                  <p className="text-xs text-[#4B5563]">Belum ada thumbnail dipilih</p>
+                </div>
+              )}
+
+              {isEditable && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    ref={thumbnailInputRef}
+                    id="kms-thumbnail-upload"
+                    name="thumbnail"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                    disabled={!isEditable}
+                    onChange={handleThumbnailChange}
+                    className="sr-only kms-file-input"
+                  />
+                  <label
+                    htmlFor="kms-thumbnail-upload"
+                    className="kms-file-trigger inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#1D315F] bg-white text-xs font-semibold text-[#1D315F] hover:bg-[#F4F7FB]"
+                  >
+                    <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{thumbnailFile || (!removeThumbnail && existingThumbnailUrl) ? 'Ganti Thumbnail' : 'Pilih Thumbnail'}</span>
+                  </label>
+
+                  {(thumbnailFile || (!removeThumbnail && existingThumbnailUrl)) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setThumbnailFile(null);
+                        setThumbnailError('');
+                        if (thumbnailInputRef.current) thumbnailInputRef.current.value = '';
+                        if (existingThumbnailUrl) setRemoveThumbnail(true);
+                      }}
+                      className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-lg border border-red-200 bg-white text-xs font-semibold text-[#991B1B] hover:bg-[#FEF2F2]"
+                    >
+                      <X className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{thumbnailFile ? 'Batal Pilih' : 'Hapus Thumbnail'}</span>
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {thumbnailError && (
+                <p role="alert" className="mt-1.5 text-xs font-semibold text-[#991B1B]">
+                  {thumbnailError}
+                </p>
+              )}
+            </div>
+
+            <div>
               <label htmlFor="kms-visibility" className="block text-xs font-bold text-[#1D315F] mb-1.5">
                 Visibilitas Publikasi
               </label>
@@ -855,6 +986,17 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
               </button>
             </div>
             <div className="p-6 overflow-y-auto space-y-4">
+              {(thumbnailBlobUrl || (!removeThumbnail && existingThumbnailUrl)) && (
+                <div className="rounded-xl border border-[#E5E7EB] overflow-hidden aspect-video bg-slate-100">
+                  <img
+                    src={thumbnailBlobUrl || existingThumbnailUrl}
+                    alt="Pratinjau thumbnail pengetahuan"
+                    width="640"
+                    height="360"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
               <h3 className="text-2xl font-extrabold text-[#1D315F]">{form.title || 'Judul Pengetahuan'}</h3>
               <p className="text-sm text-[#4B5563]">{form.summary || 'Belum ada ringkasan.'}</p>
               <KnowledgeContentPreview

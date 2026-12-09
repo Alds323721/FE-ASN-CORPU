@@ -229,9 +229,12 @@ const AdminKomunitasProfile = ({ currentUser, communityName, onNavigate }) => {
               role="menuitem"
               onClick={() => {
                 setIsOpen(false);
+                if (typeof onNavigate === 'function') {
+                  onNavigate('logout');
+                  return;
+                }
                 logout(() => {
-                  if (typeof onNavigate === 'function') onNavigate('landing');
-                  else window.location.href = '/';
+                  window.location.href = '/';
                 });
               }}
               className={`w-full px-3 py-2 rounded-[10px] text-left text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer min-h-[40px] ${

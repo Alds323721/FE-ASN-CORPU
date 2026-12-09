@@ -29,6 +29,19 @@ export default function KnowledgeCard({ item, onNavigate }) {
         className="group flex flex-col justify-between h-full rounded-xl border border-[#E5E7EB] bg-white p-5 hover:border-[#0284C7]/70 hover:shadow-md transition-all text-left"
       >
         <div>
+          {item.thumbnail_url && (
+            <div className="mb-3 -mx-5 -mt-5 overflow-hidden rounded-t-xl border-b border-[#E5E7EB] bg-[#F4F7FB] aspect-video">
+              <img
+                src={item.thumbnail_url}
+                alt={`Thumbnail ${item.title}`}
+                width="640"
+                height="360"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <ContentTypeBadge contentType={item.content_type} />
             <VisibilityBadge visibility={item.visibility} />

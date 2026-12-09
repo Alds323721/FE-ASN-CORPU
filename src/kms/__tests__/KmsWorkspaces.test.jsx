@@ -346,4 +346,45 @@ describe('Wave 4 KMS Contributor, Reviewer, and Admin Workspaces', () => {
       );
     });
   });
+
+  it('KmsContributePage memvalidasi format thumbnail, menampilkan pratinjau, dan mengirim file thumbnail saat simpan draft', async () => {
+    mockGetCategories.mockResolvedValueOnce({
+      data: { data: [{ category_id: 1, name: 'Tata Kelola SPBE' }] },
+    });
+    mockGetGuidelines.mockResolvedValueOnce({
+      data: { data: { technical_standards: { pdf_max_size_kb: 10240, thumbnail_max_size_kb: 2048 } } },
+    });
+    mockCreateDraft.mockResolvedValueOnce({
+      data: { data: { knowledge_id: 'k-thumb' } },
+    });
+
+    const onNavigate = vi.fn();
+    render(<KmsContributePage auth={mockContributorAuth} onNavigate={onNavigate} />);
+
+    expect(await screen.findByText(/Thumbnail Pengetahuan \(Opsional\)/)).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText(/Judul Pengetahuan/), {
+      target: { value: 'Panduan Pengetahuan Dengan Thumbnail' },
+    });
+    fireEvent.change(screen.getByLabelText(/Deskripsi Singkat/), {
+      target: { value: 'Ringkasan lengkap implementasi thumbnail untuk katalog pengetahuan KMS.' },
+    });
+
+    const thumbInput = document.getElementById('kms-thumbnail-upload');
+    const invalidFile = new File(['text'], 'dokumen.txt', { type: 'text/plain' });
+    fireEvent.change(thumbInput, { target: { files: [invalidFile] } });
+    expect(await screen.findByText(/Format thumbnail harus berupa gambar JPG, PNG, atau WebP\./)).toBeTruthy();
+
+    const validThumb = new File(['png-bytes'], 'cover.png', { type: 'image/png' });
+    fireEvent.change(thumbInput, { target: { files: [validThumb] } });
+    expect(await screen.findByAltText('Pratinjau thumbnail pengetahuan')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Simpan Draft' }));
+    await waitFor(() => {
+      expect(mockCreateDraft).toHaveBeenCalledTimes(1);
+      const sentFd = mockCreateDraft.mock.calls[0][0];
+      expect(sentFd.get('thumbnail')).toBe(validThumb);
+      expect(onNavigate).toHaveBeenCalledWith('/kms/contributions/k-thumb/edit');
+    });
+  });
 });

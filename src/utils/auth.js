@@ -242,6 +242,58 @@ export const checkNewTabTimeout = () => {
 };
 
 let ssoLogoutDialogOpen = false;
+let lmsExitDialogOpen = false;
+
+/**
+ * Menampilkan pilihan keluar di LMS:
+ * 1) Pindah ke Portal Utama (sesi tetap aktif untuk akses KMS tanpa login ulang)
+ * 2) Keluar Total (mencabut sesi LMS dan KMS)
+ * @param {Object} handlers
+ * @param {Function} [handlers.onSwitchToPortal]
+ * @param {Function} [handlers.onTotalLogout]
+ */
+export const promptLmsExit = async ({ onSwitchToPortal, onTotalLogout } = {}) => {
+  if (lmsExitDialogOpen) {
+    return;
+  }
+
+  lmsExitDialogOpen = true;
+  try {
+    const result = await Swal.fire({
+      title: 'Keluar dari LMS?',
+      text: 'Pilih pindah ke Portal Utama jika ingin membuka KMS tanpa login ulang, atau keluar total dari seluruh sesi.',
+      icon: 'question',
+      showDenyButton: true,
+      showCancelButton: true,
+      confirmButtonText: 'Pindah ke Portal (Tetap Login)',
+      denyButtonText: 'Keluar Total (Logout)',
+      cancelButtonText: 'Batal',
+      confirmButtonColor: '#1D315F',
+      denyButtonColor: '#B91C1C',
+      cancelButtonColor: '#4B5563',
+      reverseButtons: false,
+    });
+
+    if (result.isConfirmed) {
+      if (typeof onSwitchToPortal === 'function') {
+        onSwitchToPortal();
+      } else {
+        window.history.pushState({ route: 'portal' }, '', '/');
+      }
+      return;
+    }
+
+    if (result.isDenied) {
+      if (typeof onTotalLogout === 'function') {
+        await onTotalLogout();
+      } else {
+        await logout();
+      }
+    }
+  } finally {
+    lmsExitDialogOpen = false;
+  }
+};
 
 /**
  * Log out user secara menyeluruh (Single Source of Truth)
