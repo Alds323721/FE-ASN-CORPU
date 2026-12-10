@@ -94,4 +94,44 @@ describe('Role-aware profile display names', () => {
     render(<AdminKomunitasProfile onNavigate={vi.fn()} />);
     expect(screen.getByText('Admin Komunitas')).toBeTruthy();
   });
+
+  it('renders light white and teal Admin System theme for AdminBkpsdmProfile sidebar, header, and dropdown modal', () => {
+    localStorage.setItem(
+      'user',
+      JSON.stringify({
+        nama_lengkap: 'Super Admin BKPSDM',
+        nip: 'root',
+        roles: ['root', 'admin_bkpsdm', 'peserta'],
+        active_role: 'root',
+      })
+    );
+    localStorage.setItem('active_role', 'root');
+
+    const { rerender } = render(
+      <AdminBkpsdmProfile variant="sidebar" theme="admin-system" onNavigate={vi.fn()} />
+    );
+
+    const sidebarName = screen.getByText('Super Admin BKPSDM');
+    const sidebarSubtitle = screen.getByText('Admin System (Root)');
+    expect(sidebarName.className).toContain('text-slate-900');
+    expect(sidebarSubtitle.className).toContain('text-teal-700');
+
+    const triggerBtn = screen.getByRole('button');
+    expect(triggerBtn.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(triggerBtn);
+    expect(triggerBtn.getAttribute('aria-expanded')).toBe('true');
+
+    const activeRoleBtn = screen.getByRole('button', { name: 'Admin System (Root)' });
+    expect(activeRoleBtn.className).toContain('bg-teal-700');
+
+    // Escape closes dropdown
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(triggerBtn.getAttribute('aria-expanded')).toBe('false');
+
+    // Header variant uses white surface pill instead of dark slate pill
+    rerender(<AdminBkpsdmProfile variant="header" theme="admin-system" onNavigate={vi.fn()} />);
+    const headerTrigger = screen.getByRole('button');
+    expect(headerTrigger.className).toContain('bg-white');
+    expect(headerTrigger.className).not.toContain('bg-slate-900');
+  });
 });

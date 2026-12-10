@@ -337,6 +337,80 @@ export const showSuccessAlert = ({ title = 'Berhasil!', text = '', html = null }
 };
 
 /**
+ * Parse JSON error response safely when Axios request used responseType: 'blob'
+ */
+export const parseBlobError = async (err) => {
+  const fallback = err?.response?.data?.message || err?.message || 'Operasi gagal diselesaikan oleh sistem.';
+  const data = err?.response?.data;
+  if (data instanceof Blob) {
+    try {
+      const text = await data.text();
+      const parsed = JSON.parse(text);
+      if (parsed?.message) {
+        return parsed.message;
+      }
+    } catch {
+      return fallback;
+    }
+  }
+  return fallback;
+};
+
+/**
+ * Confirm Delete TTE Certificate Backup Archive Modal (no decorative emojis)
+ */
+export const confirmDeleteTteBackup = async (backupItem) => {
+  const escapeHtml = (val) =>
+    String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+
+  const fileName = escapeHtml(backupItem?.nama_file || 'Arsip backup TTE');
+  const size = escapeHtml(
+    backupItem?.ukuran_formatted ||
+      (backupItem?.ukuran_bytes ? `${(backupItem.ukuran_bytes / (1024 * 1024)).toFixed(2)} MB` : '0 B')
+  );
+  const packedCount = Number(backupItem?.total_berkas_dikemas || 0);
+  const dateStr = escapeHtml(
+    backupItem?.dibuat_pada ? new Date(backupItem.dibuat_pada).toLocaleString('id-ID') : '-'
+  );
+
+  const htmlContent = `
+    <div class="space-y-3 pt-1">
+      <p class="text-sm text-slate-600">
+        Anda akan menghapus arsip cadangan ZIP berikut dari direktori penyimpanan backup server.
+      </p>
+
+      <div class="bg-rose-50 p-3.5 rounded-xl border border-rose-200 space-y-1.5 text-xs">
+        <div class="font-mono font-bold text-slate-900 break-all text-[11px] bg-white p-2 rounded border border-rose-200">
+          ${fileName}
+        </div>
+        <div class="flex flex-wrap justify-between gap-2 text-slate-700 pt-1">
+          <span>Ukuran: <b>${size}</b> (${packedCount} PDF)</span>
+          <span>Dibuat: <b>${dateStr}</b></span>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs leading-relaxed">
+        <b>Catatan Keamanan:</b> Penghapusan ini hanya menghapus arsip cadangan ZIP dan <b>tidak menghapus</b> berkas sertifikat ber-TTE peserta yang aktif di sistem.
+      </div>
+    </div>
+  `;
+
+  return confirmAction({
+    title: 'Hapus Arsip Backup Sertifikat TTE?',
+    html: htmlContent,
+    icon: 'warning',
+    confirmText: 'Ya, Hapus Arsip',
+    cancelText: 'Batal',
+    isDanger: true,
+  });
+};
+
+/**
  * Show Error Alert
  */
 export const showErrorAlert = ({ title = 'Terjadi Kesalahan', text = '', html = null, error = null }) => {

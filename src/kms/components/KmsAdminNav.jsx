@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, BookOpenCheck, FolderKanban, ClipboardList } from 'lucide-react';
+import { BarChart3, BookOpenCheck, ClipboardList, FolderKanban } from 'lucide-react';
 
 export default function KmsAdminNav({ currentPath, onNavigate }) {
   const tabs = [
@@ -30,29 +30,45 @@ export default function KmsAdminNav({ currentPath, onNavigate }) {
   ];
 
   return (
-    <nav aria-label="Menu Admin KMS BKPSDM" className="flex flex-wrap gap-2 pb-4 border-b border-[#E5E7EB]">
-      {tabs.map((tab) => {
-        const Icon = tab.Icon;
-        return (
-          <a
-            key={tab.path}
-            href={tab.path}
-            aria-current={tab.active ? 'page' : undefined}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate(tab.path);
-            }}
-            className={`inline-flex items-center gap-2 min-h-[44px] px-4 rounded-lg text-sm font-semibold border transition-colors ${
-              tab.active
-                ? 'bg-[#1D315F] text-white border-[#1D315F]'
-                : 'bg-white text-[#1D315F] border-[#E5E7EB] hover:bg-[#F4F7FB]'
-            }`}
-          >
-            <Icon className="w-4 h-4" aria-hidden="true" />
-            <span>{tab.label}</span>
-          </a>
-        );
-      })}
+    <nav
+      aria-label="Menu Admin KMS BKPSDM"
+      className="bg-white border-b border-[#E5E7EB]"
+    >
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="kms-tablist -mb-px py-1 gap-1.5 sm:gap-2">
+          {tabs.map((tab) => {
+            const Icon = tab.Icon;
+            return (
+              <a
+                key={tab.path}
+                href={tab.path}
+                aria-current={tab.active ? 'page' : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(tab.path);
+                }}
+                className={`kms-tab relative inline-flex items-center gap-2 min-h-[44px] px-3.5 sm:px-4 rounded-t-lg text-sm font-semibold whitespace-nowrap transition-colors ${
+                  tab.active
+                    ? 'text-[#1D315F] bg-[#F8FAFC]'
+                    : 'text-[#4B5563] hover:text-[#1D315F] hover:bg-[#F8FAFC]/70'
+                }`}
+              >
+                <Icon
+                  className={`w-4 h-4 shrink-0 ${tab.active ? 'text-[#0369A1]' : 'text-[#4B5563]'}`}
+                  aria-hidden="true"
+                />
+                <span>{tab.label}</span>
+                {tab.active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-[#0369A1]"
+                  />
+                )}
+              </a>
+            );
+          })}
+        </div>
+      </div>
     </nav>
   );
 }

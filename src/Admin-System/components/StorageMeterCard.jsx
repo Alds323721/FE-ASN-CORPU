@@ -1,5 +1,5 @@
 import React from 'react';
-import { HardDrive, FolderArchive, FileText, Image, Database, ShieldAlert, ArrowRight } from 'lucide-react';
+import { HardDrive, FolderArchive, FileText, Image, Database, ShieldAlert, FileCheck2 } from 'lucide-react';
 
 const StorageMeterCard = ({ storageData, onScanOrphans, isScanning }) => {
   if (!storageData) return null;
@@ -14,6 +14,7 @@ const StorageMeterCard = ({ storageData, onScanOrphans, isScanning }) => {
     komunitas: FolderArchive,
     modul: FolderArchive,
     backup: Database,
+    backup_sertifikat_tte: FileCheck2,
   };
 
   const categoryDots = {
@@ -23,6 +24,7 @@ const StorageMeterCard = ({ storageData, onScanOrphans, isScanning }) => {
     komunitas: 'bg-blue-500',
     modul: 'bg-indigo-500',
     backup: 'bg-purple-500',
+    backup_sertifikat_tte: 'bg-teal-700',
   };
 
   return (
@@ -72,7 +74,7 @@ const StorageMeterCard = ({ storageData, onScanOrphans, isScanning }) => {
       </div>
 
       {/* Category Breakdown Badges */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 pt-4 border-t border-gray-100">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-4 border-t border-gray-100">
         {Object.entries(categories).map(([key, cat]) => {
           const Icon = categoryIcons[key] || FolderArchive;
           const dotColor = categoryDots[key] || 'bg-gray-400';

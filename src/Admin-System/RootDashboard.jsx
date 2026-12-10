@@ -10,6 +10,7 @@ import {
   ArrowRight,
   RefreshCw,
   FolderArchive,
+  FileCheck2,
   AlertCircle,
   Clock,
   ExternalLink
@@ -98,6 +99,7 @@ const RootDashboard = ({ onNavigate }) => {
   const db = data?.database || {};
   const storage = data?.storage || {};
   const backup = data?.backup || {};
+  const backupTte = data?.backup_tte || {};
   const logs = data?.logs || {};
 
   return (
@@ -110,21 +112,32 @@ const RootDashboard = ({ onNavigate }) => {
             Monitoring performa server, integritas data, dan pemanfaatan sumber daya platform ASN-CORPU.
           </p>
         </div>
-        <div className="flex items-center gap-2.5 w-full sm:w-auto">
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
           <button
+            type="button"
+            onClick={() => onNavigate('root-backup-sertifikat-tte')}
+            className="bg-white hover:bg-teal-50 text-teal-800 border border-teal-300 px-4 py-2 sm:px-4 sm:py-2.5 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2 w-full sm:w-auto shrink-0"
+          >
+            <FileCheck2 className="w-4 h-4" aria-hidden="true" />
+            <span>Backup Sertifikat TTE ({backupTte.total_archives || 0})</span>
+          </button>
+          <button
+            type="button"
             onClick={() => onNavigate('root-backup-db')}
             className="bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm w-full sm:w-auto shrink-0"
           >
-            <Database className="w-4 h-4" />
+            <Database className="w-4 h-4" aria-hidden="true" />
             <span>Cadangkan Database</span>
           </button>
           <button
+            type="button"
             onClick={() => fetchData(true)}
             disabled={isRefreshing}
             className="p-2.5 rounded-lg bg-white hover:bg-gray-50 text-gray-600 transition-colors border border-gray-200 shadow-2xs"
             title="Segarkan Metrik"
+            aria-label="Segarkan Metrik"
           >
-            <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-teal-600' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-teal-600' : ''}`} aria-hidden="true" />
           </button>
         </div>
       </div>

@@ -1,22 +1,21 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowLeftRight,
   Check,
-  ChevronDown,
   LayoutDashboard,
   LogOut,
   Menu,
   PlusCircle,
-  ShieldCheck,
-  UserCheck,
   X,
 } from 'lucide-react';
 import asnCorpuLogo from '../../assets/ASN-CORPU.png';
 import pemkabLogo from '../../assets/logo-removebg-preview 1.png';
 import lanRiLogo from '../../assets/logo-lan-ri.webp';
+import userImg from '../../assets/user.png';
 import { getRoleAwareDisplayName, getRoleLabel } from '../../utils/auth';
 import NotificationBell from '../../components/NotificationBell';
+import KmsFooter from './KmsFooter';
 
 export default function KmsLayout({
   currentSubPath,
@@ -30,13 +29,22 @@ export default function KmsLayout({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const accountMenuRef = useRef(null);
+  const accountTriggerRef = useRef(null);
+  const accountMenuPanelRef = useRef(null);
+  const focusFirstOnOpenRef = useRef(false);
+  const accountMenuId = useId();
+  const accountTriggerId = useId();
 
   useEffect(() => {
     if (!mobileMenuOpen && !accountMenuOpen) return undefined;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
+        const wasAccountOpen = accountMenuOpen;
         setMobileMenuOpen(false);
         setAccountMenuOpen(false);
+        if (wasAccountOpen) {
+          accountTriggerRef.current?.focus();
+        }
       }
     };
     const handleClickOutside = (e) => {
@@ -51,6 +59,50 @@ export default function KmsLayout({
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [mobileMenuOpen, accountMenuOpen]);
+
+  useEffect(() => {
+    if (!accountMenuOpen || !focusFirstOnOpenRef.current) return;
+    focusFirstOnOpenRef.current = false;
+    const panel = accountMenuPanelRef.current;
+    if (!panel) return;
+    const firstItem = panel.querySelector(
+      'button[role="menuitem"]:not(:disabled), button[role="menuitemradio"]:not(:disabled)'
+    );
+    firstItem?.focus();
+  }, [accountMenuOpen]);
+
+  const handleAccountTriggerKeyDown = (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      focusFirstOnOpenRef.current = true;
+      setAccountMenuOpen(true);
+    }
+  };
+
+  const handleAccountMenuKeyDown = (e) => {
+    if (e.key === 'Tab') {
+      setAccountMenuOpen(false);
+      return;
+    }
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+    const panel = accountMenuPanelRef.current;
+    if (!panel) return;
+    const items = Array.from(
+      panel.querySelectorAll(
+        'button[role="menuitem"]:not(:disabled), button[role="menuitemradio"]:not(:disabled)'
+      )
+    );
+    if (items.length === 0) return;
+
+    e.preventDefault();
+    const currentIdx = items.indexOf(document.activeElement);
+    let nextIdx = 0;
+    if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = items.length - 1;
+    else if (e.key === 'ArrowDown') nextIdx = currentIdx < 0 ? 0 : (currentIdx + 1) % items.length;
+    else if (e.key === 'ArrowUp') nextIdx = currentIdx <= 0 ? items.length - 1 : currentIdx - 1;
+    items[nextIdx]?.focus();
+  };
 
   const handleLinkClick = (e, targetPath) => {
     e.preventDefault();
@@ -91,6 +143,7 @@ export default function KmsLayout({
   const displayName = auth.user
     ? getRoleAwareDisplayName(auth.activeRole, auth.user.nama_lengkap)
     : '';
+  const avatarUrl = auth.user?.foto_profil_url || auth.user?.avatar || userImg;
 
   return (
     <div className="kms-shell min-h-screen flex flex-col bg-white text-[#111827]">
@@ -148,7 +201,7 @@ export default function KmsLayout({
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            {auth.authenticated && <NotificationBell onNavigate={onNavigate} />}
+            {auth.authenticated && <NotificationBell onNavigate={onNavigate} theme="kms" />}
 
             {(!auth.authenticated || auth.canContribute) && (
               <button
@@ -168,80 +221,107 @@ export default function KmsLayout({
             )}
 
             {auth.authenticated && (
-              <div className="hidden md:flex items-center gap-2 pl-2 border-l border-[#E5E7EB]">
+              <div className="flex items-center pl-1 sm:pl-2 sm:border-l border-[#E5E7EB]">
                 <div className="relative" ref={accountMenuRef}>
                   <button
+                    ref={accountTriggerRef}
+                    id={accountTriggerId}
                     type="button"
                     onClick={() => setAccountMenuOpen((prev) => !prev)}
+                    onKeyDown={handleAccountTriggerKeyDown}
                     aria-expanded={accountMenuOpen}
                     aria-haspopup="menu"
-                    className="inline-flex items-center gap-2 min-h-[44px] px-3 rounded-lg border border-[#E5E7EB] bg-[#F4F7FB] text-left hover:border-[#1D315F] transition-colors"
-                    title="Menu Akun dan Ganti Peran"
+                    aria-controls={accountMenuOpen ? accountMenuId : undefined}
+                    aria-label={`Menu profil ${displayName}`}
+                    title={`${displayName} (${getRoleLabel(auth.activeRole)})`}
+                    className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full transition-colors"
                   >
-                    {auth.isAdminBkpsdm ? (
-                      <ShieldCheck className="w-4 h-4 text-[#006A63] shrink-0" aria-hidden="true" />
-                    ) : (
-                      <UserCheck className="w-4 h-4 text-[#1D315F] shrink-0" aria-hidden="true" />
-                    )}
-                    <span className="flex flex-col leading-tight max-w-[140px]">
-                      <span className="text-xs font-bold text-[#1D315F] truncate">{displayName}</span>
-                      <span className="text-[11px] text-[#4B5563] truncate">{getRoleLabel(auth.activeRole)}</span>
+                    <span
+                      className={`w-9 h-9 rounded-full bg-[#F4F7FB] border-2 overflow-hidden flex items-center justify-center transition-colors ${
+                        accountMenuOpen
+                          ? 'border-[#1D315F] ring-2 ring-[#0369A1]/25'
+                          : 'border-[#CBD5E1] hover:border-[#1D315F]'
+                      }`}
+                    >
+                      <img
+                        src={avatarUrl}
+                        alt=""
+                        aria-hidden="true"
+                        width={36}
+                        height={36}
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = userImg;
+                        }}
+                        className="w-full h-full object-cover"
+                      />
                     </span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 text-[#4B5563] shrink-0 transition-transform ${accountMenuOpen ? 'rotate-180' : ''}`}
-                      aria-hidden="true"
-                    />
                   </button>
 
                   {accountMenuOpen && (
                     <div
+                      ref={accountMenuPanelRef}
+                      id={accountMenuId}
                       role="menu"
-                      aria-label="Akun dan ganti peran KMS"
-                      className="absolute right-0 mt-2 w-72 rounded-xl border border-[#E5E7EB] bg-white shadow-lg py-2 z-50"
+                      aria-labelledby={accountTriggerId}
+                      onKeyDown={handleAccountMenuKeyDown}
+                      className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[#E5E7EB] bg-white shadow-xl py-2 z-50"
                     >
-                      <div className="px-4 py-2.5 border-b border-[#E5E7EB]">
-                        <p className="text-xs font-bold text-[#1D315F] truncate">{displayName}</p>
-                        <p className="text-[11px] text-[#4B5563] truncate">
-                          {auth.user?.unit_kerja || getRoleLabel(auth.activeRole)}
+                      <div className="px-4 py-3">
+                        <p className="text-sm font-bold text-[#1D315F] truncate">{displayName}</p>
+                        <p className="kms-mono text-xs text-[#4B5563] mt-0.5 truncate">
+                          NIP: {auth.user?.nip || '-'}
                         </p>
+                        {auth.user?.unit_kerja && (
+                          <p className="text-xs text-[#4B5563] mt-0.5 truncate">
+                            {auth.user.unit_kerja}
+                          </p>
+                        )}
                       </div>
 
+                      <hr aria-hidden="true" className="border-[#E5E7EB]" />
+
                       {Array.isArray(auth.roles) && auth.roles.length > 1 && typeof onSwitchRole === 'function' && (
-                        <div className="px-2 py-2 border-b border-[#E5E7EB] space-y-1">
-                          <p className="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-[#4B5563] inline-flex items-center gap-1.5">
-                            <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Ganti Peran Aktif</span>
-                          </p>
-                          {auth.roles.map((role) => {
-                            const isCurrent = role === auth.activeRole;
-                            return (
-                              <button
-                                key={role}
-                                type="button"
-                                role="menuitemradio"
-                                aria-checked={isCurrent}
-                                disabled={Boolean(auth.switchingRole)}
-                                onClick={async () => {
-                                  if (!isCurrent) {
-                                    await onSwitchRole(role);
-                                  }
-                                  setAccountMenuOpen(false);
-                                }}
-                                className={`w-full flex items-center justify-between gap-2 min-h-[40px] px-2.5 rounded-lg text-xs font-semibold transition-colors ${
-                                  isCurrent
-                                    ? 'bg-[#F4F7FB] text-[#1D315F]'
-                                    : 'text-[#4B5563] hover:bg-[#F4F7FB] hover:text-[#1D315F]'
-                                } disabled:opacity-60`}
-                              >
-                                <span className="truncate">{getRoleLabel(role)}</span>
-                                {isCurrent && <Check className="w-3.5 h-3.5 text-[#006A63] shrink-0" aria-hidden="true" />}
-                              </button>
-                            );
-                          })}
-                        </div>
+                        <>
+                          <div className="px-3 py-2.5 bg-[#F8FAFC] space-y-1.5">
+                            <p className="px-1 text-xs font-bold text-[#1D315F] inline-flex items-center gap-1.5">
+                              <ArrowLeftRight className="w-3.5 h-3.5 text-[#0369A1]" aria-hidden="true" />
+                              <span>Beralih Peran</span>
+                            </p>
+                            <div role="group" aria-label="Pilih peran aktif" className="space-y-1">
+                              {auth.roles.map((role) => {
+                                const isCurrent = role === auth.activeRole;
+                                return (
+                                  <button
+                                    key={role}
+                                    type="button"
+                                    role="menuitemradio"
+                                    aria-checked={isCurrent}
+                                    disabled={Boolean(auth.switchingRole)}
+                                    onClick={async () => {
+                                      if (!isCurrent) {
+                                        await onSwitchRole(role);
+                                      }
+                                      setAccountMenuOpen(false);
+                                    }}
+                                    className={`w-full flex items-center justify-between gap-2 min-h-[38px] px-2.5 rounded-lg text-xs font-semibold transition-colors ${
+                                      isCurrent
+                                        ? 'bg-[#1D315F] text-white'
+                                        : 'text-[#1D315F] hover:bg-[#F0F9FF] hover:text-[#0369A1]'
+                                    } disabled:opacity-60`}
+                                  >
+                                    <span className="truncate">{getRoleLabel(role)}</span>
+                                    {isCurrent && <Check className="w-3.5 h-3.5 text-white shrink-0" aria-hidden="true" />}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                          <hr aria-hidden="true" className="border-[#E5E7EB]" />
+                        </>
                       )}
 
-                      <div className="px-2 pt-2 space-y-1">
+                      <div className="px-2 pt-1.5 space-y-1">
                         <button
                           type="button"
                           role="menuitem"
@@ -249,11 +329,14 @@ export default function KmsLayout({
                             setAccountMenuOpen(false);
                             onNavigate('dashboard');
                           }}
-                          className="w-full flex items-center gap-2 min-h-[40px] px-2.5 rounded-lg text-xs font-semibold text-[#1D315F] hover:bg-[#F4F7FB]"
+                          className="w-full flex items-center gap-2.5 min-h-[42px] px-2.5 rounded-lg text-sm font-semibold text-[#1D315F] hover:bg-[#F4F7FB] transition-colors"
                         >
-                          <LayoutDashboard className="w-3.5 h-3.5" aria-hidden="true" />
+                          <LayoutDashboard className="w-4 h-4 text-[#0369A1] shrink-0" aria-hidden="true" />
                           <span>Buka Dashboard LMS</span>
                         </button>
+
+                        <hr aria-hidden="true" className="my-1 border-[#E5E7EB]" />
+
                         <button
                           type="button"
                           role="menuitem"
@@ -261,9 +344,9 @@ export default function KmsLayout({
                             setAccountMenuOpen(false);
                             onLogout();
                           }}
-                          className="w-full flex items-center gap-2 min-h-[40px] px-2.5 rounded-lg text-xs font-semibold text-red-700 hover:bg-red-50"
+                          className="w-full flex items-center gap-2.5 min-h-[42px] px-2.5 rounded-lg text-sm font-semibold text-[#B91C1C] hover:bg-[#FEF2F2] transition-colors"
                         >
-                          <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                          <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>Keluar</span>
                         </button>
                       </div>
@@ -382,35 +465,7 @@ export default function KmsLayout({
         {children}
       </main>
 
-      <footer className="border-t border-[#E5E7EB] bg-[#F4F7FB] mt-14">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[#4B5563]">
-          <div>
-            <p className="font-bold text-[#1D315F]">Knowledge Management System (KMS) ASN CORPU</p>
-            <p className="text-xs mt-1">BKPSDM Kabupaten Buleleng. Terintegrasi dengan ekosistem pembelajaran LMS ASN CORPU.</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-4 text-xs font-semibold">
-            <a href="/kms" onClick={(e) => handleLinkClick(e, '/kms')} className="hover:text-[#1D315F]">
-              Beranda KMS
-            </a>
-            <a href="/kms/repository" onClick={(e) => handleLinkClick(e, '/kms/repository')} className="hover:text-[#1D315F]">
-              Repository
-            </a>
-            <a href="/kms/guidelines" onClick={(e) => handleLinkClick(e, '/kms/guidelines')} className="hover:text-[#1D315F]">
-              Panduan Konten
-            </a>
-            <a
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('portal');
-              }}
-              className="hover:text-[#1D315F]"
-            >
-              Portal Utama
-            </a>
-          </div>
-        </div>
-      </footer>
+      <KmsFooter auth={auth} currentSubPath={currentSubPath} onNavigate={onNavigate} />
     </div>
   );
 }

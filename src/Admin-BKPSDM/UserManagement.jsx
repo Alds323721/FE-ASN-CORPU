@@ -1231,6 +1231,7 @@ const UserManagement = ({ onNavigate, onLogout }) => {
                         value={formData.komunitas_id}
                         onChange={(komunitasId) => setFormData({ ...formData, komunitas_id: komunitasId })}
                         placeholder="Pilih atau cari komunitas..."
+                        theme={theme}
                         required
                       />
                       <p className="text-[11px] text-slate-400 mt-1 font-sk-modernist">Pilih komunitas yang dikelola oleh Admin Komunitas ini.</p>
@@ -1391,6 +1392,7 @@ const UserManagement = ({ onNavigate, onLogout }) => {
                         value={selectedUser.komunitas_id || ''}
                         onChange={(komunitasId) => setSelectedUser({ ...selectedUser, komunitas_id: komunitasId })}
                         placeholder="Pilih atau cari komunitas..."
+                        theme={theme}
                         required
                       />
                       <p className="text-[11px] text-slate-400 mt-1 font-sk-modernist">Pilih komunitas yang dikelola oleh Admin Komunitas ini.</p>

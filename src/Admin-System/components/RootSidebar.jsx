@@ -3,6 +3,7 @@ import {
   LayoutDashboard, 
   Activity, 
   Database, 
+  FileCheck2,
   HardDrive, 
   LogOut, 
   X,
@@ -30,6 +31,11 @@ const RootSidebar = ({ currentRoute = 'admin-system', onNavigate, onLogout, isOp
       icon: Database,
     },
     {
+      id: 'root-backup-sertifikat-tte',
+      label: 'Backup Sertifikat TTE',
+      icon: FileCheck2,
+    },
+    {
       id: 'root-e-file',
       label: 'Manajemen E-File',
       icon: HardDrive,
@@ -48,7 +54,7 @@ const RootSidebar = ({ currentRoute = 'admin-system', onNavigate, onLogout, isOp
         {/* Top Profile Bar (Identical to Admin BKPSDM) */}
         <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-2">
           <div className="flex-1 min-w-0">
-            <AdminBkpsdmProfile onNavigate={onNavigate} variant="sidebar" />
+            <AdminBkpsdmProfile onNavigate={onNavigate} variant="sidebar" theme="admin-system" />
           </div>
           <button 
             type="button"

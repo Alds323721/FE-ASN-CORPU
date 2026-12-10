@@ -32,7 +32,7 @@ const RootHeader = ({ currentRoute, onRefresh, isRefreshing, onNavigate, setIsOp
         )}
 
         {/* Profile Dropdown */}
-        <AdminBkpsdmProfile onNavigate={onNavigate} variant="header" />
+        <AdminBkpsdmProfile onNavigate={onNavigate} variant="header" theme="admin-system" />
       </div>
     </header>
   );

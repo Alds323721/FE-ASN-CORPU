@@ -74,6 +74,7 @@ vi.mock('../../pages/LandingPage/AuthModal', () => ({
 }));
 
 import NotificationBell from '../../components/NotificationBell';
+import KmsFooter from '../components/KmsFooter';
 import KmsRouter from '../KmsRouter';
 
 describe('Wave 5 KMS Notification Deep Links and Admin Guard', () => {
@@ -277,5 +278,108 @@ describe('Wave 5 KMS Notification Deep Links and Admin Guard', () => {
       expect(onNavigate).toHaveBeenCalledWith('/kms');
     });
     expect(onNavigate).not.toHaveBeenCalledWith('dashboard');
+  });
+
+  it('KmsLayout menampilkan tombol ikon profil bundar tanpa kapsul peran, bertema KMS, dan mendukung navigasi keyboard dropdown', async () => {
+    window.history.pushState({}, '', '/kms');
+    mockUseKmsAuth.mockReturnValue({
+      authenticated: true,
+      user: { pengguna_id: 'u-kom', nama_lengkap: 'Test_Admin Komunitas', nip: '198801012015011001', unit_kerja: 'BKPSDM' },
+      roles: ['peserta', 'admin_komunitas'],
+      activeRole: 'admin_komunitas',
+      loadingCapabilities: false,
+      switchingRole: false,
+      canSwitchRole: true,
+      switchRole: vi.fn().mockResolvedValue(true),
+      canContribute: true,
+      isReviewer: false,
+      isAdminBkpsdm: false,
+    });
+    mockFetchUnreadNotificationCount.mockResolvedValue(0);
+
+    render(<KmsRouter currentPath="/kms" onNavigate={vi.fn()} onLoginSuccess={vi.fn()} onLogout={vi.fn()} />);
+
+    const profileTrigger = screen.getByRole('button', { name: 'Menu profil Test_Admin Komunitas' });
+    expect(profileTrigger.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('menu')).toBeNull();
+
+    // ArrowDown membuka menu dropdown dan memfokuskan item pertama
+    fireEvent.keyDown(profileTrigger, { key: 'ArrowDown' });
+    const menu = await screen.findByRole('menu');
+    expect(menu).toBeTruthy();
+    expect(screen.getByText('NIP: 198801012015011001')).toBeTruthy();
+    expect(screen.queryByText(/Peran:/)).toBeNull();
+
+    // Escape menutup menu dan mengembalikan fokus ke tombol ikon profil
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('menu')).toBeNull();
+    expect(document.activeElement).toBe(profileTrigger);
+  });
+
+  it('KmsFooter menyesuaikan Tautan Cepat sesuai peran login (Admin BKPSDM, Admin Komunitas, dan Publik)', () => {
+    const onNavigate = vi.fn();
+
+    // 1. Admin BKPSDM
+    const { rerender } = render(
+      <KmsFooter
+        currentSubPath="/kms/admin"
+        onNavigate={onNavigate}
+        auth={{
+          authenticated: true,
+          canContribute: false,
+          isReviewer: false,
+          isAdminBkpsdm: true,
+        }}
+      />
+    );
+    const footerNavAdmin = screen.getByRole('navigation', { name: 'Tautan cepat KMS' });
+    expect(footerNavAdmin.textContent).toContain('Dashboard & Audit KMS');
+    expect(footerNavAdmin.textContent).toContain('Pengajuan & Publikasi');
+    expect(footerNavAdmin.textContent).toContain('Kategori & Reviewer SME');
+    expect(footerNavAdmin.textContent).toContain('Panduan & Pengaturan');
+    expect(footerNavAdmin.textContent).not.toContain('Kontribusi Saya');
+
+    fireEvent.click(screen.getByRole('link', { name: 'Pengajuan & Publikasi' }));
+    expect(onNavigate).toHaveBeenCalledWith('/kms/admin/submissions');
+
+    // 2. Admin Komunitas + Reviewer SME
+    rerender(
+      <KmsFooter
+        currentSubPath="/kms/my-contributions"
+        onNavigate={onNavigate}
+        auth={{
+          authenticated: true,
+          canContribute: true,
+          isReviewer: true,
+          isAdminBkpsdm: false,
+        }}
+      />
+    );
+    const footerNavKom = screen.getByRole('navigation', { name: 'Tautan cepat KMS' });
+    expect(footerNavKom.textContent).toContain('Kontribusi Saya');
+    expect(footerNavKom.textContent).toContain('Ajukan Pengetahuan');
+    expect(footerNavKom.textContent).toContain('Penugasan Review SME');
+    expect(footerNavKom.textContent).not.toContain('Dashboard & Audit KMS');
+
+    // 3. Publik / Guest
+    rerender(
+      <KmsFooter
+        currentSubPath="/kms"
+        onNavigate={onNavigate}
+        auth={{
+          authenticated: false,
+          canContribute: false,
+          isReviewer: false,
+          isAdminBkpsdm: false,
+        }}
+      />
+    );
+    const footerNavGuest = screen.getByRole('navigation', { name: 'Tautan cepat KMS' });
+    expect(footerNavGuest.textContent).toContain('Beranda KMS');
+    expect(footerNavGuest.textContent).toContain('Repository Pengetahuan');
+    expect(footerNavGuest.textContent).toContain('Panduan Konten');
+    expect(footerNavGuest.textContent).toContain('Portal Utama');
+    expect(footerNavGuest.textContent).not.toContain('Kontribusi Saya');
+    expect(footerNavGuest.textContent).not.toContain('Dashboard & Audit KMS');
   });
 });

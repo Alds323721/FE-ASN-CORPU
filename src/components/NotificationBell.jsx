@@ -19,7 +19,8 @@ import {
 } from '../services/pushNotificationService';
 import { isAuthenticated } from '../utils/auth';
 
-export default function NotificationBell({ onNavigate, isDark = false }) {
+export default function NotificationBell({ onNavigate, isDark = false, theme = 'default' }) {
+  const isKms = theme === 'kms';
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -443,10 +444,12 @@ export default function NotificationBell({ onNavigate, isDark = false }) {
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         aria-controls={isOpen ? dropdownId : undefined}
-        className={`relative min-h-11 min-w-11 inline-flex items-center justify-center p-2.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A63] focus-visible:ring-offset-2 cursor-pointer ${
+        className={`relative min-h-11 min-w-11 inline-flex items-center justify-center p-2.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 cursor-pointer ${
           isDark
-            ? 'text-slate-200 hover:text-teal-300 hover:bg-white/10 active:bg-white/15'
-            : 'text-gray-700 hover:text-[#006A63] hover:bg-gray-100 active:bg-gray-200'
+            ? 'text-slate-200 hover:text-teal-300 hover:bg-white/10 active:bg-white/15 focus-visible:ring-[#006A63]'
+            : isKms
+              ? 'text-[#1D315F] hover:text-[#0369A1] hover:bg-[#F4F7FB] active:bg-[#E2E8F0] focus-visible:ring-[#1D315F]'
+              : 'text-gray-700 hover:text-[#006A63] hover:bg-gray-100 active:bg-gray-200 focus-visible:ring-[#006A63]'
         }`}
         title="Notifikasi"
         aria-label={unreadCount > 0 ? `Notifikasi (${unreadCount} belum dibaca)` : 'Notifikasi'}
@@ -477,6 +480,7 @@ export default function NotificationBell({ onNavigate, isDark = false }) {
             ref={dropdownRef}
             id={dropdownId}
             isDark={isDark}
+            theme={theme}
             panelLayout={panelLayout}
             notifications={notifications}
             unreadCount={unreadCount}
