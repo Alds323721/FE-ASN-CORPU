@@ -210,13 +210,13 @@ export default function KmsMyContributionsPage({ onNavigate }) {
       }));
       setActionFeedback({
         type: 'success',
-        message: `Draft "${target.title}" berhasil dihapus.`,
+        message: `Pengetahuan "${target.title}" berhasil dihapus.`,
       });
     } catch (err) {
       setDeleteDialog({ open: false, item: null, deleting: false });
       setActionFeedback({
         type: 'error',
-        message: err?.response?.data?.message || 'Gagal menghapus draft.',
+        message: err?.response?.data?.message || 'Gagal menghapus pengetahuan.',
       });
     }
   };
@@ -591,33 +591,35 @@ export default function KmsMyContributionsPage({ onNavigate }) {
               return (
                 <article
                   key={item.knowledge_id}
-                  className={`kms-card-interactive rounded-2xl border ${cardBorderClass} bg-white p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5 hover:shadow-sm transition-all`}
+                  className={`kms-card-interactive rounded-2xl border ${cardBorderClass} bg-white overflow-hidden hover:border-[#CBD5E1] hover:shadow-sm transition-all`}
                 >
-                  <div className="space-y-2.5 min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <StatusBadge status={item.status} />
-                      <ContentTypeBadge contentType={item.content_type} />
-                      <VisibilityBadge visibility={item.visibility} />
-                      {showLetterStatus && (
-                        <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${
-                            statementLetter
-                              ? 'bg-[#ECFDF5] text-[#065F46] border-emerald-200'
-                              : 'bg-[#FEF3C7] text-[#92400E] border-amber-300'
-                          }`}
-                        >
-                          <FileCheck2 className="w-3 h-3" aria-hidden="true" />
-                          <span>{statementLetter ? 'Surat Pernyataan Terlampir' : 'Belum Ada Surat'}</span>
-                        </span>
-                      )}
-                      <span className="kms-mono text-xs font-semibold text-[#4B5563]">
-                        {item.document_code} | v{item.current_version}
+                  <div className="p-5 sm:p-6 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <StatusBadge status={item.status} />
+                        <ContentTypeBadge contentType={item.content_type} />
+                        <VisibilityBadge visibility={item.visibility} />
+                        {showLetterStatus && (
+                          <span
+                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold border ${
+                              statementLetter
+                                ? 'bg-[#ECFDF5] text-[#065F46] border-emerald-200'
+                                : 'bg-[#FEF3C7] text-[#92400E] border-amber-300'
+                            }`}
+                          >
+                            <FileCheck2 className="w-3 h-3" aria-hidden="true" />
+                            <span>{statementLetter ? 'Surat Pernyataan Terlampir' : 'Belum Ada Surat'}</span>
+                          </span>
+                        )}
+                      </div>
+                      <span className="kms-mono text-xs font-medium text-[#64748B]">
+                        {item.document_code} · v{item.current_version}
                       </span>
                     </div>
 
-                    <h2 className="text-lg font-extrabold text-[#1D315F] leading-snug">{item.title}</h2>
+                    <h2 className="text-base sm:text-lg font-bold text-[#1D315F] leading-snug">{item.title}</h2>
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#4B5563]">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#4B5563]">
                       <span>
                         Kategori: <strong className="text-[#1D315F]">{item.category?.name || '-'}</strong>
                       </span>
@@ -651,78 +653,90 @@ export default function KmsMyContributionsPage({ onNavigate }) {
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    {(item.status === 'draft' || item.status === 'revision_requested') && (
+                  <div className="px-5 sm:px-6 py-3 bg-[#F8FAFC] border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-1">
                       <button
                         type="button"
-                        onClick={() => onNavigate(`/kms/contributions/${item.knowledge_id}/edit`)}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg bg-[#006A63] text-white text-xs font-semibold hover:bg-[#00554F] transition-colors"
+                        onClick={() => openHistory(item)}
+                        className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-semibold text-[#475569] hover:bg-white hover:text-[#1D315F] transition-colors"
                       >
-                        <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{item.status === 'revision_requested' ? 'Perbaiki Revisi' : 'Edit Draft'}</span>
+                        <History className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Riwayat</span>
                       </button>
-                    )}
 
-                    {statementLetter && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setStatementPreview({
-                            open: true,
-                            attachment: statementLetter,
-                            knowledgeTitle: item.title,
-                          })
-                        }
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#1D315F] bg-white text-[#1D315F] text-xs font-semibold hover:bg-[#F4F7FB] transition-colors"
-                      >
-                        <FileCheck2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Pratinjau Surat</span>
-                      </button>
-                    )}
+                      {statementLetter && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setStatementPreview({
+                              open: true,
+                              attachment: statementLetter,
+                              knowledgeTitle: item.title,
+                            })
+                          }
+                          className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-semibold text-[#475569] hover:bg-white hover:text-[#1D315F] transition-colors"
+                        >
+                          <FileCheck2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Pratinjau Surat</span>
+                        </button>
+                      )}
 
-                    {item.status === 'draft' && (
+                      {item.status === 'rejected' && (
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => handleReopenRejected(item)}
+                          className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-semibold text-[#1D315F] hover:bg-white disabled:opacity-60 transition-colors"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{isBusy ? 'Membuka...' : 'Buka Ulang sebagai Draft'}</span>
+                        </button>
+                      )}
+
+                      <span className="hidden sm:inline-block h-4 w-px bg-[#E2E8F0] mx-1" aria-hidden="true" />
+
                       <button
                         type="button"
                         disabled={isBusy}
                         onClick={() => setDeleteDialog({ open: true, item, deleting: false })}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-red-200 bg-white text-[#B91C1C] text-xs font-semibold hover:bg-[#FEF2F2] disabled:opacity-60 transition-colors"
+                        className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-semibold text-[#B91C1C] hover:bg-[#FEF2F2] disabled:opacity-60 transition-colors"
                       >
                         <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Hapus</span>
                       </button>
-                    )}
+                    </div>
 
-                    {item.status === 'rejected' && (
+                    <div className="flex flex-wrap items-center gap-2 ml-auto">
                       <button
                         type="button"
-                        disabled={isBusy}
-                        onClick={() => handleReopenRejected(item)}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg border border-[#1D315F] bg-white text-[#1D315F] text-xs font-semibold hover:bg-[#F4F7FB] disabled:opacity-60 transition-colors"
+                        onClick={() => onNavigate(`/kms/contributions/${item.knowledge_id}/edit`)}
+                        className={
+                          item.status === 'published'
+                            ? 'inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-lg border border-[#CBD5E1] bg-white text-[#1D315F] text-xs font-semibold hover:border-[#1D315F] transition-colors'
+                            : 'inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-lg bg-[#006A63] text-white text-xs font-semibold hover:bg-[#00554F] transition-colors'
+                        }
                       >
-                        <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{isBusy ? 'Membuka...' : 'Buka Ulang sebagai Draft'}</span>
+                        <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>
+                          {item.status === 'revision_requested'
+                            ? 'Perbaiki Revisi'
+                            : item.status === 'draft'
+                              ? 'Edit Draft'
+                              : 'Edit'}
+                        </span>
                       </button>
-                    )}
 
-                    {item.status === 'published' && (
-                      <button
-                        type="button"
-                        onClick={() => onNavigate(`/kms/knowledge/${encodeURIComponent(item.slug)}`)}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg bg-[#1D315F] text-white text-xs font-semibold hover:bg-[#152549] transition-colors"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Lihat di Repository</span>
-                      </button>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => openHistory(item)}
-                      className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] text-[#1D315F] text-xs font-semibold hover:border-[#1D315F] transition-colors"
-                    >
-                      <History className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Riwayat</span>
-                    </button>
+                      {item.status === 'published' && (
+                        <button
+                          type="button"
+                          onClick={() => onNavigate(`/kms/knowledge/${encodeURIComponent(item.slug)}`)}
+                          className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-lg bg-[#1D315F] text-white text-xs font-semibold hover:bg-[#152549] transition-colors"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Lihat di Repository</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </article>
               );
@@ -759,12 +773,16 @@ export default function KmsMyContributionsPage({ onNavigate }) {
         )}
       </div>
 
-      {/* Native Confirm Delete Draft Dialog */}
+      {/* Native Confirm Delete Knowledge Dialog */}
       <KmsAdminDialog
         open={deleteDialog.open}
         onClose={() => setDeleteDialog({ open: false, item: null, deleting: false })}
-        title="Hapus Draft Pengetahuan"
-        description="Draft beserta lampiran PDF dan Surat Pernyataan yang terkait akan dihapus secara permanen."
+        title={deleteDialog.item?.status === 'draft' ? 'Hapus Draft Pengetahuan' : 'Hapus Pengetahuan'}
+        description={
+          deleteDialog.item?.status === 'draft'
+            ? 'Draft beserta lampiran PDF dan Surat Pernyataan yang terkait akan dihapus secara permanen.'
+            : 'Pengetahuan ini beserta lampiran PDF dan Surat Pernyataan terkait akan dihapus dari daftar pengajuan dan katalog KMS.'
+        }
         footer={
           <>
             <button
@@ -781,7 +799,11 @@ export default function KmsMyContributionsPage({ onNavigate }) {
               onClick={handleConfirmDeleteDraft}
               className="min-h-[44px] px-4 rounded-lg bg-[#B91C1C] text-white text-sm font-semibold hover:bg-red-800 disabled:opacity-60"
             >
-              {deleteDialog.deleting ? 'Menghapus...' : 'Ya, Hapus Draft'}
+              {deleteDialog.deleting
+                ? 'Menghapus...'
+                : deleteDialog.item?.status === 'draft'
+                  ? 'Ya, Hapus Draft'
+                  : 'Ya, Hapus Pengetahuan'}
             </button>
           </>
         }

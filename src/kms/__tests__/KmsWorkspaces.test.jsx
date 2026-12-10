@@ -6,8 +6,12 @@ const {
   mockGetCategories,
   mockGetGuidelines,
   mockCreateDraft,
+  mockGetContributionDetail,
+  mockUpdateContribution,
   mockSubmitContribution,
+  mockResubmitContribution,
   mockGetMyContributions,
+  mockDeleteDraft,
   mockGetReviewerAssignmentDetail,
   mockEvaluateReview,
   mockGetAdminSubmissions,
@@ -19,8 +23,12 @@ const {
   mockGetCategories: vi.fn(),
   mockGetGuidelines: vi.fn(),
   mockCreateDraft: vi.fn(),
+  mockGetContributionDetail: vi.fn(),
+  mockUpdateContribution: vi.fn(),
   mockSubmitContribution: vi.fn(),
+  mockResubmitContribution: vi.fn(),
   mockGetMyContributions: vi.fn(),
+  mockDeleteDraft: vi.fn(),
   mockGetReviewerAssignmentDetail: vi.fn(),
   mockEvaluateReview: vi.fn(),
   mockGetAdminSubmissions: vi.fn(),
@@ -35,8 +43,12 @@ vi.mock('../services/kmsApi', () => ({
     getCategories: mockGetCategories,
     getGuidelines: mockGetGuidelines,
     createDraft: mockCreateDraft,
+    getContributionDetail: mockGetContributionDetail,
+    updateContribution: mockUpdateContribution,
     submitContribution: mockSubmitContribution,
+    resubmitContribution: mockResubmitContribution,
     getMyContributions: mockGetMyContributions,
+    deleteDraft: mockDeleteDraft,
     getReviewerAssignmentDetail: mockGetReviewerAssignmentDetail,
     evaluateReview: mockEvaluateReview,
     getAdminSubmissions: mockGetAdminSubmissions,
@@ -175,6 +187,74 @@ describe('Wave 4 KMS Contributor, Reviewer, and Admin Workspaces', () => {
 
     createObjectUrlSpy.mockRestore();
     revokeObjectUrlSpy.mockRestore();
+  });
+
+  it('KmsContributePage mewajibkan pengajuan ulang ke Admin BKPSDM saat mengubah pengetahuan berstatus published', async () => {
+    mockGetCategories.mockResolvedValueOnce({
+      data: { data: [{ category_id: 1, name: 'Tata Kelola SPBE' }] },
+    });
+    mockGetGuidelines.mockResolvedValueOnce({
+      data: { data: { technical_standards: { pdf_max_size_kb: 10240 } } },
+    });
+    mockGetContributionDetail.mockResolvedValueOnce({
+      data: {
+        data: {
+          knowledge_id: 'k-pub',
+          title: 'SOP Layanan Publik Digital',
+          summary: 'Ringkasan standar operasional pelayanan publik berbasis elektronik.',
+          category_id: 1,
+          content_type: 'article',
+          visibility: 'public',
+          content_body: '<p>Isi lengkap SOP pelayanan publik digital.</p>',
+          status: 'published',
+          current_version: 1,
+          tags: [],
+          attachments: [],
+          statement_letter: {
+            attachment_id: 'att-stmt-pub',
+            original_name: 'surat-pernyataan.pdf',
+            file_size_bytes: 2048,
+            revision_number: 1,
+          },
+          submissions: [{ submission_cycle: 1, status: 'approved' }],
+        },
+      },
+    });
+    mockUpdateContribution.mockResolvedValueOnce({
+      data: {
+        requires_resubmission: true,
+        data: { knowledge_id: 'k-pub', status: 'draft' },
+      },
+    });
+    mockResubmitContribution.mockResolvedValueOnce({
+      data: { data: { status: 'resubmitted' } },
+    });
+
+    const onNavigate = vi.fn();
+    render(<KmsContributePage knowledgeId="k-pub" auth={mockContributorAuth} onNavigate={onNavigate} />);
+
+    expect(
+      await screen.findByText(/Menyimpan perubahan akan mengembalikan statusnya ke/i)
+    ).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText(/Judul Pengetahuan/), {
+      target: { value: 'SOP Layanan Publik Digital Edisi Revisi' },
+    });
+    fireEvent.change(screen.getByLabelText(/Ringkasan Perbaikan \/ Perubahan/), {
+      target: { value: 'Menyesuaikan alur verifikasi terbaru sesuai regulasi.' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Simpan & Ajukan Ulang ke Admin BKPSDM' }));
+
+    await waitFor(() => {
+      expect(mockUpdateContribution).toHaveBeenCalledTimes(1);
+      expect(mockResubmitContribution).toHaveBeenCalledWith(
+        'k-pub',
+        'Menyesuaikan alur verifikasi terbaru sesuai regulasi.',
+        ''
+      );
+      expect(onNavigate).toHaveBeenCalledWith('/kms/my-contributions');
+    });
   });
 
   it('KmsMyContributionsPage menampilkan daftar pengajuan dan catatan revisi', async () => {
@@ -386,5 +466,45 @@ describe('Wave 4 KMS Contributor, Reviewer, and Admin Workspaces', () => {
       expect(sentFd.get('thumbnail')).toBe(validThumb);
       expect(onNavigate).toHaveBeenCalledWith('/kms/contributions/k-thumb/edit');
     });
+  });
+
+  it('KmsMyContributionsPage menampilkan tombol Edit dan Hapus untuk pengetahuan berstatus submitted', async () => {
+    mockGetMyContributions.mockResolvedValueOnce({
+      data: {
+        data: [
+          {
+            knowledge_id: 'k-sub-1',
+            document_code: 'KMS-2026-SUB1',
+            title: 'Materi Sudah Diajukan',
+            status: 'submitted',
+            content_type: 'article',
+            visibility: 'public',
+            current_version: 1,
+            updated_at: '2026-12-10T08:00:00Z',
+            category: { name: 'Tata Kelola SPBE' },
+            submissions: [{ submission_cycle: 1 }],
+          },
+        ],
+        meta: { current_page: 1, last_page: 1, total: 1, from: 1, to: 1 },
+      },
+    });
+    mockDeleteDraft.mockResolvedValueOnce({ data: { message: 'Pengetahuan berhasil dihapus.' } });
+
+    const onNavigate = vi.fn();
+    render(<KmsMyContributionsPage onNavigate={onNavigate} />);
+
+    expect(await screen.findByText('Materi Sudah Diajukan')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    expect(onNavigate).toHaveBeenCalledWith('/kms/contributions/k-sub-1/edit');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Hapus' }));
+    expect(await screen.findByText('Hapus Pengetahuan')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Ya, Hapus Pengetahuan' }));
+
+    await waitFor(() => {
+      expect(mockDeleteDraft).toHaveBeenCalledWith('k-sub-1');
+    });
+    expect(screen.queryByText('Materi Sudah Diajukan')).toBeNull();
   });
 });

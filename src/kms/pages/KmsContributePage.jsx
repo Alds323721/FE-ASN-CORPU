@@ -58,6 +58,7 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
   const [statementPreviewOpen, setStatementPreviewOpen] = useState(false);
   const statementInputRef = useRef(null);
   const [existingStatus, setExistingStatus] = useState('draft');
+  const [hasPriorSubmissions, setHasPriorSubmissions] = useState(false);
   const [currentVersion, setCurrentVersion] = useState(1);
   const [revisionNoteBanner, setRevisionNoteBanner] = useState('');
 
@@ -88,6 +89,7 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
           setLoadError('Data pengetahuan tidak ditemukan.');
         } else {
           setExistingStatus(item.status);
+          setHasPriorSubmissions((item.submissions || []).length > 0);
           setCurrentVersion(item.current_version || 1);
           setExistingAttachments(item.attachments || []);
           setExistingThumbnailUrl(item.thumbnail_url || '');
@@ -266,6 +268,12 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
       if (isEdit) {
         const res = await kmsApi.updateContribution(knowledgeId, fd);
         const updated = res?.data?.data;
+        if (updated?.status) {
+          setExistingStatus(updated.status);
+        }
+        if (res?.data?.requires_resubmission) {
+          setHasPriorSubmissions(true);
+        }
         setExistingAttachments(updated?.attachments || []);
         setExistingThumbnailUrl(updated?.thumbnail_url || '');
         setThumbnailFile(null);
@@ -275,7 +283,7 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
         setPdfFile(null);
         setStatementFile(null);
         setStatementError('');
-        setFeedback({ type: 'success', message: 'Perubahan draft berhasil disimpan.' });
+        setFeedback({ type: 'success', message: res?.data?.message || 'Perubahan draft berhasil disimpan.' });
       } else {
         const res = await kmsApi.createDraft(fd);
         const created = res?.data?.data;
@@ -313,8 +321,12 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
       const fd = buildFormData();
       if (isEdit) {
         const updateRes = await kmsApi.updateContribution(targetId, fd);
-        if (updateRes?.data?.data?.statement_letter) {
-          setExistingStatementLetter(updateRes.data.data.statement_letter);
+        const updated = updateRes?.data?.data;
+        if (updated?.status) {
+          setExistingStatus(updated.status);
+        }
+        if (updated?.statement_letter) {
+          setExistingStatementLetter(updated.statement_letter);
         }
       } else {
         const createRes = await kmsApi.createDraft(fd);
@@ -324,7 +336,7 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
         }
       }
 
-      if (existingStatus === 'revision_requested') {
+      if (requiresResubmission) {
         await kmsApi.resubmitContribution(targetId, form.revision_summary, form.contributor_notes);
       } else {
         await kmsApi.submitContribution(targetId, form.contributor_notes);
@@ -377,7 +389,10 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
     );
   }
 
-  const isEditable = !isEdit || existingStatus === 'draft' || existingStatus === 'revision_requested';
+  const isEditable = true;
+  const isAlreadySubmitted = isEdit && !['draft', 'revision_requested'].includes(existingStatus);
+  const requiresResubmission =
+    existingStatus === 'revision_requested' || isAlreadySubmitted || (existingStatus === 'draft' && hasPriorSubmissions);
   const pdfMaxMb = (Number(standards.pdf_max_size_kb || 10240) / 1024).toFixed(1).replace(/\.0$/, '');
 
   return (
@@ -417,9 +432,15 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
         </div>
       )}
 
-      {!isEditable && (
-        <div className="rounded-xl border border-[#E5E7EB] bg-[#F4F7FB] p-4 text-sm text-[#4B5563]">
-          Pengetahuan ini berstatus <strong>{existingStatus}</strong> dan sedang dalam proses verifikasi, sehingga tidak dapat diubah hingga peninjauan selesai.
+      {isAlreadySubmitted && (
+        <div role="status" className="rounded-xl border border-amber-300 bg-[#FEF3C7] p-4 text-sm text-[#92400E]">
+          Pengetahuan ini berstatus <strong>{existingStatus}</strong>. Menyimpan perubahan akan mengembalikan statusnya ke <strong>Draft</strong> sehingga harus diajukan ulang dan divalidasi kembali oleh Admin BKPSDM sebelum tayang.
+        </div>
+      )}
+
+      {!isAlreadySubmitted && existingStatus === 'draft' && hasPriorSubmissions && (
+        <div role="status" className="rounded-xl border border-amber-300 bg-[#FEF3C7] p-4 text-sm text-[#92400E]">
+          Perubahan pada pengetahuan ini sedang berstatus <strong>Draft</strong>. Klik <strong>Ajukan Ulang ke Admin BKPSDM</strong> agar perubahan divalidasi kembali oleh Admin BKPSDM.
         </div>
       )}
 
@@ -901,10 +922,10 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
               </p>
             </div>
 
-            {existingStatus === 'revision_requested' && (
+            {requiresResubmission && (
               <div>
                 <label htmlFor="kms-rev-summary" className="block text-xs font-bold text-[#1D315F] mb-1.5">
-                  Ringkasan Perbaikan Revisi *
+                  Ringkasan Perbaikan / Perubahan *
                 </label>
                 <textarea
                   id="kms-rev-summary"
@@ -913,7 +934,7 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
                   minLength={10}
                   value={form.revision_summary}
                   onChange={(e) => setForm((p) => ({ ...p, revision_summary: e.target.value }))}
-                  placeholder="Jelaskan bagian yang telah diperbaiki (minimal 10 karakter)."
+                  placeholder="Jelaskan bagian yang telah diperbaiki atau diubah (minimal 10 karakter)."
                   className="w-full p-3 rounded-lg border border-[#E5E7EB] bg-white text-xs text-[#111827]"
                 />
               </div>
@@ -942,7 +963,13 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
                   className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-lg border border-[#1D315F] bg-white text-sm font-semibold text-[#1D315F] hover:bg-[#F4F7FB] disabled:opacity-60"
                 >
                   <Save className="w-4 h-4" aria-hidden="true" />
-                  <span>{saving ? 'Menyimpan...' : 'Simpan Draft'}</span>
+                  <span>
+                    {saving
+                      ? 'Menyimpan...'
+                      : isAlreadySubmitted
+                        ? 'Simpan sebagai Draft'
+                        : 'Simpan Draft'}
+                  </span>
                 </button>
                 <button
                   type="submit"
@@ -955,7 +982,11 @@ export default function KmsContributePage({ knowledgeId = null, auth, onNavigate
                       ? 'Mengirim...'
                       : existingStatus === 'revision_requested'
                         ? 'Kirim Ulang Revisi'
-                        : 'Submit ke Admin BKPSDM'}
+                        : isAlreadySubmitted
+                          ? 'Simpan & Ajukan Ulang ke Admin BKPSDM'
+                          : existingStatus === 'draft' && hasPriorSubmissions
+                            ? 'Ajukan Ulang ke Admin BKPSDM'
+                            : 'Submit ke Admin BKPSDM'}
                   </span>
                 </button>
               </div>
