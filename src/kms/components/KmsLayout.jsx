@@ -171,9 +171,9 @@ export default function KmsLayout({
               className="inline-flex items-center gap-2 min-h-[44px] text-[#1D315F] font-bold tracking-tight whitespace-nowrap shrink-0"
             >
               <span className="inline-flex items-center gap-1.5 shrink-0">
-                <img src={asnCorpuLogo} alt="ASN CORPU" className="h-8 w-auto object-contain" />
-                <img src={pemkabLogo} alt="Pemkab Buleleng" className="h-8 w-auto object-contain" />
-                <img src={lanRiLogo} alt="LAN RI" className="h-7 w-auto object-contain" />
+                <img src={lanRiLogo} alt="Logo LAN RI" width={28} height={28} className="h-7 w-auto object-contain" />
+                <img src={pemkabLogo} alt="Logo Pemkab Buleleng" width={32} height={32} className="h-8 w-auto object-contain" />
+                <img src={asnCorpuLogo} alt="Logo Buleleng ASN Corpu" width={32} height={32} className="h-8 w-auto object-contain" />
               </span>
               <span className="hidden sm:flex flex-col leading-none">
                 <span className="text-sm sm:text-base font-extrabold text-[#1D315F]">KMS ASN CORPU</span>

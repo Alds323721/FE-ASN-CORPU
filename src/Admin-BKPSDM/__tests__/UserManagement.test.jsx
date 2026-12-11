@@ -318,4 +318,336 @@ describe('UserManagement role filter buttons', () => {
       );
     });
   });
+
+  it('syncs nama_lengkap without gelar along with jabatan, rumpun_jabatan, and unit_kerja from SIMPEG and submits on Update', async () => {
+    const testUser = {
+      ...sampleUsers[0],
+      komunitas_id: 'k-1',
+    };
+
+    mockApiGet.mockImplementation((url) => {
+      if (url === '/admin-bkpsdm/komunitas') {
+        return Promise.resolve({ data: { data: [{ komunitas_id: 'k-1', nama_komunitas: 'Komunitas TI' }] } });
+      }
+      if (url === '/admin-bkpsdm/simpeg/pegawai/199001012020011001') {
+        return Promise.resolve({
+          data: {
+            success: true,
+            source: 'simpeg',
+            data: {
+              nip: '199001012020011001',
+              nama_lengkap: 'Dr. I Gede Budi Santoso, S.Kom., M.TI.',
+              jabatan: 'Pranata Komputer Ahli Pertama',
+              rumpun_jabatan: 'JA',
+              unit_kerja: 'Badan Kepegawaian dan Pengembangan Sumber Daya Manusia',
+            },
+          },
+        });
+      }
+      return Promise.resolve(buildUsersResponse([testUser]));
+    });
+
+    mockApiPut.mockResolvedValue({
+      data: {
+        message: 'Pengguna berhasil diperbarui',
+        data: { ...testUser, nama_lengkap: 'I Gede Budi Santoso' },
+      },
+    });
+
+    render(<UserManagement onNavigate={vi.fn()} onLogout={vi.fn()} />);
+
+    expect(await screen.findByText('Budi Komunitas')).toBeTruthy();
+
+    fireEvent.click(screen.getByTitle('Edit Pengguna'));
+    expect(await screen.findByRole('dialog')).toBeTruthy();
+
+    const syncBtn = screen.getByRole('button', { name: 'Sinkronisasi SIMPEG' });
+    expect(syncBtn.disabled).toBe(false);
+
+    fireEvent.click(syncBtn);
+
+    await waitFor(() => {
+      expect(mockApiGet).toHaveBeenCalledWith('/admin-bkpsdm/simpeg/pegawai/199001012020011001');
+    });
+
+    const jabatanInput = screen.getByLabelText('Jabatan');
+    const rumpunSelect = screen.getByLabelText('Rumpun Jabatan');
+    const unitKerjaInput = screen.getByLabelText('Unit Kerja');
+
+    await waitFor(() => {
+      expect(screen.getByText('I Gede Budi Santoso')).toBeTruthy();
+      expect(jabatanInput.value).toBe('Pranata Komputer Ahli Pertama');
+      expect(rumpunSelect.value).toBe('JA');
+      expect(unitKerjaInput.value).toBe('Badan Kepegawaian dan Pengembangan Sumber Daya Manusia');
+    });
+
+    expect(mockToastFire).toHaveBeenCalledWith(
+      expect.objectContaining({
+        icon: 'success',
+      })
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Update' }));
+
+    await waitFor(() => {
+      expect(mockApiPut).toHaveBeenCalledWith(
+        '/admin-bkpsdm/pengguna/u-1',
+        expect.objectContaining({
+          nama_lengkap: 'I Gede Budi Santoso',
+          jabatan: 'Pranata Komputer Ahli Pertama',
+          rumpun_jabatan: 'JA',
+          unit_kerja: 'Badan Kepegawaian dan Pengembangan Sumber Daya Manusia',
+        })
+      );
+    });
+  });
+
+  it('disables Sinkronisasi SIMPEG button when NIP is not 18 digits', async () => {
+    const nonStandardNipUser = {
+      ...sampleUsers[0],
+      pengguna_id: 'u-non18',
+      nip: '12345',
+      nama_lengkap: 'Non Standar NIP',
+    };
+
+    mockApiGet.mockImplementation((url) => {
+      if (url === '/admin-bkpsdm/komunitas') {
+        return Promise.resolve({ data: { data: [] } });
+      }
+      return Promise.resolve(buildUsersResponse([nonStandardNipUser]));
+    });
+
+    render(<UserManagement onNavigate={vi.fn()} onLogout={vi.fn()} />);
+    expect(await screen.findByText('Non Standar NIP')).toBeTruthy();
+
+    fireEvent.click(screen.getByTitle('Edit Pengguna'));
+    expect(await screen.findByRole('dialog')).toBeTruthy();
+
+    const syncBtn = screen.getByRole('button', { name: 'Sinkronisasi SIMPEG' });
+    expect(syncBtn.disabled).toBe(true);
+    expect(screen.getByText('Sinkronisasi SIMPEG memerlukan NIP 18 digit angka.')).toBeTruthy();
+  });
+
+  it('preserves existing form values and shows error toast when SIMPEG sync fails', async () => {
+    const testUser = {
+      ...sampleUsers[0],
+      komunitas_id: 'k-1',
+    };
+
+    mockApiGet.mockImplementation((url) => {
+      if (url === '/admin-bkpsdm/komunitas') {
+        return Promise.resolve({ data: { data: [{ komunitas_id: 'k-1', nama_komunitas: 'Komunitas TI' }] } });
+      }
+      if (url === '/admin-bkpsdm/simpeg/pegawai/199001012020011001') {
+        return Promise.reject({
+          response: {
+            status: 502,
+            data: { message: 'Server SIMPEG tidak dapat dijangkau atau koneksi timeout.' },
+          },
+        });
+      }
+      return Promise.resolve(buildUsersResponse([testUser]));
+    });
+
+    render(<UserManagement onNavigate={vi.fn()} onLogout={vi.fn()} />);
+    expect(await screen.findByText('Budi Komunitas')).toBeTruthy();
+
+    fireEvent.click(screen.getByTitle('Edit Pengguna'));
+    expect(await screen.findByRole('dialog')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Sinkronisasi SIMPEG' }));
+
+    await waitFor(() => {
+      expect(mockToastFire).toHaveBeenCalledWith(
+        expect.objectContaining({
+          icon: 'error',
+          title: 'Server SIMPEG tidak dapat dijangkau atau koneksi timeout.',
+        })
+      );
+    });
+
+    expect(screen.getByLabelText('Jabatan').value).toBe('Analis SDM');
+    expect(screen.getByLabelText('Rumpun Jabatan').value).toBe('JF');
+    expect(screen.getByLabelText('Unit Kerja').value).toBe('BKPSDM');
+  });
+
+  it('disables non-NIP fields in Add modal until SIMPEG check succeeds, strips gelar from nama, and submits clean data', async () => {
+    mockApiGet.mockImplementation((url, config) => {
+      if (url === '/admin-bkpsdm/komunitas') {
+        return Promise.resolve({ data: { data: [] } });
+      }
+      if (url === '/admin-bkpsdm/simpeg/pegawai/199508112025061001' && config?.params?.include_name === 1) {
+        return Promise.resolve({
+          data: {
+            success: true,
+            source: 'simpeg',
+            data: {
+              nip: '199508112025061001',
+              nama_lengkap: 'Dr. I Gede Pratama, S.Kom., M.TI.',
+              jabatan: 'Pranata Komputer Ahli Pertama',
+              rumpun_jabatan: 'JF',
+              unit_kerja: 'Badan Kepegawaian dan Pengembangan Sumber Daya Manusia',
+            },
+          },
+        });
+      }
+      return Promise.resolve(buildUsersResponse());
+    });
+
+    mockApiPost.mockResolvedValue({
+      data: {
+        message: 'Pengguna berhasil ditambahkan.',
+        data: { pengguna_id: 'u-new' },
+      },
+    });
+
+    render(<UserManagement onNavigate={vi.fn()} onLogout={vi.fn()} />);
+    expect(await screen.findByText('Budi Komunitas')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Tambah Pengguna Baru' }));
+    expect(await screen.findByRole('dialog')).toBeTruthy();
+
+    const nipInput = screen.getByLabelText('NIP');
+    const namaInput = screen.getByLabelText('Nama Lengkap');
+    const emailInput = screen.getByLabelText('Email');
+    const jabatanInput = screen.getByLabelText('Jabatan');
+    const rumpunSelect = screen.getByLabelText('Rumpun Jabatan');
+    const unitKerjaInput = screen.getByLabelText('Unit Kerja');
+    const checkBtn = screen.getByRole('button', { name: 'Cek Data SIMPEG' });
+    const saveBtn = screen.getByRole('button', { name: 'Simpan' });
+
+    // Sebelum cek SIMPEG, semua field selain NIP dan tombol Simpan harus disabled
+    expect(nipInput.disabled).toBe(false);
+    expect(checkBtn.disabled).toBe(true);
+    expect(namaInput.disabled).toBe(true);
+    expect(emailInput.disabled).toBe(true);
+    expect(jabatanInput.disabled).toBe(true);
+    expect(rumpunSelect.disabled).toBe(true);
+    expect(unitKerjaInput.disabled).toBe(true);
+    expect(saveBtn.disabled).toBe(true);
+
+    // Masukkan NIP 18 digit -> tombol Cek Data SIMPEG aktif
+    fireEvent.change(nipInput, { target: { value: '199508112025061001' } });
+    expect(checkBtn.disabled).toBe(false);
+
+    fireEvent.click(checkBtn);
+
+    await waitFor(() => {
+      expect(mockApiGet).toHaveBeenCalledWith(
+        '/admin-bkpsdm/simpeg/pegawai/199508112025061001',
+        { params: { include_name: 1 } }
+      );
+    });
+
+    // Kolom dari SIMPEG terisi otomatis (nama tanpa gelar) dan tetap terkunci, sedangkan email & Simpan aktif
+    await waitFor(() => {
+      expect(namaInput.value).toBe('I Gede Pratama');
+      expect(jabatanInput.value).toBe('Pranata Komputer Ahli Pertama');
+      expect(rumpunSelect.value).toBe('JF');
+      expect(unitKerjaInput.value).toBe('Badan Kepegawaian dan Pengembangan Sumber Daya Manusia');
+      expect(emailInput.disabled).toBe(false);
+      expect(saveBtn.disabled).toBe(false);
+    });
+
+    expect(namaInput.disabled).toBe(true);
+    expect(jabatanInput.disabled).toBe(true);
+    expect(rumpunSelect.disabled).toBe(true);
+    expect(unitKerjaInput.disabled).toBe(true);
+
+    fireEvent.change(emailInput, { target: { value: 'gede.pratama@bulelengkab.go.id' } });
+    fireEvent.click(saveBtn);
+
+    await waitFor(() => {
+      expect(mockApiPost).toHaveBeenCalledWith(
+        '/admin-bkpsdm/pengguna',
+        expect.objectContaining({
+          nip: '199508112025061001',
+          nama_lengkap: 'I Gede Pratama',
+          email: 'gede.pratama@bulelengkab.go.id',
+          jabatan: 'Pranata Komputer Ahli Pertama',
+          rumpun_jabatan: 'JF',
+          unit_kerja: 'Badan Kepegawaian dan Pengembangan Sumber Daya Manusia',
+        })
+      );
+    });
+  });
+
+  it('re-locks fields and clears auto-filled SIMPEG values if NIP is edited after verification', async () => {
+    mockApiGet.mockImplementation((url, config) => {
+      if (url === '/admin-bkpsdm/komunitas') {
+        return Promise.resolve({ data: { data: [] } });
+      }
+      if (url === '/admin-bkpsdm/simpeg/pegawai/199508112025061001' && config?.params?.include_name === 1) {
+        return Promise.resolve({
+          data: {
+            success: true,
+            data: {
+              nip: '199508112025061001',
+              nama_lengkap: 'Putu Eka, S.E.',
+              jabatan: 'Analis SDM',
+              rumpun_jabatan: 'JA',
+              unit_kerja: 'BKPSDM',
+            },
+          },
+        });
+      }
+      return Promise.resolve(buildUsersResponse());
+    });
+
+    render(<UserManagement onNavigate={vi.fn()} onLogout={vi.fn()} />);
+    expect(await screen.findByText('Budi Komunitas')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Tambah Pengguna Baru' }));
+    const nipInput = await screen.findByLabelText('NIP');
+
+    fireEvent.change(nipInput, { target: { value: '199508112025061001' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Cek Data SIMPEG' }));
+
+    await waitFor(() => {
+      expect(screen.getByLabelText('Nama Lengkap').value).toBe('Putu Eka');
+      expect(screen.getByLabelText('Email').disabled).toBe(false);
+    });
+
+    // Ubah NIP -> reset data terisi otomatis dan kunci kembali form
+    fireEvent.change(nipInput, { target: { value: '199508112025061009' } });
+
+    expect(screen.getByLabelText('Nama Lengkap').value).toBe('');
+    expect(screen.getByLabelText('Jabatan').value).toBe('');
+    expect(screen.getByLabelText('Unit Kerja').value).toBe('');
+    expect(screen.getByLabelText('Email').disabled).toBe(true);
+    expect(screen.getByRole('button', { name: 'Simpan' }).disabled).toBe(true);
+  });
+
+  it('keeps Add modal fields disabled and shows error banner when SIMPEG NIP check fails', async () => {
+    mockApiGet.mockImplementation((url) => {
+      if (url === '/admin-bkpsdm/komunitas') {
+        return Promise.resolve({ data: { data: [] } });
+      }
+      if (url === '/admin-bkpsdm/simpeg/pegawai/199508112025061999') {
+        return Promise.reject({
+          response: {
+            status: 404,
+            data: { message: 'Data NIP tidak ditemukan di SIMPEG.' },
+          },
+        });
+      }
+      return Promise.resolve(buildUsersResponse());
+    });
+
+    render(<UserManagement onNavigate={vi.fn()} onLogout={vi.fn()} />);
+    expect(await screen.findByText('Budi Komunitas')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Tambah Pengguna Baru' }));
+    const nipInput = await screen.findByLabelText('NIP');
+
+    fireEvent.change(nipInput, { target: { value: '199508112025061999' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Cek Data SIMPEG' }));
+
+    await waitFor(() => {
+      expect(screen.getAllByText('Data NIP tidak ditemukan di SIMPEG.').length).toBeGreaterThanOrEqual(1);
+    });
+
+    expect(screen.getByLabelText('Email').disabled).toBe(true);
+    expect(screen.getByRole('button', { name: 'Simpan' }).disabled).toBe(true);
+  });
 });

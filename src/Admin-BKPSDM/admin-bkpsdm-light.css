@@ -284,6 +284,15 @@
   box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
 }
 
+.admin-dashboard-container[data-admin-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):disabled,
+.admin-dashboard-container[data-admin-theme="light"] textarea:disabled,
+.admin-dashboard-container[data-admin-theme="light"] select:disabled {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+  cursor: not-allowed;
+}
+
 .admin-dashboard-container[data-admin-theme="light"] select option {
   background-color: #ffffff !important;
   color: #1e293b !important;
