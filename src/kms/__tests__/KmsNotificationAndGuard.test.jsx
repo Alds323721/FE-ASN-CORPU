@@ -217,7 +217,7 @@ describe('Wave 5 KMS Notification Deep Links and Admin Guard', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Repository Pengetahuan' })).toBeTruthy();
 
     fireEvent.click(screen.getAllByRole('link', { name: 'Beranda' })[0]);
-    expect(await screen.findByText(/Pusat Pengetahuan Terintegrasi/)).toBeTruthy();
+    expect(await screen.findByText(/PORTAL MANAJEMEN PENGETAHUAN BULELENG ASN CORPU/)).toBeTruthy();
   });
 
   it('KmsRouter memblokir pengguna terautentikasi non-Admin Komunitas pada /kms/contribute dan menyembunyikan tombol kontribusi', async () => {

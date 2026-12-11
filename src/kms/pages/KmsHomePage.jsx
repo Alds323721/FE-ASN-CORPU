@@ -282,7 +282,7 @@ export default function KmsHomePage({ auth, onNavigate, onOpenLogin }) {
             <div className="lg:col-span-7 space-y-6 kms-reveal">
               <div className="space-y-3.5">
                 <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-white leading-[1.15] tracking-tight">
-                  Pusat Pengetahuan Terintegrasi ASN Kabupaten Buleleng
+                  PORTAL MANAJEMEN PENGETAHUAN BULELENG ASN CORPU
                 </h1>
 
                 <p className="text-base sm:text-[1.05rem] text-[#E2E8F0] leading-relaxed max-w-2xl">
