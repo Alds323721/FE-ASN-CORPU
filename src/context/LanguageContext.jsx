@@ -43,6 +43,12 @@ const translations = {
     'dashboard.progress': 'Progress',
     'dashboard.recentActivity': 'Aktivitas Terakhir',
     'dashboard.noActivity': 'Belum ada aktivitas',
+    'dashboard.syncSimpeg': 'Sinkronisasi SIMPEG',
+    'dashboard.syncingSimpeg': 'Menyinkronkan...',
+    'dashboard.syncSimpegTitle': 'Perbarui nama, jabatan, dan unit kerja dari data SIMPEG terbaru',
+    'dashboard.syncSimpegInvalidNip': 'Sinkronisasi SIMPEG hanya tersedia untuk NIP 18 digit angka.',
+    'dashboard.syncSimpegSuccess': 'Data profil berhasil disinkronkan dari SIMPEG.',
+    'dashboard.syncSimpegError': 'Gagal menyinkronkan data dari SIMPEG. Silakan coba lagi.',
 
     // My Courses
     'myCourses.title': 'Pelatihanku',
@@ -193,6 +199,12 @@ const translations = {
     'dashboard.progress': 'Progress',
     'dashboard.recentActivity': 'Recent Activity',
     'dashboard.noActivity': 'No activity yet',
+    'dashboard.syncSimpeg': 'Sync SIMPEG',
+    'dashboard.syncingSimpeg': 'Syncing...',
+    'dashboard.syncSimpegTitle': 'Update name, position, and work unit from latest SIMPEG data',
+    'dashboard.syncSimpegInvalidNip': 'SIMPEG sync is only available for 18-digit numeric NIP accounts.',
+    'dashboard.syncSimpegSuccess': 'Profile data synced from SIMPEG.',
+    'dashboard.syncSimpegError': 'Failed to sync data from SIMPEG. Please try again.',
 
     // My Courses
     'myCourses.title': 'My Courses',

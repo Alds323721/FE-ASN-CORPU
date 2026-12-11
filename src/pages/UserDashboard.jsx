@@ -29,7 +29,9 @@ import {
   User,
   Briefcase,
   Building2,
-  CreditCard
+  CreditCard,
+  RefreshCw,
+  AlertCircle
 } from 'lucide-react';
 
 const getCourseImage = (url) => {
@@ -103,7 +105,7 @@ const DashboardHeader = () => {
 };
 
 /* ── Welcome & Stats ────────────────────────────────── */
-const WelcomeSection = ({ statsData, userData }) => {
+const WelcomeSection = ({ statsData, userData, isSyncingSimpeg, simpegFeedback, onSyncSimpeg }) => {
   const { t } = useLanguage();
   const localUser = JSON.parse(localStorage.getItem('user') || '{}');
   const user = userData || localUser;
@@ -112,6 +114,7 @@ const WelcomeSection = ({ statsData, userData }) => {
   const nip = user?.nip || '-';
   const jabatan = user?.jabatan || 'Aparatur Sipil Negara';
   const unitKerja = user?.unit_kerja || 'Pemerintah Kabupaten Buleleng';
+  const canSyncSimpeg = /^\d{18}$/.test(String(user?.nip || '').trim());
 
   const stats = [
     { label: t('dashboard.activeTraining'), value: statsData?.aktif || 0, icon: BookMarked, color: '#3FCDC1' },
@@ -126,18 +129,18 @@ const WelcomeSection = ({ statsData, userData }) => {
       <div className="bg-white border border-[#BBC9C7] rounded-xl p-5 sm:p-6 mb-6 md:mb-8 shadow-xs relative overflow-hidden">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           {/* Kolom Kiri: Sapaan & Nama Pegawai */}
-          <div className="flex items-start gap-4">
+          <div className="flex items-start gap-4 min-w-0">
             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-[#1D315F] to-[#006A63] text-white flex items-center justify-center font-bold text-lg sm:text-xl shadow-sm flex-shrink-0">
               {namaLengkap.charAt(0).toUpperCase()}
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[10px] sm:text-[11px] font-bold text-[#006A63] bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200 uppercase tracking-wider inline-flex items-center gap-1">
-                  <User className="w-3 h-3 text-[#006A63]" />
+                  <User className="w-3 h-3 text-[#006A63]" aria-hidden="true" />
                   Pegawai ASN
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#1D315F] leading-tight">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#1D315F] leading-tight break-words">
                 {t('dashboard.welcome')} {namaLengkap}
               </h2>
               <p className="text-gray-500 text-xs sm:text-sm mt-1">
@@ -146,42 +149,90 @@ const WelcomeSection = ({ statsData, userData }) => {
             </div>
           </div>
 
-          {/* Kolom Kanan: Rincian Kepegawaian (NIP, Jabatan, Unit Kerja) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-gray-100 lg:pl-6 text-xs">
-            {/* NIP */}
-            <div className="bg-slate-50/80 p-3 rounded-lg border border-slate-200/60 flex flex-col justify-center">
-              <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                <CreditCard className="w-3.5 h-3.5 text-[#006A63]" />
-                NIP
-              </span>
-              <span className="font-bold text-xs sm:text-[13px] text-[#1D315F] tracking-wide truncate" title={nip}>
-                {nip}
-              </span>
+          {/* Kolom Kanan: Rincian Kepegawaian (NIP, Jabatan, Unit Kerja) & Aksi Sinkronisasi */}
+          <div className="flex flex-col gap-3 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-gray-100 lg:pl-6 text-xs lg:min-w-[420px]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {/* NIP */}
+              <div className="bg-slate-50/80 p-3 rounded-lg border border-slate-200/60 flex flex-col justify-center min-w-0">
+                <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                  <CreditCard className="w-3.5 h-3.5 text-[#006A63]" aria-hidden="true" />
+                  NIP
+                </span>
+                <span className="font-bold text-xs sm:text-[13px] text-[#1D315F] tracking-wide truncate" title={nip}>
+                  {nip}
+                </span>
+              </div>
+
+              {/* Jabatan */}
+              <div className="bg-slate-50/80 p-3 rounded-lg border border-slate-200/60 flex flex-col justify-center min-w-0">
+                <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                  <Briefcase className="w-3.5 h-3.5 text-[#006A63]" aria-hidden="true" />
+                  Jabatan
+                </span>
+                <span className="font-bold text-xs sm:text-[13px] text-[#1D315F] truncate" title={jabatan}>
+                  {jabatan}
+                </span>
+              </div>
+
+              {/* Unit Kerja */}
+              <div className="bg-slate-50/80 p-3 rounded-lg border border-slate-200/60 flex flex-col justify-center min-w-0">
+                <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider flex items-center gap-1.5 mb-1">
+                  <Building2 className="w-3.5 h-3.5 text-[#006A63]" aria-hidden="true" />
+                  Unit Kerja
+                </span>
+                <span className="font-bold text-xs sm:text-[13px] text-[#1D315F] truncate" title={unitKerja}>
+                  {unitKerja}
+                </span>
+              </div>
             </div>
 
-            {/* Jabatan */}
-            <div className="bg-slate-50/80 p-3 rounded-lg border border-slate-200/60 flex flex-col justify-center">
-              <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                <Briefcase className="w-3.5 h-3.5 text-[#006A63]" />
-                Jabatan
-              </span>
-              <span className="font-bold text-xs sm:text-[13px] text-[#1D315F] truncate" title={jabatan}>
-                {jabatan}
-              </span>
-            </div>
-
-            {/* Unit Kerja */}
-            <div className="bg-slate-50/80 p-3 rounded-lg border border-slate-200/60 flex flex-col justify-center">
-              <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider flex items-center gap-1.5 mb-1">
-                <Building2 className="w-3.5 h-3.5 text-[#006A63]" />
-                Unit Kerja
-              </span>
-              <span className="font-bold text-xs sm:text-[13px] text-[#1D315F] truncate" title={unitKerja}>
-                {unitKerja}
-              </span>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              {!canSyncSimpeg && (
+                <p
+                  id="participant-simpeg-hint"
+                  className="text-[11px] font-medium text-[#92400E] bg-[#FFFBEB] border border-amber-200 rounded-lg px-2.5 py-1.5"
+                >
+                  {t('dashboard.syncSimpegInvalidNip')}
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={onSyncSimpeg}
+                disabled={isSyncingSimpeg || !canSyncSimpeg}
+                aria-busy={isSyncingSimpeg}
+                aria-describedby={!canSyncSimpeg ? 'participant-simpeg-hint' : undefined}
+                title={
+                  !canSyncSimpeg
+                    ? t('dashboard.syncSimpegInvalidNip')
+                    : t('dashboard.syncSimpegTitle')
+                }
+                className="w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg text-xs font-bold bg-[#006A63] hover:bg-[#00534D] active:bg-[#004540] text-white disabled:bg-[#E2E8F0] disabled:text-[#475569] disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D315F]"
+              >
+                <RefreshCw
+                  className={`w-3.5 h-3.5 shrink-0 ${isSyncingSimpeg ? 'motion-safe:animate-spin' : ''}`}
+                  aria-hidden="true"
+                />
+                <span>{isSyncingSimpeg ? t('dashboard.syncingSimpeg') : t('dashboard.syncSimpeg')}</span>
+              </button>
             </div>
           </div>
         </div>
+
+        {simpegFeedback?.type === 'success' && (
+          <div className="mt-4 flex items-start gap-2 rounded-lg px-3.5 py-2.5 bg-[#ECFDF5] border border-emerald-200 text-[#065F46] text-xs font-medium">
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{simpegFeedback.message}</span>
+          </div>
+        )}
+        {simpegFeedback?.type === 'error' && (
+          <div className="mt-4 flex items-start gap-2 rounded-lg px-3.5 py-2.5 bg-[#FEF2F2] border border-red-200 text-[#991B1B] text-xs font-medium">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{simpegFeedback.message}</span>
+          </div>
+        )}
+        <p role="status" aria-live="polite" className="sr-only">
+          {simpegFeedback?.message || ''}
+        </p>
       </div>
 
       {/* Grid Statistik Pelatihan */}
@@ -378,27 +429,75 @@ const Recommendations = ({ onNavigate, coursesData }) => {
 
 /* ── Main Export ─────────────────────────────────────── */
 export default function UserDashboard({ onLogout, onNavigate }) {
+  const { t } = useLanguage();
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [isSyncingSimpeg, setIsSyncingSimpeg] = useState(false);
+  const [simpegFeedback, setSimpegFeedback] = useState({ type: '', message: '' });
+
+  const fetchDashboard = async (showLoader = false) => {
+    if (showLoader) setLoading(true);
+    try {
+      const response = await api.get('/user/dashboard');
+      const data = response.data?.data;
+      setDashboardData(data);
+      if (data?.user) {
+        const currentLocal = JSON.parse(localStorage.getItem('user') || '{}');
+        localStorage.setItem('user', JSON.stringify({ ...currentLocal, ...data.user }));
+      }
+    } catch (error) {
+      console.error('Error fetching user dashboard:', error);
+    } finally {
+      if (showLoader) setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await api.get('/user/dashboard');
-        const data = response.data?.data;
-        setDashboardData(data);
-        if (data?.user) {
-          const currentLocal = JSON.parse(localStorage.getItem('user') || '{}');
-          localStorage.setItem('user', JSON.stringify({ ...currentLocal, ...data.user }));
-        }
-      } catch (error) {
-        console.error('Error fetching user dashboard:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
+    fetchDashboard(true);
   }, []);
+
+  const handleSyncSimpeg = async () => {
+    if (isSyncingSimpeg) return;
+
+    const currentNip = String(
+      dashboardData?.user?.nip || JSON.parse(localStorage.getItem('user') || '{}')?.nip || ''
+    ).trim();
+
+    if (!/^\d{18}$/.test(currentNip)) {
+      setSimpegFeedback({ type: 'error', message: t('dashboard.syncSimpegInvalidNip') });
+      return;
+    }
+
+    setIsSyncingSimpeg(true);
+    setSimpegFeedback({ type: '', message: '' });
+
+    try {
+      const response = await api.post('/user/sync-simpeg');
+      const syncedUser = response.data?.data;
+
+      if (syncedUser && typeof syncedUser === 'object') {
+        const currentLocal = JSON.parse(localStorage.getItem('user') || '{}');
+        localStorage.setItem('user', JSON.stringify({ ...currentLocal, ...syncedUser }));
+        setDashboardData((prev) => (prev ? { ...prev, user: { ...prev.user, ...syncedUser } } : { user: syncedUser }));
+      }
+
+      setSimpegFeedback({
+        type: 'success',
+        message: response.data?.message || t('dashboard.syncSimpegSuccess'),
+      });
+
+      // Muat ulang dashboard di latar belakang agar rekomendasi ikut menyesuaikan bila rumpun jabatan berubah.
+      fetchDashboard(false);
+    } catch (error) {
+      console.error('Error syncing participant SIMPEG data:', error);
+      setSimpegFeedback({
+        type: 'error',
+        message: error.response?.data?.message || t('dashboard.syncSimpegError'),
+      });
+    } finally {
+      setIsSyncingSimpeg(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -413,7 +512,13 @@ export default function UserDashboard({ onLogout, onNavigate }) {
       <DashboardNavbar onLogout={onLogout} onNavigate={onNavigate} />
       <main className="flex-grow bg-[#F9FAFB]">
         <DashboardHeader />
-        <WelcomeSection statsData={dashboardData?.stats} userData={dashboardData?.user} />
+        <WelcomeSection
+          statsData={dashboardData?.stats}
+          userData={dashboardData?.user}
+          isSyncingSimpeg={isSyncingSimpeg}
+          simpegFeedback={simpegFeedback}
+          onSyncSimpeg={handleSyncSimpeg}
+        />
         <CurrentCourseSection
           onNavigate={onNavigate}
           currentCourse={dashboardData?.current_course}
