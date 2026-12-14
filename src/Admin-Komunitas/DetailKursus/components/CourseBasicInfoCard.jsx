@@ -48,7 +48,7 @@ const CourseBasicInfoCard = ({
           <div className="flex-1 min-w-0">
             <h3 className="text-sm font-bold text-amber-900 mb-1">Pelatihan Sedang Aktif Dipublikasikan</h3>
             <p className="text-xs text-amber-800 leading-relaxed mb-2">
-              Pelatihan ini saat ini berstatus aktif di katalog umum. Jika Anda melakukan perubahan (edit informasi dasar, modul, materi, kuis, atau post-test), status pelatihan akan <b>otomatis menjadi Menunggu Approval</b> dan <b>tetap tampil di katalog peserta dalam kondisi terkunci</b> sampai disetujui kembali oleh Admin BKPSDM.
+              Pelatihan ini berstatus aktif di katalog umum. Jika Anda mengubah informasi dasar, modul, materi, kuis, atau post-test, status pelatihan akan <b>otomatis menjadi Menunggu Persetujuan</b> dan <b>tetap tampil di katalog peserta dalam kondisi terkunci</b> sampai disetujui kembali oleh Admin BKPSDM.
             </p>
             <p className="text-[11px] text-amber-800 font-medium flex items-center gap-1.5">
               <Info className="w-3.5 h-3.5 text-amber-700 shrink-0" aria-hidden="true" />
@@ -82,7 +82,7 @@ const CourseBasicInfoCard = ({
             <p className="text-[11px] text-red-700 font-medium flex items-center gap-1.5">
               <Info className="w-3.5 h-3.5 text-red-600 shrink-0" aria-hidden="true" />
               <span>
-                <b>Petunjuk:</b> Lakukan perbaikan konten pada halaman ini, lalu klik tombol <b>"Simpan Draft"</b> untuk mengembalikan status kursus ke <b>Draft</b> sebelum diajukan approval kembali.
+                <b>Petunjuk:</b> Perbaiki konten di halaman ini, lalu klik tombol "Simpan Perubahan" untuk mengembalikan status kursus ke Draf sebelum diajukan persetujuan kembali.
               </span>
             </p>
           </div>
@@ -123,7 +123,7 @@ const CourseBasicInfoCard = ({
                   <div className="flex items-center gap-3">
                     <label className="cursor-pointer px-3.5 py-2 bg-white/85 border border-slate-300/80 hover:bg-white text-[#1E293B] text-xs font-semibold rounded-[10px] shadow-2xs transition-colors flex items-center gap-2">
                       <Upload className="w-3.5 h-3.5 text-[#475569]" aria-hidden="true" />
-                      <span>{courseThumbnailFile ? 'Ganti File Dipilih' : 'Pilih File Thumbnail'}</span>
+                      <span>{courseThumbnailFile ? 'Ganti Gambar' : 'Pilih Gambar Sampul'}</span>
                       <input
                         type="file"
                         accept="image/png,image/jpeg,image/jpg,image/webp"
@@ -237,7 +237,7 @@ const CourseBasicInfoCard = ({
                   <Lock className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-[#1E293B]">Perlu Permintaan Akses (Request Akses Peserta)</h4>
+                  <h4 className="text-sm font-bold text-[#1E293B]">Perlu Permintaan Akses Peserta</h4>
                   <p className="text-xs text-[#475569] mt-0.5 leading-relaxed">
                     Jika diaktifkan, peserta harus meminta akses terlebih dahulu. Anda (Admin Komunitas) yang akan memvalidasi dan menyetujui sebelum peserta dapat membuka katalog modul dan materi kursus ini.
                   </p>

@@ -118,7 +118,7 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
           setErrors((prev) => ({ ...prev, nip_ketua: null, nama_ketua: null }));
         } else {
           setKetuaVerified(null);
-          setErrors((prev) => ({ ...prev, nip_ketua: 'NIP ketua tidak ditemukan di database pegawai.' }));
+          setErrors((prev) => ({ ...prev, nip_ketua: 'NIP ketua tidak ditemukan dalam data kepegawaian.' }));
         }
       } catch {
         setKetuaVerified(null);
@@ -147,7 +147,7 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
           setErrors((prev) => ({ ...prev, nip_admin: null, nama_admin: null }));
         } else {
           setAdminVerified(null);
-          setErrors((prev) => ({ ...prev, nip_admin: 'NIP admin tidak ditemukan di database pegawai.' }));
+          setErrors((prev) => ({ ...prev, nip_admin: 'NIP admin tidak ditemukan dalam data kepegawaian.' }));
         }
       } catch {
         setAdminVerified(null);
@@ -176,7 +176,7 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
       return;
     }
     if (file.size > 2 * 1024 * 1024) {
-      setErrors((prev) => ({ ...prev, thumbnail: 'Ukuran file thumbnail maksimal 2MB.' }));
+      setErrors((prev) => ({ ...prev, thumbnail: 'Ukuran foto sampul maksimal 2 MB.' }));
       return;
     }
 
@@ -194,7 +194,7 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
     if (!formData.nip_ketua || formData.nip_ketua.length !== 18) newErrors.nip_ketua = 'NIP ketua harus 18 digit.';
     if (!formData.nama_admin.trim()) newErrors.nama_admin = 'Nama admin komunitas wajib diisi.';
     if (!formData.nip_admin || formData.nip_admin.length !== 18) newErrors.nip_admin = 'NIP admin harus 18 digit.';
-    if (!thumbnailFile) newErrors.thumbnail = 'Thumbnail komunitas wajib diunggah.';
+    if (!thumbnailFile) newErrors.thumbnail = 'Foto sampul komunitas wajib diunggah.';
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -299,7 +299,7 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
             {/* Nama Komunitas Master */}
             <div className="relative" ref={dropdownRef}>
               <label className="block text-xs font-bold text-[#1D315F] mb-1">
-                Nama Komunitas (Master Jabatan Fungsional) <span className="text-red-500">*</span>
+                Nama Komunitas (Daftar Jabatan Fungsional) <span className="text-red-500">*</span>
               </label>
               
               <div
@@ -309,7 +309,7 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
                 }`}
               >
                 <span className={formData.nama_komunitas ? 'text-gray-900 font-semibold' : 'text-gray-400'}>
-                  {formData.nama_komunitas || 'Pilih Nama Komunitas Tersedia...'}
+                  {formData.nama_komunitas || 'Pilih nama komunitas'}
                 </span>
                 <Search className="w-4 h-4 text-gray-400 shrink-0" />
               </div>
@@ -405,7 +405,7 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
                     maxLength={18}
                     value={formData.nip_ketua}
                     onChange={(e) => handleNipKetuaChange(e.target.value)}
-                    placeholder="1985..."
+                    placeholder="Masukkan 18 digit NIP"
                     className="w-full px-3 py-2 text-xs font-mono bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#006A63]"
                   />
                   {errors.nip_ketua && <p className="text-[10px] text-red-500 mt-1">{errors.nip_ketua}</p>}
@@ -440,7 +440,7 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
                     maxLength={18}
                     value={formData.nip_admin}
                     onChange={(e) => handleNipAdminChange(e.target.value)}
-                    placeholder="1992..."
+                    placeholder="Masukkan 18 digit NIP"
                     className="w-full px-3 py-2 text-xs font-mono bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#006A63]"
                   />
                   {errors.nip_admin && <p className="text-[10px] text-red-500 mt-1">{errors.nip_admin}</p>}
@@ -465,13 +465,13 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
             {/* Upload Thumbnail & Deskripsi */}
             <div>
               <label className="block text-xs font-bold text-[#1D315F] mb-1">
-                Foto Thumbnail Komunitas <span className="text-red-500">*</span>
+                Foto Sampul Komunitas <span className="text-red-500">*</span>
               </label>
               <div className="flex items-center gap-3">
                 {thumbnailPreview ? (
                   <img
                     src={thumbnailPreview}
-                    alt="Preview"
+                    alt="Pratinjau foto sampul"
                     className="w-14 h-14 rounded-xl object-cover border border-gray-200 shrink-0"
                   />
                 ) : (
@@ -481,7 +481,7 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
                 )}
                 <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700 transition-colors">
                   <Upload className="w-4 h-4" />
-                  <span>{thumbnailFile ? 'Ganti Foto' : 'Pilih Foto (Max 2MB)'}</span>
+                  <span>{thumbnailFile ? 'Ganti Foto' : 'Pilih Foto (Maks. 2 MB)'}</span>
                   <input
                     type="file"
                     accept="image/*"

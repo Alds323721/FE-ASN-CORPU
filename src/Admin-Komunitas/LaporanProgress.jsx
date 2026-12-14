@@ -460,7 +460,7 @@ const LaporanProgress = ({ onNavigate, onLogout }) => {
         {/* Page Header */}
         <div className="ui-glass-banner ios-glass p-6 sm:py-7 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-2xl sm:text-[26px] font-bold text-[#1E293B] tracking-[-0.02em]">Laporan Progress</h1>
+            <h1 className="text-2xl sm:text-[26px] font-bold text-[#1E293B] tracking-[-0.02em]">Laporan Progres</h1>
             <p className="text-sm text-[#475569] mt-2 max-w-2xl">Pantau detail perkembangan peserta dan evaluasi kepuasan pelatihan di komunitas Anda.</p>
           </div>
           <button
@@ -470,7 +470,7 @@ const LaporanProgress = ({ onNavigate, onLogout }) => {
             className="flex items-center gap-2 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white px-4 py-2.5 rounded-[12px] text-xs sm:text-sm font-semibold transition-colors w-full sm:w-auto justify-center disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer min-h-[44px] shrink-0"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
-            <span>{isExporting ? 'Mengekspor...' : `Export ${activeTab === 'peserta' ? 'Progres' : 'Ulasan'} (CSV)`}</span>
+            <span>{isExporting ? 'Mengekspor...' : `Ekspor ${activeTab === 'peserta' ? 'Progres' : 'Ulasan'} (CSV)`}</span>
           </button>
         </div>
 
@@ -651,7 +651,7 @@ const LaporanProgress = ({ onNavigate, onLogout }) => {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => { setSearchQuery(e.target.value); }}
-                  placeholder="Cari Nama / NIP peserta..."
+                  placeholder="Cari nama atau NIP peserta..."
                   className="w-full pl-10 pr-4 py-2.5 bg-white/80 border border-white/90 rounded-[12px] text-sm text-[#1E293B] placeholder-[#475569] focus:bg-white focus:outline-none focus:border-[#1D4ED8]"
                 />
               </div>
@@ -701,7 +701,7 @@ const LaporanProgress = ({ onNavigate, onLogout }) => {
                   type="text"
                   value={searchQueryUlasan}
                   onChange={(e) => { setSearchQueryUlasan(e.target.value); }}
-                  placeholder="Cari Peserta, Pelatihan, atau Ulasan..."
+                  placeholder="Cari peserta, pelatihan, atau ulasan..."
                   className="w-full pl-10 pr-4 py-2.5 bg-white/80 border border-white/90 rounded-[12px] text-sm text-[#1E293B] placeholder-[#475569] focus:bg-white focus:outline-none focus:border-[#1D4ED8]"
                 />
               </div>
@@ -787,7 +787,7 @@ const LaporanProgress = ({ onNavigate, onLogout }) => {
                                         <p><strong>Rating:</strong> ${row.ulasan.skor_rating} / 5</p>
                                       </div>
                                       <div class="p-3.5 bg-amber-50/70 border border-amber-200 rounded-lg text-xs text-slate-800 italic">
-                                        "${row.ulasan.teks_ulasan || 'Peserta memberikan penilaian rating tanpa komentar teks.'}"
+                                        ${row.ulasan.teks_ulasan ? `"${row.ulasan.teks_ulasan}"` : 'Peserta memberi rating tanpa catatan tertulis.'}
                                       </div>
                                     </div>
                                   `,
@@ -870,7 +870,7 @@ const LaporanProgress = ({ onNavigate, onLogout }) => {
                         </td>
                         <td className="px-6 py-4">
                           <div className="max-w-md bg-[#F8FAFC] p-2.5 rounded-[10px] border border-[#F1F5F9] text-xs text-[#475569] italic">
-                            "{row.teks_ulasan || 'Peserta memberikan penilaian rating tanpa ulasan teks.'}"
+                            {row.teks_ulasan ? `"${row.teks_ulasan}"` : 'Peserta memberi rating tanpa catatan tertulis.'}
                           </div>
                         </td>
                         <td className="px-6 py-4 text-center text-xs text-[#475569] whitespace-nowrap font-mono">

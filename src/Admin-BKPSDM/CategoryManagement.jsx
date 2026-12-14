@@ -723,7 +723,7 @@ const AdminHeader = ({ setIsOpen, onNavigate }) => {
                                     {editingCategory ? 'Edit Kategori Kursus' : 'Tambah Kategori Kursus Baru'}
                                   </h3>
                                   <p className="text-xs text-slate-300/80 font-sk-modernist mt-0.5">
-                                    {editingCategory ? 'Perbarui informasi kategori kursus' : 'Kelola kategori untuk katalog pelatihan'}
+                                    {editingCategory ? 'Perbarui informasi kategori kursus' : 'Buat kategori baru untuk katalog pelatihan'}
                                   </p>
                                 </div>
                               </div>

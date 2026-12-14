@@ -107,12 +107,12 @@ const QuizBuilderModal = ({
                 className="w-full px-3 py-1.5 bg-white/85 border border-slate-300/80 rounded-[8px] text-xs text-[#1E293B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8]"
                 placeholder="15"
               />
-              <span className="absolute right-2.5 top-1.5 text-xs text-[#475569] pointer-events-none">mnt</span>
+              <span className="absolute right-2.5 top-1.5 text-xs text-[#475569] pointer-events-none">menit</span>
             </div>
           </div>
           {targetQuizType === 'evaluasi_modul' ? (
             <div>
-              <label className="block text-xs font-semibold text-[#1E293B] mb-1">Passing Grade (%)</label>
+              <label className="block text-xs font-semibold text-[#1E293B] mb-1">Nilai Kelulusan (%)</label>
               <input
                 type="number"
                 min="0"
@@ -124,7 +124,7 @@ const QuizBuilderModal = ({
             </div>
           ) : targetQuizType === 'kuis_berbobot' ? (
             <div>
-              <label className="block text-xs font-semibold text-[#1E293B] mb-1">Passing Grade (%)</label>
+              <label className="block text-xs font-semibold text-[#1E293B] mb-1">Nilai Kelulusan (%)</label>
               <input
                 type="number"
                 min="0"
@@ -140,7 +140,7 @@ const QuizBuilderModal = ({
             <div>
               <label className="block text-xs font-semibold text-[#1E293B] mb-1">Syarat Kelulusan</label>
               <div className="text-[11px] text-amber-900 bg-amber-50/85 p-2 rounded-[8px] border border-amber-200">
-                Pre-test tidak memerlukan syarat kelulusan skor nilai.
+                Pre-test tidak memerlukan batas nilai kelulusan.
               </div>
             </div>
           )}
@@ -157,7 +157,7 @@ const QuizBuilderModal = ({
                 }`}
               >
                 {Number(quizForm.maks_percobaan ?? 3) === 0
-                  ? '∞ Unlimited'
+                  ? 'Tanpa Batas'
                   : `${quizForm.maks_percobaan ?? 3}x`}
               </span>
             </div>
@@ -178,11 +178,11 @@ const QuizBuilderModal = ({
                 }
               }}
               className="w-full px-3 py-1.5 bg-white/85 border border-slate-300/80 rounded-[8px] text-xs text-[#1E293B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8]"
-              placeholder="0 = Unlimited, atau ketik angka..."
+              placeholder="0 = Tanpa batas, atau ketik jumlah"
             />
             <div className="flex items-center gap-1 mt-1 flex-wrap">
               {[
-                { label: '0 (Unlimited)', val: 0 },
+                { label: '0 (Tanpa Batas)', val: 0 },
                 { label: '1x', val: 1 },
                 { label: '3x', val: 3 },
                 { label: '5x', val: 5 }
@@ -202,7 +202,7 @@ const QuizBuilderModal = ({
               ))}
             </div>
             <span className="text-[10px] text-[#475569] block mt-0.5">
-              Isi 0 untuk tanpa batas, atau ketik bebas
+              Isi 0 untuk tanpa batas, atau ketik jumlah percobaan
             </span>
           </div>
         </div>
@@ -309,7 +309,7 @@ const QuizBuilderModal = ({
               <div>
                 <input
                   type="text"
-                  placeholder="Tuliskan butir soal pertanyaan..."
+                  placeholder="Tuliskan teks pertanyaan"
                   value={newQuizItem.teks_soal || ''}
                   onChange={(e) => setNewQuizItem({ ...newQuizItem, teks_soal: e.target.value })}
                   className="w-full px-3 py-2 bg-white/85 border border-slate-300/80 rounded-[10px] text-xs text-[#1E293B]"
@@ -372,7 +372,7 @@ const QuizBuilderModal = ({
             <div className="bg-amber-50/85 border border-amber-200 rounded-[12px] p-3 flex items-start gap-2 text-xs text-amber-950">
               <Grid className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <span className="font-bold">Game Teka-Teki Silang Interaktif:</span> Masukkan kata kunci jawaban dan petunjuk (clue). Kotak persilangan kata dan nomor petunjuk akan otomatis dihitung dan disusun ke dalam papan TTS.
+                <span className="font-bold">Teka-Teki Silang Interaktif:</span> Masukkan kata kunci jawaban dan petunjuk soal. Kotak persilangan kata dan nomor petunjuk akan disusun otomatis pada papan TTS.
               </div>
             </div>
 
@@ -406,7 +406,7 @@ const QuizBuilderModal = ({
 
                 <div className="md:col-span-5">
                   <div className="flex justify-between items-center mb-1">
-                    <label className="block text-xs font-bold text-[#1E293B]">Petunjuk (Clue / Soal)</label>
+                    <label className="block text-xs font-bold text-[#1E293B]">Petunjuk Soal</label>
                     <span className="text-[10px] text-[#475569]">Pertanyaan peserta</span>
                   </div>
                   <input
@@ -479,7 +479,7 @@ const QuizBuilderModal = ({
                     >
                       <span className="font-extrabold text-[#1E40AF] tracking-wider uppercase">{item.word}</span>
                       <span className="bg-blue-50 text-[#1D4ED8] text-[10px] px-1.5 py-0.5 rounded font-bold">
-                        {item.word.length}H
+                        {item.word.length} huruf
                       </span>
                       <span className="text-slate-300">|</span>
                       <span className="text-[#475569] truncate max-w-[220px]" title={item.clue}>
@@ -505,10 +505,10 @@ const QuizBuilderModal = ({
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold text-[#1E293B] flex items-center gap-2">
                     <Grid className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
-                    Preview Papan Teka-Teki Silang ({ttsLayout.rows} &times; {ttsLayout.cols} Kotak)
+                    Pratinjau Papan Teka-Teki Silang ({ttsLayout.rows} &times; {ttsLayout.cols} Kotak)
                   </span>
                   <span className="text-[11px] text-[#1D4ED8] bg-blue-100/80 px-2.5 py-0.5 rounded-full border border-blue-200 font-bold">
-                    {ttsLayout.placedWords.length} Kata Tersusun Rapi
+                    {ttsLayout.placedWords.length} Kata Tersusun
                   </span>
                 </div>
 
@@ -538,7 +538,7 @@ const QuizBuilderModal = ({
               <div className="leading-relaxed">
                 <span className="font-bold">Cara Membuat Soal Dropdown / Drag & Drop:</span> Tuliskan kalimat soal dan apit kata yang ingin dijadikan titik-titik kosong menggunakan tanda kurung siku <b>[ ... ]</b>. Kata di dalam kurung siku otomatis menjadi kunci jawaban dan bank pilihan.
                 <div className="mt-1 text-[11px] text-[#1D4ED8] font-mono bg-white/85 px-2 py-1 rounded border border-blue-100">
-                  Contoh: Anak ayam lahir dari [telur] dan ikan bernafas dengan [insang]
+                  Contoh: Peserta wajib menyelesaikan [modul] sebelum mengikuti [ujian]
                 </div>
               </div>
             </div>
@@ -875,7 +875,7 @@ const QuizBuilderModal = ({
                                 {typeof opt === 'object' ? opt.teks : opt}
                               </span>
                               <span className="text-[10px] font-bold bg-amber-200/80 text-amber-950 px-1.5 py-0.5 rounded shrink-0">
-                                {typeof opt === 'object' ? opt.bobot : 0} pt
+                                {typeof opt === 'object' ? opt.bobot : 0} poin
                               </span>
                             </div>
                           ))}

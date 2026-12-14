@@ -105,7 +105,7 @@ export default function PublicCertificateVerification({ initialCode, onNavigate 
               }}
               className="text-xs sm:text-sm font-semibold text-[#006A63] hover:text-[#00524C] hover:underline flex items-center gap-1"
             >
-              Masuk Portal LMS <ArrowRight className="w-4 h-4" />
+              Masuk Buleleng ASN Corpu <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function PublicCertificateVerification({ initialCode, onNavigate 
               disabled={loading || isLocked}
               className="px-6 py-3 bg-[#006A63] hover:bg-[#00534D] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm rounded-lg shadow-md transition-colors flex items-center gap-1.5"
             >
-              Cek Keaslian
+              Periksa Keaslian
             </button>
           </form>
         </div>
@@ -181,7 +181,7 @@ export default function PublicCertificateVerification({ initialCode, onNavigate 
 
               <div className="p-6 sm:p-8 space-y-4">
                 <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-900 leading-relaxed">
-                  Perangkat Anda mendeteksi beberapa kali percobaan nomor sertifikat yang tidak terdaftar. Untuk menjaga stabilitas layanan pangkalan data verifikasi, pencarian baru dari peramban atau perangkat ini dibatasi sementara.
+                  Sistem mendeteksi beberapa kali pencarian nomor sertifikat yang tidak terdaftar. Untuk menjaga stabilitas layanan verifikasi, pencarian baru dari peramban ini dibatasi sementara.
                 </div>
                 {retryAfter && (
                   <div className="text-xs text-center font-medium text-amber-800">
@@ -212,12 +212,12 @@ export default function PublicCertificateVerification({ initialCode, onNavigate 
                 <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
                   <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                   <div className="text-xs sm:text-sm text-amber-800 leading-relaxed">
-                    <strong>Peringatan Keamanan:</strong> QR Code atau Nomor Sertifikat yang dipindai tidak cocok dengan arsip resmi. Pastikan Anda memindai kode QR dari berkas asli yang diunduh langsung dari sistem e-Learning BKPSDM Kabupaten Buleleng.
+                    <strong>Peringatan Keamanan:</strong> Kode QR atau nomor sertifikat yang dimasukkan atau dipindai tidak cocok dengan arsip resmi. Pastikan Anda memeriksa berkas asli yang diunduh langsung dari Buleleng ASN Corpu BKPSDM Kabupaten Buleleng.
                   </div>
                 </div>
 
                 <div className="text-xs text-gray-500 text-center pt-4">
-                  Kode yang dipindai: <span className="font-mono font-semibold text-gray-700">{code || '-'}</span>
+                  Kode yang diperiksa: <span className="font-mono font-semibold text-gray-700">{code || '-'}</span>
                 </div>
               </div>
             </div>
@@ -236,19 +236,19 @@ export default function PublicCertificateVerification({ initialCode, onNavigate 
                   </div>
                   <div>
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-100 text-xs font-bold uppercase tracking-wider mb-1.5 border border-emerald-300/30">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300" /> Dokumen Terverifikasi Asli
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300" /> Dokumen Terverifikasi
                     </div>
                     <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
-                      Sertifikat Sah & Terdaftar Resmi
+                      Sertifikat Sah dan Terdaftar
                     </h2>
                     <p className="text-xs sm:text-sm text-emerald-100 mt-0.5">
-                      BKPSDM Pemerintah Kabupaten Buleleng
+                      BKPSDM Kabupaten Buleleng
                     </p>
                   </div>
                 </div>
 
                 <div className="sm:text-right bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15">
-                  <div className="text-[11px] text-emerald-200 uppercase font-semibold">Total Pemindaian</div>
+                  <div className="text-[11px] text-emerald-200 uppercase font-semibold">Total Verifikasi</div>
                   <div className="text-lg font-extrabold text-white flex items-center sm:justify-end gap-1">
                     <FileCheck className="w-4 h-4 text-emerald-300" /> {certData.total_verifikasi} Kali
                   </div>
@@ -307,16 +307,16 @@ export default function PublicCertificateVerification({ initialCode, onNavigate 
               <div className="p-5 rounded-xl border border-teal-100 bg-teal-50/50">
                 <div className="flex items-center gap-2 text-xs font-bold text-teal-800 uppercase tracking-wider mb-2">
                   <Award className="w-4 h-4 text-[#006A63]" />
-                  Pelatihan Yang Diselesaikan
+                  Pelatihan yang Diselesaikan
                 </div>
                 <div className="text-lg font-bold text-[#1D315F]">
-                  "{certData.judul_pelatihan}"
+                  {certData.judul_pelatihan}
                 </div>
 
                 <div className="mt-4 pt-4 border-t border-teal-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-gray-700">
                   <div>
                     <span className="text-gray-500">Durasi Pelatihan:</span>{' '}
-                    <strong className="text-[#006A63] font-bold">{certData.durasi_jp} Jam Pelajaran (JP)</strong>
+                    <strong className="text-[#006A63] font-bold">{certData.durasi_jp} Jam Pelajaran (JPL)</strong>
                   </div>
                   <div className="sm:text-right">
                     <span className="text-gray-500">Tanggal Terbit:</span>{' '}
@@ -332,7 +332,7 @@ export default function PublicCertificateVerification({ initialCode, onNavigate 
                   <div>
                     <div className="text-xs font-bold text-red-950 uppercase tracking-wider">Program Pembelajaran Kolaborasi KPK RI</div>
                     <div className="text-xs text-red-800 mt-0.5 leading-relaxed">
-                      Sertifikat ini diterbitkan secara sah atas kerjasama <strong>Komisi Pemberantasan Korupsi (KPK) Republik Indonesia</strong> dan <strong>BKPSDM Pemerintah Kabupaten Buleleng</strong>.
+                      Sertifikat ini diterbitkan secara sah atas kerja sama <strong>Komisi Pemberantasan Korupsi (KPK) Republik Indonesia</strong> dan <strong>BKPSDM Kabupaten Buleleng</strong>.
                     </div>
                   </div>
                 </div>
@@ -342,7 +342,7 @@ export default function PublicCertificateVerification({ initialCode, onNavigate 
               <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                    Disahkan Secara Elektronik Oleh
+                    Disahkan Secara Elektronik oleh
                   </div>
                   <div className="text-sm font-bold text-gray-900 mt-1">
                     {certData.pejabat_nama}
@@ -353,13 +353,13 @@ export default function PublicCertificateVerification({ initialCode, onNavigate 
                 </div>
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  Status: Tervalidasi Resmi di Database
+                  Status: Terdaftar di Pangkalan Data Resmi
                 </div>
               </div>
 
               {/* Info Keabsahan */}
               <div className="text-center text-xs text-gray-400 pt-2 border-t border-gray-100">
-                Pencatatan scan sertifikat ini telah otomatis disimpan ke tabel audit data kepegawaian BKPSDM Kabupaten Buleleng.
+                Riwayat verifikasi sertifikat ini dicatat secara otomatis oleh BKPSDM Kabupaten Buleleng.
               </div>
             </div>
           </div>
@@ -369,9 +369,9 @@ export default function PublicCertificateVerification({ initialCode, onNavigate 
             <div className="w-16 h-16 rounded-2xl bg-teal-50 text-[#006A63] flex items-center justify-center mx-auto mb-4 border border-teal-100">
               <QrCode className="w-8 h-8" />
             </div>
-            <h3 className="text-lg font-bold text-gray-900">Pindai QR Code Sertifikat Anda</h3>
+            <h3 className="text-lg font-bold text-gray-900">Pindai Kode QR Sertifikat Anda</h3>
             <p className="text-sm text-gray-500 max-w-md mx-auto mt-2">
-              Arahkan kamera smartphone Anda ke QR Code pada sertifikat fisik atau PDF, atau ketikkan nomor sertifikat di kolom pencarian di atas untuk memeriksa keabsahan dokumen.
+              Arahkan kamera ponsel Anda ke kode QR pada sertifikat fisik atau PDF, atau ketikkan nomor sertifikat di kolom pencarian di atas untuk memeriksa keabsahan dokumen.
             </p>
           </div>
         )}

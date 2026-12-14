@@ -20,15 +20,15 @@ export default function DragDropSection({
           <div>
             <h2 className="text-xl md:text-2xl font-bold text-[#1D315F] flex items-center gap-2">
               <ListChecks className="w-6 h-6 text-[#006A63]" />
-              Soal Dropdown / Drag & Drop
+              Soal Lengkapi Kalimat
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-1">
-              Lengkapi titik-titik kosong pada kalimat berikut dengan menyeret kata atau mengklik titik kosong untuk memilih kata yang tepat.
+              Lengkapi bagian kosong pada kalimat berikut dengan menyeret kata atau mengklik bagian kosong untuk memilih jawaban yang tepat.
             </p>
           </div>
           <div className="text-xs bg-teal-50 text-[#006A63] font-bold px-3 py-1.5 rounded-lg border border-teal-200 self-start sm:self-auto flex items-center gap-1.5">
             <Check className="w-4 h-4 text-[#006A63]" />
-            {completedQuestionsCount} dari {dragDropQuestions.length} Soal Terisi Lengkap
+            {completedQuestionsCount} dari {dragDropQuestions.length} Soal Terjawab
           </div>
         </div>
 
@@ -40,7 +40,7 @@ export default function DragDropSection({
                   <span className="w-5 h-5 rounded-full bg-teal-100 text-[#006A63] flex items-center justify-center text-[11px]">
                     {idx + 1}
                   </span>
-                  Pertanyaan #{idx + 1}
+                  Soal
                 </span>
                 <span className="text-[11px] text-gray-400 font-semibold">
                   Bobot: {q.bobot_nilai || 1} Poin
@@ -60,14 +60,14 @@ export default function DragDropSection({
         {/* Submit Button Section for Drag & Drop */}
         <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-gray-500">
-            Pastikan seluruh titik kosong pada semua soal telah terisi sebelum menyelesaikan kuis.
+            Pastikan seluruh bagian kosong sudah terisi sebelum mengumpulkan kuis.
           </div>
           <button
             onClick={() => handleSubmit(false)}
             disabled={submitting}
             className="w-full sm:w-auto px-8 py-3 bg-red-500 text-white font-semibold rounded-md hover:bg-red-600 transition-colors shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 text-sm cursor-pointer"
           >
-            {submitting ? 'Mengumpulkan...' : 'Submit Kuis'}
+            {submitting ? 'Mengumpulkan...' : 'Kumpulkan Kuis'}
           </button>
         </div>
       </div>

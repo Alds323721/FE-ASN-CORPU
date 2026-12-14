@@ -728,7 +728,9 @@ export default function FaqManagement({ onNavigate, onLogout }) {
                       <tr>
                         <td colSpan={5} className="py-14 text-center text-slate-400">
                           <HelpCircle className="w-10 h-10 mx-auto text-slate-500 mb-2.5 opacity-60" aria-hidden="true" />
-                          <p className="font-semibold text-slate-200">Belum ada FAQ ditemukan</p>
+                          <p className="font-semibold text-slate-200">
+                            {searchTerm || selectedKategori ? 'Tidak ada FAQ yang sesuai' : 'Belum ada FAQ'}
+                          </p>
                           <p className="text-xs text-slate-400 mt-1">
                             {searchTerm || selectedKategori
                               ? 'Coba ubah kata kunci atau filter kategori.'

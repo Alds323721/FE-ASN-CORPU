@@ -87,8 +87,8 @@ describe('Single-Session Portal Persistence and LMS Exit Choice', () => {
     const onLogout = vi.fn();
     render(<LandingPage onLogin={vi.fn()} onNavigate={onNavigate} onLogout={onLogout} />);
 
-    expect(screen.getByRole('button', { name: /Dashboard LMS/ })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /Log In/ })).toBeNull();
+    expect(screen.getByRole('button', { name: /Dasbor LMS/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Masuk$/ })).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'LMS' }));
     expect(onNavigate).toHaveBeenCalledWith('dashboard');

@@ -187,7 +187,7 @@ const BankSoal = ({ onNavigate, onLogout }) => {
         title: 'Pengaturan Post Test Disimpan!',
         text:
           parsedMaks === 0
-            ? 'Batas maksimal percobaan Post Test diatur ke Tanpa Batas (Unlimited).'
+            ? 'Batas maksimal percobaan Post Test diatur tanpa batas.'
             : `Batas maksimal percobaan Post Test diatur ke ${parsedMaks} kali kesempatan.`,
         confirmButtonColor: '#1D4ED8',
         timer: 2000
@@ -393,7 +393,7 @@ const BankSoal = ({ onNavigate, onLogout }) => {
                 )}
               </h1>
               <p className="text-xs sm:text-sm text-[#475569] mt-2 max-w-2xl">
-                Kelola daftar bank butir pertanyaan yang akan diujikan pada Post Test peserta.
+                Kelola daftar butir soal yang diujikan pada Post Test peserta.
               </p>
             </div>
             <button
@@ -432,7 +432,7 @@ const BankSoal = ({ onNavigate, onLogout }) => {
             <div>
               <h2 className="text-sm font-semibold text-[#1E293B]">Pengaturan Batas Percobaan & Kelulusan Post Test</h2>
               <p className="text-xs text-[#475569]">
-                Isi <b>0</b> untuk percobaan Tanpa Batas (Unlimited), atau ketik bebas jumlah batas percobaan.
+                Isi <b>0</b> untuk percobaan tanpa batas, atau masukkan jumlah batas percobaan.
               </p>
             </div>
             <button
@@ -447,7 +447,7 @@ const BankSoal = ({ onNavigate, onLogout }) => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-semibold text-[#1E293B] mb-1.5">
-                Nilai Kelulusan (Passing Grade %)
+                Nilai Kelulusan (%)
               </label>
               <input
                 type="number"
@@ -491,14 +491,14 @@ const BankSoal = ({ onNavigate, onLogout }) => {
                   }`}
                 >
                   {Number(postTest?.maks_percobaan ?? 3) === 0
-                    ? 'Tanpa Batas (Unlimited)'
+                    ? 'Tanpa Batas'
                     : `Maks. ${postTest?.maks_percobaan ?? 3} Kali`}
                 </span>
               </div>
               <input
                 type="number"
                 min="0"
-                placeholder="0 = Unlimited, atau ketik bebas..."
+                placeholder="0 = Tanpa batas, atau masukkan angka"
                 value={postTest?.maks_percobaan ?? 3}
                 onChange={(e) => {
                   const val = e.target.value;
@@ -518,7 +518,7 @@ const BankSoal = ({ onNavigate, onLogout }) => {
               />
               <div className="flex flex-wrap items-center gap-1 mt-1.5">
                 {[
-                  { label: '0 (Unlimited)', val: 0 },
+                  { label: '0 (Tanpa Batas)', val: 0 },
                   { label: '1x', val: 1 },
                   { label: '2x', val: 2 },
                   { label: '3x', val: 3 },
@@ -782,7 +782,7 @@ const BankSoal = ({ onNavigate, onLogout }) => {
                   rows="3"
                   value={newQuestion}
                   onChange={(e) => setNewQuestion(e.target.value)}
-                  placeholder="Tuliskan butir soal pertanyaan di sini..."
+                  placeholder="Tuliskan teks pertanyaan di sini..."
                   required
                   className="w-full px-3.5 py-2.5 border border-[#E2E8F0] rounded-[12px] text-sm text-[#1E293B] focus:outline-none focus:border-[#1D4ED8]"
                 />
@@ -791,7 +791,7 @@ const BankSoal = ({ onNavigate, onLogout }) => {
               {newType === 'pilihan_ganda' ? (
                 <div className="space-y-3">
                   <label className="block text-xs font-semibold text-[#475569] uppercase tracking-[0.04em]">
-                    Pilihan Jawaban (Pilih radio untuk jawaban benar)
+                    Pilihan Jawaban (tandai tombol di kiri untuk jawaban benar)
                   </label>
                   {['A', 'B', 'C', 'D'].map((key) => (
                     <div key={key} className="flex items-center gap-3">

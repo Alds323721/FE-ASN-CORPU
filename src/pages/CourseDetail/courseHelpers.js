@@ -47,7 +47,7 @@ export const getQuizBadges = (tipeSoalList = []) => {
     badges.push({ label: 'TTS', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' });
   }
   if (tipeSoalList.includes('drag_drop')) {
-    badges.push({ label: 'Drag & Drop', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' });
+    badges.push({ label: 'Lengkapi Kalimat', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' });
   }
   if (tipeSoalList.includes('pilihan_berbobot')) {
     badges.push({ label: 'Berbobot', color: 'bg-amber-50 text-amber-700 border-amber-200' });

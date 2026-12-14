@@ -215,7 +215,7 @@ describe('AdminKomunitasDashboard Light Frosted Glassmorphism UI & Behavior', ()
     fireEvent.click(screen.getByRole('button', { name: /Kelola Semua Pelatihan/i }));
     expect(onNavigate).toHaveBeenCalledWith('pelatihan-saya');
 
-    fireEvent.click(screen.getByRole('button', { name: /Lihat Laporan Progress Lengkap/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Lihat Laporan Progres Lengkap/i }));
     expect(onNavigate).toHaveBeenCalledWith('laporan-progress');
 
     fireEvent.click(screen.getByRole('button', { name: /Kelola Kursus Etika Birokrasi Digital/i }));

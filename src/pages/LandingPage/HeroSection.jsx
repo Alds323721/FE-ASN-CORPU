@@ -233,7 +233,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                 <div className="relative group shrink-0 flex flex-col items-center animate-entrance-pop [animation-delay:640ms]">
                   <div className="animate-float flex flex-col items-center">
                     <div className="z-30 mb-2 sm:mb-2.5 px-2.5 sm:px-3 py-0.5 rounded-full bg-[#5661F6] text-white text-[7px] sm:text-[7.5px] lg:text-[8px] font-black tracking-normal uppercase shadow-md border border-white/30 select-none whitespace-nowrap">
-                      KNOWLEDGE REPOSITORY
+                      REPOSITORI PENGETAHUAN
                     </div>
 
                     <div className="relative">
@@ -257,7 +257,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                           type="button"
                           onClick={handleKmsClick}
                           className="relative flex flex-col items-center justify-center w-22 h-22 sm:w-26 sm:h-26 lg:w-24 lg:h-24 xl:w-26 xl:h-26 rounded-full bg-gradient-to-b from-white via-[#F5F7FF] to-[#EEF2FF] border-2 border-indigo-200/90 text-[#1D315F] cursor-pointer active:scale-95 transition-all duration-200 text-center p-2 overflow-hidden z-10"
-                          title="Masuk ke Knowledge Management System (KMS)"
+                          title="Masuk ke Sistem Manajemen Pengetahuan (KMS)"
                         >
                           <div className="w-9 h-9 sm:w-11 sm:h-11 lg:w-10 lg:h-10 xl:w-11 xl:h-11 rounded-full border border-indigo-300/60 bg-indigo-50/70 flex items-center justify-center mb-1 group-hover:bg-indigo-100/80 transition-colors">
                             <BookMarked className="w-5 h-5 sm:w-6 sm:h-6 lg:w-5 lg:h-5 xl:w-5.5 xl:h-5.5 text-[#5661F6] stroke-[2.2]" />
@@ -289,7 +289,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                     </div>
                     <div className="min-w-0">
                       <h4 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Modul Pembelajaran</h4>
-                      <p className="text-[10px] xl:text-[11px] text-gray-500 leading-tight">Akses berbagai materi pengembangan</p>
+                      <p className="text-[10px] xl:text-[11px] text-gray-500 leading-tight">Akses modul pelatihan sesuai bidang kerja</p>
                     </div>
                   </div>
                 </div>
@@ -337,7 +337,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                     </div>
                     <div className="min-w-0">
                       <h4 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Sertifikat</h4>
-                      <p className="text-[10px] xl:text-[11px] text-gray-500 leading-tight">Pantau pencapaian pembelajaran</p>
+                      <p className="text-[10px] xl:text-[11px] text-gray-500 leading-tight">Unduh sertifikat resmi setelah lulus pelatihan</p>
                     </div>
                   </div>
                 </div>
@@ -369,7 +369,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                     </div>
                     <div className="min-w-0">
                       <h4 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Informasi Terbaru</h4>
-                      <p className="text-[10px] xl:text-[11px] text-gray-500 leading-tight">Berita agenda & pengumuman terkini</p>
+                      <p className="text-[10px] xl:text-[11px] text-gray-500 leading-tight">Berita, agenda, dan pengumuman kedinasan</p>
                     </div>
                   </div>
                 </div>
@@ -429,7 +429,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Modul Pembelajaran</h4>
-                  <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">Akses berbagai materi pengembangan</p>
+                  <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">Akses modul pelatihan sesuai bidang kerja</p>
                 </div>
               </div>
             </div>
@@ -477,7 +477,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Sertifikat</h4>
-                  <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">Pantau pencapaian pembelajaran</p>
+                  <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">Unduh sertifikat resmi setelah lulus pelatihan</p>
                 </div>
               </div>
             </div>
@@ -509,7 +509,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Informasi Terbaru</h4>
-                  <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">Berita agenda & pengumuman terkini</p>
+                  <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">Berita, agenda, dan pengumuman kedinasan</p>
                 </div>
               </div>
             </div>
@@ -523,10 +523,10 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
             type="button"
             onClick={scrollToContent}
             className="group inline-flex flex-col items-center gap-1.5 py-1.5 px-4 rounded-full text-gray-500 hover:text-[#1D315F] hover:bg-white/70 transition-all cursor-pointer select-none"
-            title="Gulir ke bawah untuk eksplorasi materi"
+            title="Gulir ke daftar kategori pelatihan"
           >
             <span className="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-gray-500 group-hover:text-[#1D315F] transition-colors">
-              Gulir Ke Bawah
+              Gulir ke Bawah
             </span>
             <div className="w-5 h-8 rounded-full border-2 border-gray-400 group-hover:border-[#1D315F] flex items-start justify-center p-1 transition-colors shadow-2xs">
               <div className="w-1.5 h-2 rounded-full bg-amber-500 group-hover:bg-[#1D315F] animate-mouse-scroll" />

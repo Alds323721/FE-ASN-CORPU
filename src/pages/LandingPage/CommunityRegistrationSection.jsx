@@ -214,7 +214,7 @@ export default function CommunityRegistrationSection() {
           setErrors(prev => ({ ...prev, nip_ketua: null, nama_ketua: null }));
         } else {
           setKetuaVerified(null);
-          setErrors(prev => ({ ...prev, nip_ketua: 'NIP ketua tidak ditemukan di database pegawai.' }));
+          setErrors(prev => ({ ...prev, nip_ketua: 'NIP ketua tidak ditemukan dalam data kepegawaian.' }));
         }
       } catch {
         if (FALLBACK_PEGAWAI[numericVal]) {
@@ -304,7 +304,7 @@ export default function CommunityRegistrationSection() {
           setErrors(prev => ({ ...prev, nip_admin: null, nama_admin: null }));
         } else {
           setAdminVerified(null);
-          setErrors(prev => ({ ...prev, nip_admin: 'NIP admin tidak ditemukan di database pegawai.' }));
+          setErrors(prev => ({ ...prev, nip_admin: 'NIP admin tidak ditemukan dalam data kepegawaian.' }));
         }
       } catch {
         if (FALLBACK_PEGAWAI[numericVal]) {
@@ -379,12 +379,12 @@ export default function CommunityRegistrationSection() {
 
     if (name === 'nama_ketua' && ketuaVerified) {
       if (!isNameMatching(value, ketuaVerified.nama_lengkap)) {
-        setErrors(prev => ({ ...prev, nama_ketua: `Nama tidak sesuai data database (${ketuaVerified.nama_lengkap})` }));
+        setErrors(prev => ({ ...prev, nama_ketua: `Nama tidak sesuai dengan data kepegawaian (${ketuaVerified.nama_lengkap})` }));
       }
     }
     if (name === 'nama_admin' && adminVerified) {
       if (!isNameMatching(value, adminVerified.nama_lengkap)) {
-        setErrors(prev => ({ ...prev, nama_admin: `Nama tidak sesuai data database (${adminVerified.nama_lengkap})` }));
+        setErrors(prev => ({ ...prev, nama_admin: `Nama tidak sesuai dengan data kepegawaian (${adminVerified.nama_lengkap})` }));
       }
     }
   };
@@ -420,7 +420,7 @@ export default function CommunityRegistrationSection() {
       Swal.fire({
         icon: 'warning',
         title: 'File Terlalu Besar',
-        text: 'Ukuran foto thumbnail maksimal 2MB. Silakan pilih gambar lain yang lebih kecil.',
+        text: 'Ukuran foto sampul maksimal 2 MB. Silakan pilih gambar lain yang lebih kecil.',
         confirmButtonColor: '#006A63'
       });
       e.target.value = '';
@@ -443,16 +443,16 @@ export default function CommunityRegistrationSection() {
     const newErrors = {};
 
     if (!formData.nama_komunitas.trim()) {
-      newErrors.nama_komunitas = 'Silakan pilih nama komunitas dari daftar dropdown.';
+      newErrors.nama_komunitas = 'Silakan pilih nama komunitas dari daftar pilihan.';
     }
 
     // Validasi Pengurus: Ketua Komunitas
     if (!formData.nip_ketua || formData.nip_ketua.length !== 18) {
       newErrors.nip_ketua = 'NIP ketua harus berjumlah 18 digit angka.';
     } else if (!ketuaVerified) {
-      newErrors.nip_ketua = 'Data Ketua Komunitas tidak ditemukan di database pegawai.';
+      newErrors.nip_ketua = 'Data Ketua Komunitas tidak ditemukan dalam data kepegawaian.';
     } else if (!isNameMatching(formData.nama_ketua, ketuaVerified.nama_lengkap)) {
-      newErrors.nama_ketua = `Nama ketua tidak cocok dengan data database (${ketuaVerified.nama_lengkap}).`;
+      newErrors.nama_ketua = `Nama ketua tidak cocok dengan data kepegawaian (${ketuaVerified.nama_lengkap}).`;
     }
 
     if (!formData.nama_ketua.trim()) {
@@ -465,9 +465,9 @@ export default function CommunityRegistrationSection() {
     } else if (formData.nip_admin === formData.nip_ketua) {
       newErrors.nip_admin = 'Ketua dan Admin Komunitas tidak boleh pegawai yang sama.';
     } else if (!adminVerified) {
-      newErrors.nip_admin = 'Data Admin Komunitas tidak ditemukan di database pegawai.';
+      newErrors.nip_admin = 'Data Admin Komunitas tidak ditemukan dalam data kepegawaian.';
     } else if (!isNameMatching(formData.nama_admin, adminVerified.nama_lengkap)) {
-      newErrors.nama_admin = `Nama admin tidak cocok dengan data database (${adminVerified.nama_lengkap}).`;
+      newErrors.nama_admin = `Nama admin tidak cocok dengan data kepegawaian (${adminVerified.nama_lengkap}).`;
     }
 
     if (!formData.nama_admin.trim()) {
@@ -483,7 +483,7 @@ export default function CommunityRegistrationSection() {
     }
 
     if (!thumbnailFile) {
-      newErrors.thumbnail = 'Foto thumbnail wajib diunggah (maks 2MB).';
+      newErrors.thumbnail = 'Foto sampul wajib diunggah (maks. 2 MB).';
     }
 
     setErrors(newErrors);
@@ -497,7 +497,7 @@ export default function CommunityRegistrationSection() {
       Swal.fire({
         icon: 'warning',
         title: 'Pengurus Tidak Terverifikasi',
-        text: 'Data Ketua dan Admin Komunitas wajib terdaftar di database pegawai dan namanya harus sesuai.',
+        text: 'Data Ketua dan Admin Komunitas wajib terdaftar dalam data kepegawaian dan namanya harus sesuai.',
         confirmButtonColor: '#006A63'
       });
       return;
@@ -528,10 +528,10 @@ export default function CommunityRegistrationSection() {
           <div class="text-left text-sm text-gray-600 mt-2 space-y-2">
             <p>Pendaftaran komunitas <b>${formData.nama_komunitas}</b> telah diterima sistem.</p>
             <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-800 text-xs">
-              <span class="font-bold">Status:</span> Menunggu Verifikasi & Approval Admin BKPSDM.
+              <span class="font-bold">Status:</span> Menunggu verifikasi dan persetujuan Admin BKPSDM.
             </div>
             <p class="text-xs text-gray-500">
-              Nama komunitas ini sementara otomatis tidak tersedia di menu pilihan pendaftaran. Setelah disetujui (ACC) oleh Admin BKPSDM, komunitas akan otomatis tayang di Halaman Komunitas User.
+              Nama komunitas ini untuk sementara tidak ditampilkan di daftar pendaftaran. Setelah disetujui Admin BKPSDM, komunitas akan tampil di halaman Komunitas peserta.
             </p>
           </div>
         `,
@@ -628,17 +628,17 @@ export default function CommunityRegistrationSection() {
                   </div>
                   <div>
                     <h3 className="text-base sm:text-lg font-bold text-[#1D315F]">Informasi Dasar Komunitas</h3>
-                    <p className="text-xs text-gray-500 font-normal">Identitas, master jabatan fungsional, dan kapasitas anggota</p>
+                    <p className="text-xs text-gray-500 font-normal">Pilih nama komunitas, rumpun jabatan, dan perkiraan jumlah anggota</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={fetchAvailableNames}
                   className="group inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-amber-300 text-[#1D315F] hover:text-[#1D315F] border border-slate-200 hover:border-amber-300 font-bold text-xs shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer active:scale-95"
-                  title="Muat ulang daftar nama tersedia dari server"
+                  title="Muat ulang daftar nama komunitas yang tersedia"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isLoadingNames ? 'animate-spin' : ''}`} />
-                  <span className="hidden sm:inline">Refresh Nama</span>
+                  <span className="hidden sm:inline">Muat Ulang Daftar</span>
                 </button>
               </div>
 
@@ -647,7 +647,7 @@ export default function CommunityRegistrationSection() {
                 {/* Nama Komunitas (Searchable Dropdown dari Excel JF) */}
                 <div className="md:col-span-2 relative" ref={dropdownRef}>
                   <label className="block text-xs sm:text-sm font-bold text-[#1D315F] mb-1.5">
-                    Nama Komunitas (Master Jabatan Fungsional) <span className="text-rose-500">*</span>
+                    Nama Komunitas (Daftar Jabatan Fungsional) <span className="text-rose-500">*</span>
                   </label>
 
                   {/* Trigger Box Dropdown */}
@@ -661,7 +661,7 @@ export default function CommunityRegistrationSection() {
                       }`}
                   >
                     <span className={formData.nama_komunitas ? 'font-bold text-[#1D315F]' : 'text-gray-400'}>
-                      {formData.nama_komunitas || (isLoadingNames ? 'Memuat daftar komunitas...' : '-- Pilih Nama Komunitas JF --')}
+                      {formData.nama_komunitas || (isLoadingNames ? 'Memuat daftar komunitas...' : 'Pilih nama komunitas jabatan fungsional')}
                     </span>
                     <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-[#006A63]' : ''}`} />
                   </div>
@@ -741,7 +741,7 @@ export default function CommunityRegistrationSection() {
                     <option value="JPT">JPT (Jabatan Pimpinan Tinggi)</option>
                     <option value="UMUM">UMUM (Terbuka untuk Seluruh Rumpun ASN)</option>
                   </select>
-                  <p className="text-[11px] text-gray-400 mt-1">Otomatis terpilih JF sesuai master nama komunitas.</p>
+                  <p className="text-[11px] text-gray-400 mt-1">Terisi otomatis mengikuti rumpun nama komunitas yang dipilih.</p>
                 </div>
 
                 {/* Jumlah Anggota Awal */}
@@ -811,11 +811,11 @@ export default function CommunityRegistrationSection() {
                     {ketuaVerified ? (
                       <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full flex items-center gap-1.5 border border-emerald-200 shadow-2xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Terverifikasi di DB
+                        <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Terverifikasi
                       </span>
                     ) : formData.nip_ketua.length === 18 && !isLookingUpKetua ? (
                       <span className="text-[10px] font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full flex items-center gap-1 border border-rose-200">
-                        <AlertCircle className="w-3 h-3 text-rose-600" /> Tidak Ditemukan di DB
+                        <AlertCircle className="w-3 h-3 text-rose-600" /> NIP Tidak Ditemukan
                       </span>
                     ) : null}
                   </div>
@@ -836,7 +836,7 @@ export default function CommunityRegistrationSection() {
                       maxLength="18"
                       value={formData.nip_ketua}
                       onChange={(e) => handleNipKetuaChange(e.target.value)}
-                      placeholder="198001012005011001"
+                      placeholder="Masukkan 18 digit NIP"
                       className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-gray-800 bg-white focus:outline-none transition-all font-mono ${errors.nip_ketua
                           ? 'border-rose-400 ring-1 ring-rose-200'
                           : 'border-slate-200 focus:border-[#006A63] focus:ring-2 focus:ring-[#006A63]/20'
@@ -846,7 +846,7 @@ export default function CommunityRegistrationSection() {
                       {errors.nip_ketua ? (
                         <span className="text-rose-500 font-medium">{errors.nip_ketua}</span>
                       ) : (
-                        <span className="text-gray-400">Masukkan 18 digit untuk auto-fill</span>
+                        <span className="text-gray-400">Masukkan 18 digit NIP untuk pengisian otomatis</span>
                       )}
                       <span className="text-gray-400 font-mono">{formData.nip_ketua.length}/18</span>
                     </div>
@@ -855,7 +855,7 @@ export default function CommunityRegistrationSection() {
                   {/* Nama Ketua dengan Search Suggestions */}
                   <div className="relative">
                     <label className="block text-xs font-bold text-gray-700 mb-1.5">
-                      Nama Lengkap & Gelar <span className="text-rose-500">*</span>
+                      Nama Lengkap & Gelar Ketua <span className="text-rose-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -910,11 +910,11 @@ export default function CommunityRegistrationSection() {
                     {adminVerified ? (
                       <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full flex items-center gap-1.5 border border-emerald-200 shadow-2xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Terverifikasi di DB
+                        <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Terverifikasi
                       </span>
                     ) : formData.nip_admin.length === 18 && !isLookingUpAdmin ? (
                       <span className="text-[10px] font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full flex items-center gap-1 border border-rose-200">
-                        <AlertCircle className="w-3 h-3 text-rose-600" /> Tidak Ditemukan di DB
+                        <AlertCircle className="w-3 h-3 text-rose-600" /> NIP Tidak Ditemukan
                       </span>
                     ) : null}
                   </div>
@@ -935,7 +935,7 @@ export default function CommunityRegistrationSection() {
                       maxLength="18"
                       value={formData.nip_admin}
                       onChange={(e) => handleNipAdminChange(e.target.value)}
-                      placeholder="199205152015021002"
+                      placeholder="Masukkan 18 digit NIP"
                       className={`w-full px-3.5 py-2.5 rounded-xl border text-sm text-gray-800 bg-white focus:outline-none transition-all font-mono ${errors.nip_admin
                           ? 'border-rose-400 ring-1 ring-rose-200'
                           : 'border-slate-200 focus:border-[#006A63] focus:ring-2 focus:ring-[#006A63]/20'
@@ -945,7 +945,7 @@ export default function CommunityRegistrationSection() {
                       {errors.nip_admin ? (
                         <span className="text-rose-500 font-medium">{errors.nip_admin}</span>
                       ) : (
-                        <span className="text-gray-400">Masukkan 18 digit untuk auto-fill</span>
+                        <span className="text-gray-400">Masukkan 18 digit NIP untuk pengisian otomatis</span>
                       )}
                       <span className="text-gray-400 font-mono">{formData.nip_admin.length}/18</span>
                     </div>
@@ -954,7 +954,7 @@ export default function CommunityRegistrationSection() {
                   {/* Nama Admin dengan Search Suggestions */}
                   <div className="relative">
                     <label className="block text-xs font-bold text-gray-700 mb-1.5">
-                      Nama Lengkap Admin <span className="text-rose-500">*</span>
+                      Nama Lengkap & Gelar Admin <span className="text-rose-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -1009,8 +1009,8 @@ export default function CommunityRegistrationSection() {
                   3
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-[#1D315F]">Foto Thumbnail Komunitas</h3>
-                  <p className="text-xs text-gray-500 font-normal">Identitas visual komunitas yang akan tayang pada katalog publik (Maks. 2MB)</p>
+                  <h3 className="text-base sm:text-lg font-bold text-[#1D315F]">Foto Sampul Komunitas</h3>
+                  <p className="text-xs text-gray-500 font-normal">Identitas visual komunitas yang tampil pada katalog publik (Maks. 2 MB)</p>
                 </div>
               </div>
 
@@ -1019,7 +1019,7 @@ export default function CommunityRegistrationSection() {
                 <div className="relative w-44 h-28 sm:w-52 sm:h-32 rounded-xl overflow-hidden bg-white border border-slate-200 shrink-0 flex items-center justify-center shadow-md">
                   {thumbnailPreview ? (
                     <>
-                      <img src={thumbnailPreview} alt="Preview Thumbnail" className="w-full h-full object-cover" />
+                      <img src={thumbnailPreview} alt="Pratinjau foto sampul" className="w-full h-full object-cover" />
                       <button
                         type="button"
                         onClick={handleRemoveThumbnail}
@@ -1032,7 +1032,7 @@ export default function CommunityRegistrationSection() {
                   ) : (
                     <div className="text-center p-3 text-slate-400">
                       <ImageIcon className="w-8 h-8 mx-auto mb-1 stroke-1 text-slate-300" />
-                      <span className="text-[11px] font-medium">Belum ada thumbnail</span>
+                      <span className="text-[11px] font-medium">Belum ada foto sampul</span>
                     </div>
                   )}
                 </div>
@@ -1042,7 +1042,7 @@ export default function CommunityRegistrationSection() {
                   <label className="inline-block cursor-pointer">
                     <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#006A63] hover:bg-[#00544f] text-white rounded-xl text-xs sm:text-sm font-bold shadow-md shadow-teal-900/15 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
                       <Upload className="w-4 h-4" />
-                      <span>Pilih Foto Thumbnail</span>
+                      <span>Pilih Foto Sampul</span>
                     </span>
                     <input
                       type="file"
@@ -1055,9 +1055,9 @@ export default function CommunityRegistrationSection() {
 
                   <div className="mt-2.5 text-xs text-gray-500 space-y-0.5 font-medium">
                     <p className="font-bold text-[#1D315F]">Persyaratan Gambar:</p>
-                    <p>• Format: JPG, JPEG, PNG, atau WEBP</p>
+                    <p>• Format: JPG, PNG, atau WEBP</p>
                     <p>• Ukuran maksimal: <span className="font-bold text-[#006A63]">2 MB (2048 KB)</span></p>
-                    <p>• Disarankan rasio landscape (16:9 atau 4:3) untuk hasil optimal di halaman katalog.</p>
+                    <p>• Disarankan rasio mendatar (16:9 atau 4:3) agar tampil proporsional di halaman katalog.</p>
                   </div>
 
                   {errors.thumbnail && (
@@ -1096,7 +1096,7 @@ export default function CommunityRegistrationSection() {
                 ) : (
                   <>
                     <CheckCircle2 className="w-4.5 h-4.5 stroke-[2.5]" />
-                    <span>Daftarkan Komunitas Sekarang</span>
+                    <span>Kirim Pendaftaran Komunitas</span>
                   </>
                 )}
               </button>

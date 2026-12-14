@@ -23,7 +23,7 @@ const CourseEvaluationSection = ({
         <div>
           <h3 className="text-sm font-bold text-[#1E293B] mb-1">Kuis Evaluasi per Modul</h3>
           <p className="text-xs text-[#475569] mb-4">
-            Setiap modul wajib memiliki minimal 1 kuis pemahaman sebelum kursus diajukan approval.
+            Setiap modul wajib memiliki minimal 1 kuis pemahaman sebelum kursus diajukan untuk persetujuan.
           </p>
 
           <div className="space-y-3">
@@ -77,7 +77,7 @@ const CourseEvaluationSection = ({
                           </div>
                           <p className="text-[11px] text-[#475569]">
                             {hasEvalQuiz
-                              ? `Durasi: ${evalQuiz?.durasi_menit || 15}m • KKM: ${evalQuiz?.nilai_kelulusan ?? 70}% • Percobaan: ${evalQuiz?.maks_percobaan === 0 ? 'Tanpa Batas' : `${evalQuiz?.maks_percobaan ?? 3}x`}`
+                              ? `Durasi: ${evalQuiz?.durasi_menit || 15} menit • KKM: ${evalQuiz?.nilai_kelulusan ?? 70}% • Percobaan: ${evalQuiz?.maks_percobaan === 0 ? 'Tanpa Batas' : `${evalQuiz?.maks_percobaan ?? 3}x`}`
                               : 'Kuis evaluasi pemahaman modul dengan sistem salah & benar.'}
                           </p>
                         </div>
@@ -129,7 +129,7 @@ const CourseEvaluationSection = ({
                           </div>
                           <p className="text-[11px] text-[#475569]">
                             {hasWeightedQuiz
-                              ? `Durasi: ${weightedQuiz?.durasi_menit || 15}m • Penilaian Bobot Nilai • Percobaan: ${weightedQuiz?.maks_percobaan === 0 ? 'Tanpa Batas' : `${weightedQuiz?.maks_percobaan ?? 3}x`}`
+                              ? `Durasi: ${weightedQuiz?.durasi_menit || 15} menit • Penilaian Berbobot • Percobaan: ${weightedQuiz?.maks_percobaan === 0 ? 'Tanpa Batas' : `${weightedQuiz?.maks_percobaan ?? 3}x`}`
                               : 'Kuis dengan bobot nilai tiap butir & opsi jawaban (asesmen / skala nilai).'}
                           </p>
                         </div>
@@ -170,14 +170,14 @@ const CourseEvaluationSection = ({
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-bold text-[#1E293B]">Konfigurasi Post Test Akhir</h3>
-              <p className="text-xs text-[#475569]">Evaluasi kelulusan komprehensif setelah seluruh modul diselesaikan.</p>
+              <p className="text-xs text-[#475569]">Evaluasi kelulusan akhir setelah seluruh modul diselesaikan.</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-xs font-semibold text-[#1E293B] mb-1.5">
-                Nilai Kelulusan (Passing Grade)
+                Nilai Kelulusan
               </label>
               <div className="relative">
                 <input
@@ -208,7 +208,7 @@ const CourseEvaluationSection = ({
                   }`}
                 >
                   {Number(postTest?.maks_percobaan ?? 3) === 0
-                    ? '∞ Tanpa Batas (Unlimited)'
+                    ? 'Tanpa Batas'
                     : `Maks. ${postTest?.maks_percobaan ?? 3} Kali`}
                 </span>
               </div>
@@ -217,7 +217,7 @@ const CourseEvaluationSection = ({
                   type="number"
                   min="0"
                   disabled={isReadOnly}
-                  placeholder="Isi 0 untuk Unlimited atau ketik jumlah batas..."
+                  placeholder="Isi 0 untuk tanpa batas atau ketik jumlah percobaan"
                   value={postTest?.maks_percobaan ?? 3}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -234,14 +234,14 @@ const CourseEvaluationSection = ({
                   className="w-full px-3.5 py-2 pr-20 bg-white/85 border border-slate-300/80 rounded-[12px] text-sm text-[#1E293B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8] disabled:bg-slate-100/70 disabled:text-[#475569]"
                 />
                 <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-[#475569] font-semibold pointer-events-none">
-                  {Number(postTest?.maks_percobaan ?? 3) === 0 ? 'Unlimited' : 'Kali'}
+                  {Number(postTest?.maks_percobaan ?? 3) === 0 ? 'Tanpa Batas' : 'Kali'}
                 </span>
               </div>
               {!isReadOnly && (
                 <div className="flex flex-wrap items-center gap-1.5 mt-2">
                   <span className="text-[10px] text-[#475569] mr-1">Pilihan Cepat:</span>
                   {[
-                    { label: '0 (Unlimited)', value: 0 },
+                    { label: '0 (Tanpa Batas)', value: 0 },
                     { label: '1x', value: 1 },
                     { label: '2x', value: 2 },
                     { label: '3x', value: 3 },
@@ -273,7 +273,7 @@ const CourseEvaluationSection = ({
                 </div>
               )}
               <span className="text-[10px] text-[#475569] mt-1 block">
-                Isi <b>0</b> untuk tanpa batasan percobaan (Unlimited), atau ketik bebas angka batas maksimal percobaan.
+                Isi <b>0</b> untuk tanpa batas percobaan, atau ketik jumlah maksimal percobaan.
               </span>
             </div>
           </div>
@@ -286,7 +286,7 @@ const CourseEvaluationSection = ({
           <div>
             <h3 className="text-sm font-bold text-[#1E293B] mb-1">Bank Soal Post Test</h3>
             <p className="text-xs text-[#475569]">
-              Total <span className="font-bold text-[#1D4ED8]">{postTest?.soal_post_test?.length || 0} Pertanyaan</span> telah dikonfigurasi pada Bank Soal kursus ini.
+              Terdapat <span className="font-bold text-[#1D4ED8]">{postTest?.soal_post_test?.length || 0} pertanyaan</span> di Bank Soal kursus ini.
             </p>
           </div>
           {!isReadOnly && (

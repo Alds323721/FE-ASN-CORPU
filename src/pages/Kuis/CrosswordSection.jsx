@@ -20,15 +20,15 @@ export default function CrosswordSection({
         <div>
           <h2 className="text-xl md:text-2xl font-bold text-[#1D315F] flex items-center gap-2">
             <Grid className="w-6 h-6 text-[#006A63]" />
-            Game Teka-Teki Silang (TTS)
+            Teka-Teki Silang (TTS)
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
-            Klik pada kotak TTS atau klik nomor petunjuk (mendatar / menurun), lalu ketik huruf jawabannya.
+            Klik kotak TTS atau nomor petunjuk (mendatar/menurun), lalu ketik huruf jawabannya.
           </p>
         </div>
         <div className="text-xs bg-teal-50 text-[#006A63] font-bold px-3 py-1.5 rounded-lg border border-teal-200 self-start sm:self-auto flex items-center gap-1.5">
           <Check className="w-4 h-4 text-[#006A63]" />
-          {completedWordsCount} dari {ttsQuestions.length} Kata Terisi Lengkap
+          {completedWordsCount} dari {ttsQuestions.length} Kata Terisi
         </div>
       </div>
 
@@ -42,14 +42,14 @@ export default function CrosswordSection({
       {/* Submit Button Section for TTS */}
       <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="text-xs text-gray-500">
-          Pastikan seluruh kata terisi sebelum menyelesaikan kuis. Klik <b>Submit Kuis</b> jika sudah selesai.
+          Pastikan seluruh kata sudah terisi, lalu klik <b>Kumpulkan Kuis</b>.
         </div>
         <button
           onClick={() => handleSubmit(false)}
           disabled={submitting}
           className="w-full sm:w-auto px-8 py-3 bg-red-500 text-white font-semibold rounded-md hover:bg-red-600 transition-colors shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 text-sm cursor-pointer"
         >
-          {submitting ? 'Mengumpulkan...' : 'Submit Kuis'}
+          {submitting ? 'Mengumpulkan...' : 'Kumpulkan Kuis'}
         </button>
       </div>
     </div>

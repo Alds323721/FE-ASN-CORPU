@@ -1087,7 +1087,7 @@ const UserManagement = ({ onNavigate, onLogout }) => {
               icon={CheckCircle}
               colorClass="bg-teal-500/20 border-teal-400/30 text-teal-300"
               iconColorClass="text-teal-300"
-              trendText="Status aktif aktifasi"
+              trendText="Akun berstatus aktif"
               delay={80}
               isEntered={hasEntered}
             />
@@ -1597,7 +1597,7 @@ const UserManagement = ({ onNavigate, onLogout }) => {
                       onChange={e => setFormData({ ...formData, rumpun_jabatan: e.target.value })}
                       className={`${simpegLockedFieldClass} [&>option]:bg-slate-900 [&>option]:text-white`}
                     >
-                      <option value="">-- Terisi otomatis dari SIMPEG --</option>
+                      <option value="">Terisi otomatis dari SIMPEG</option>
                       <option value="JPT">JPT (Jabatan Pimpinan Tinggi)</option>
                       <option value="JA">JA (Jabatan Administrasi)</option>
                       <option value="JF">JF (Jabatan Fungsional)</option>
@@ -1823,7 +1823,7 @@ const UserManagement = ({ onNavigate, onLogout }) => {
                       onChange={e => setSelectedUser({ ...selectedUser, rumpun_jabatan: e.target.value })}
                       className="w-full bg-white/[0.06] hover:bg-white/[0.09] focus:bg-white/[0.12] border border-white/[0.12] rounded-2xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-teal-400/70 focus:ring-2 focus:ring-teal-400/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] transition-all font-sk-modernist [&>option]:bg-slate-900 [&>option]:text-white"
                     >
-                      <option value="">-- Pilih Rumpun Jabatan --</option>
+                      <option value="">Pilih Rumpun Jabatan</option>
                       <option value="JPT">JPT (Jabatan Pimpinan Tinggi)</option>
                       <option value="JA">JA (Jabatan Administrasi)</option>
                       <option value="JF">JF (Jabatan Fungsional)</option>
@@ -1843,7 +1843,7 @@ const UserManagement = ({ onNavigate, onLogout }) => {
                       value={selectedUser.unit_kerja || ''}
                       onChange={e => setSelectedUser({ ...selectedUser, unit_kerja: e.target.value })}
                       className="w-full bg-white/[0.06] hover:bg-white/[0.09] focus:bg-white/[0.12] border border-white/[0.12] rounded-2xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-teal-400/70 focus:ring-2 focus:ring-teal-400/20 shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] transition-all font-sk-modernist"
-                      placeholder="Dinas Komunikasi dan Informatika"
+                      placeholder="Contoh: Dinas Komunikasi dan Informatika"
                     />
                   </div>
                   <div>

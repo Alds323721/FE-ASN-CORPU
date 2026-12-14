@@ -175,7 +175,7 @@ export default function CommunityTableSection() {
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>Aktif / Disetujui</span>
+            <span>Aktif</span>
           </span>
         );
       case 'ditolak':
@@ -227,7 +227,7 @@ export default function CommunityTableSection() {
               <span>Komunitas Belajar ASN Buleleng</span>
             </div>
             <h2 id="community-table-heading" className="text-2xl sm:text-3xl font-extrabold text-[#1D315F] tracking-tight">
-              Tabel Ajukan Komunitas
+              Daftar Pengajuan Komunitas
             </h2>
             <p className="text-gray-500 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
               Daftar komunitas belajar yang telah didaftarkan dan sedang diverifikasi oleh BKPSDM.
@@ -262,7 +262,7 @@ export default function CommunityTableSection() {
                   setSearch(e.target.value);
                   setCurrentPage(1);
                 }}
-                placeholder="Cari nama komunitas atau rumpun jabatan..."
+                placeholder="Cari nama komunitas..."
                 className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-gray-50/70 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#006A63] focus:border-transparent transition-all"
               />
             </div>
@@ -297,7 +297,7 @@ export default function CommunityTableSection() {
                 className="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50/70 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#006A63] text-gray-700"
               >
                 <option value="all">Semua Status</option>
-                <option value="aktif">Aktif / Disetujui</option>
+                <option value="aktif">Aktif</option>
                 <option value="menunggu_persetujuan">Menunggu Verifikasi</option>
               </select>
             </div>
@@ -345,7 +345,7 @@ export default function CommunityTableSection() {
                       <div className="flex flex-col items-center justify-center gap-2">
                         <Users className="w-8 h-8 text-gray-300" />
                         <p className="font-semibold text-gray-600">Tidak ada pengajuan komunitas yang sesuai.</p>
-                        <p className="text-xs text-gray-400">Coba ubah kata kunci pencarian atau reset filter.</p>
+                        <p className="text-xs text-gray-400">Coba ubah kata kunci pencarian atau atur ulang filter.</p>
                       </div>
                     </td>
                   </tr>

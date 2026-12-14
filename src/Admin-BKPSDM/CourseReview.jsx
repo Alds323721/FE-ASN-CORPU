@@ -318,7 +318,9 @@ const CourseReview = ({ onNavigate, onLogout }) => {
       clearAdminPageCache('admin-dashboard');
       Toast.fire({
         icon: 'success',
-        title: `Validasi berhasil disimpan: ${status}`
+        title: status === 'disetujui'
+          ? 'Kursus berhasil disetujui dan dipublikasikan.'
+          : 'Permintaan revisi berhasil dikirim ke pengaju.'
       });
       if (onNavigate) onNavigate('course-validation');
     } catch (error) {
@@ -393,7 +395,13 @@ const CourseReview = ({ onNavigate, onLogout }) => {
                     : 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]'
                 }`}
               />
-              {(course.status || 'menunggu_approval').replace('_', ' ')}
+              {({
+                menunggu_approval: 'Menunggu Validasi',
+                dipublikasikan: 'Dipublikasikan',
+                disetujui: 'Dipublikasikan',
+                ditolak: 'Perlu Revisi',
+                draft: 'Draf',
+              }[course.status || 'menunggu_approval'] || (course.status || 'menunggu_approval').replace('_', ' '))}
             </span>
           </div>
 
@@ -462,7 +470,7 @@ const CourseReview = ({ onNavigate, onLogout }) => {
                     <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 font-urbanist">Pengaju Kursus</p>
                     <div className="flex flex-col">
                       <p className="font-bold text-white text-sm">
-                        {course.perancang?.nama_lengkap || (course.dirancang_oleh_pengguna_id ? `User #${course.dirancang_oleh_pengguna_id}` : '-')}
+                        {course.perancang?.nama_lengkap || (course.dirancang_oleh_pengguna_id ? `Pengguna #${course.dirancang_oleh_pengguna_id}` : '-')}
                       </p>
                       {course.perancang?.nip && (
                         <p className="text-xs text-slate-400 font-mono mt-0.5">NIP: {course.perancang.nip}</p>
@@ -524,7 +532,7 @@ const CourseReview = ({ onNavigate, onLogout }) => {
                     <p className="leading-relaxed">
                       {courseRequiresTte
                         ? 'Sertifikat akan memiliki masa tunggu (cooldown) 3 hari untuk proses penandatanganan elektronik di portal B-Sign BSrE, serta memuat rincian materi & JP pada Halaman 2.'
-                        : 'Sertifikat diterbitkan secara otomatis dan instan begitu peserta lulus ujian post-test (1 halaman lanskap dengan barcode verifikasi BKPSDM).'}
+                        : 'Sertifikat diterbitkan otomatis setelah peserta lulus post-test (1 halaman lanskap dengan barcode verifikasi BKPSDM).'}
                     </p>
                   </div>
                   <label className="flex items-center gap-2.5 cursor-pointer shrink-0 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] px-3.5 py-2 rounded-xl transition-colors">
@@ -577,7 +585,7 @@ const CourseReview = ({ onNavigate, onLogout }) => {
                           </div>
                         </div>
                         <p className="text-xs text-slate-200 italic bg-white/[0.04] p-2.5 rounded-xl border border-white/[0.08]">
-                          "{rev.teks_ulasan || 'Tanpa komentar teks'}"
+                          {rev.teks_ulasan ? `"${rev.teks_ulasan}"` : 'Tanpa komentar tertulis.'}
                         </p>
                       </div>
                     ))}

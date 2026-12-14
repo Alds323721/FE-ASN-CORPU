@@ -16,11 +16,11 @@ export default function NewsSection() {
   const allNews = [
     {
       id: 1,
-      title: "APEL PAGI, SATUKAN LANGKAH",
+      title: "Apel Pagi, Satukan Langkah",
       category: "Kedinasan",
       date: "07 September 2026",
       author: "Humas BKPSDM",
-      excerpt: "Meningkatkan kedisiplinan dan soliditas korps pegawai di lingkungan Pemkab Buleleng dalam menyukseskan program kerja terintegrasi.",
+      excerpt: "Apel pagi pegawai Pemkab Buleleng untuk memperkuat disiplin kerja dan koordinasi pelaksanaan tugas.",
       image: "https://bkpsdm.bulelengkab.go.id/uploads/konten/thumbnail/28_apel-pagi-satukan-langkah_2026-09-07-08-35-21.jpeg",
       url: "https://bkpsdm.bulelengkab.go.id/informasi/detail/berita/28_apel-pagi-satukan-langkah",
       iconColor: "text-blue-400"
@@ -31,7 +31,7 @@ export default function NewsSection() {
       category: "Sosial & Lingkungan",
       date: "04 September 2026",
       author: "Humas BKPSDM",
-      excerpt: "Wujud kepedulian nyata aparatur negara terhadap kelestarian ekosistem dan kebersihan lingkungan hidup di wilayah Kabupaten Buleleng.",
+      excerpt: "Pegawai BKPSDM Buleleng mengikuti kegiatan bersih lingkungan di wilayah Kabupaten Buleleng.",
       image: "https://bkpsdm.bulelengkab.go.id/uploads/konten/thumbnail/76_bkpsdm-buleleng-ikut-aksi-bersih-lingkungan_2026-09-04-08-31-45.jpeg",
       url: "https://bkpsdm.bulelengkab.go.id/informasi/detail/berita/76_bkpsdm-buleleng-ikut-aksi-bersih-lingkungan",
       iconColor: "text-emerald-400"
@@ -42,7 +42,7 @@ export default function NewsSection() {
       category: "Kepegawaian",
       date: "03 September 2026",
       author: "Humas BKPSDM",
-      excerpt: "Sinkronisasi dan pemadanan data kepesertaan Tabungan Perumahan Rakyat guna memastikan transparansi dan keakuratan hak ASN.",
+      excerpt: "Pemadanan data kepesertaan Tabungan Perumahan Rakyat untuk menjaga ketepatan data hak ASN.",
       image: "https://bkpsdm.bulelengkab.go.id/uploads/konten/thumbnail/82_rekonsiliasi-data-peserta-tapera-2026_08-44-08.jpeg",
       url: "https://bkpsdm.bulelengkab.go.id/informasi/detail/berita/82_rekonsiliasi-data-peserta-tapera-2026",
       iconColor: "text-amber-400"
@@ -68,7 +68,7 @@ export default function NewsSection() {
               Berita & Agenda Terkini
             </h2>
             <p className="text-gray-600 text-xs sm:text-sm md:text-base mt-2.5 leading-relaxed font-medium">
-              Ikuti liputan kegiatan, agenda resmi kedinasan, dan pembaruan kebijakan pengembangan kompetensi ASN Kabupaten Buleleng.
+              Ikuti informasi kegiatan kedinasan dan pembaruan kebijakan pengembangan kompetensi ASN Kabupaten Buleleng.
             </p>
           </ScrollReveal>
 
@@ -80,7 +80,7 @@ export default function NewsSection() {
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-amber-300 text-[#1D315F] hover:text-[#1D315F] border border-slate-200 hover:border-amber-300 font-bold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer"
             >
-              <span>Kunjungi Website BKPSDM Buleleng</span>
+              <span>Situs Resmi BKPSDM Buleleng</span>
               <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
           </ScrollReveal>
@@ -193,8 +193,8 @@ export default function NewsSection() {
                 <Newspaper className="w-5.5 h-5.5 text-amber-300" />
               </div>
               <div>
-                <h4 className="text-sm sm:text-base font-bold text-white">Ingin Mengetahui Agenda & Informasi Lengkap Lainnya?</h4>
-                <p className="text-xs sm:text-sm text-blue-100/80 font-normal">Kunjungi website resmi BKPSDM Kabupaten Buleleng untuk mengakses informasi layanan, publikasi, dan pengumuman kepegawaian.</p>
+                <h4 className="text-sm sm:text-base font-bold text-white">Agenda dan Pengumuman Kepegawaian Lainnya</h4>
+                <p className="text-xs sm:text-sm text-blue-100/80 font-normal">Buka laman resmi BKPSDM Kabupaten Buleleng untuk melihat layanan dan pengumuman kepegawaian.</p>
               </div>
             </div>
             <a
@@ -203,7 +203,7 @@ export default function NewsSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#1D315F] hover:bg-amber-300 hover:text-[#1D315F] font-bold text-xs sm:text-sm transition-all duration-200 shrink-0 shadow-md cursor-pointer"
             >
-              <span>Kunjungi Website BKPSDM Buleleng</span>
+              <span>Buka Situs BKPSDM Buleleng</span>
               <ExternalLink className="w-4 h-4" />
             </a>
           </div>

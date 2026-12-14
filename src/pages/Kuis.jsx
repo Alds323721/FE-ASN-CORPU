@@ -112,7 +112,7 @@ export default function Kuis({ onNavigate, onBack }) {
     } else {
       Swal.fire({
         icon: 'warning',
-        title: 'ID Tidak Ditemukan',
+        title: 'Sesi Pelatihan Tidak Ditemukan',
         text: 'Data sesi pelatihan tidak ditemukan.',
         confirmButtonColor: '#006A63'
       }).then(() => {
@@ -222,7 +222,7 @@ export default function Kuis({ onNavigate, onBack }) {
       await Swal.fire({
         icon: 'warning',
         title: 'Jawaban Pre-Test Belum Lengkap',
-        text: `Seluruh pertanyaan Pre-Test wajib dijawab. Masih terdapat ${unansweredCount} soal yang belum terisi. Silakan lengkapi jawaban terlebih dahulu.`,
+        text: `Seluruh soal Pre-Test wajib dijawab. Masih ada ${unansweredCount} soal yang belum terisi. Silakan lengkapi jawaban Anda.`,
         confirmButtonColor: '#006A63',
         confirmButtonText: 'Lengkapi Jawaban'
       });
@@ -239,21 +239,21 @@ export default function Kuis({ onNavigate, onBack }) {
       if (unansPG > 0) breakdownDetails.push(`<li><b>${unansPG}</b> Soal Pilihan Ganda</li>`);
       if (unansWeighted > 0) breakdownDetails.push(`<li><b>${unansWeighted}</b> Soal Pilihan Berbobot</li>`);
       if (unansTTS > 0) breakdownDetails.push(`<li><b>${unansTTS}</b> Kata Teka-Teki Silang (TTS)</li>`);
-      if (unansDD > 0) breakdownDetails.push(`<li><b>${unansDD}</b> Soal Drag & Drop / Dropdown</li>`);
+      if (unansDD > 0) breakdownDetails.push(`<li><b>${unansDD}</b> Soal Lengkapi Kalimat</li>`);
 
       const confirmResult = await Swal.fire({
         title: 'Kumpulkan Kuis?',
         html: unansweredCount > 0 ? `
           <div class="text-left text-sm text-gray-600 space-y-2 pt-1">
-            <p>Masih ada <b class="text-red-500">${unansweredCount} dari ${totalSoal} butir soal / kata</b> yang belum selesai Anda jawab:</p>
+            <p>Masih ada <b class="text-red-500">${unansweredCount} dari ${totalSoal} butir soal</b> yang belum Anda jawab:</p>
             ${breakdownDetails.length > 0 ? `<ul class="list-disc pl-5 text-xs text-gray-700 space-y-1">${breakdownDetails.join('')}</ul>` : ''}
             <p class="text-xs text-amber-800 bg-amber-50 p-2.5 rounded border border-amber-200">
-              Catatan: Soal, kata TTS, atau titik kosong yang belum terjawab akan bernilai 0. Apakah Anda yakin ingin mengumpulkan kuis sekarang?
+              Catatan: Soal atau bagian yang belum dijawab akan bernilai 0. Apakah Anda yakin ingin mengumpulkan kuis sekarang?
             </p>
           </div>
         ` : `
           <div class="text-left text-sm text-gray-600 space-y-2 pt-1">
-            <p>Anda telah menjawab seluruh <b>${totalSoal} butir pertanyaan</b> dengan lengkap.</p>
+            <p>Anda telah menjawab seluruh <b>${totalSoal} butir soal</b>.</p>
             <p>Apakah Anda yakin ingin menyelesaikan dan mengumpulkan kuis ini?</p>
           </div>
         `,
@@ -308,7 +308,7 @@ export default function Kuis({ onNavigate, onBack }) {
           localStorage.setItem('userJustCompletedPreTest', 'true');
         }
         await Swal.fire({
-          title: 'Pre-Test Selesai!',
+          title: 'Pre-Test Selesai',
           html: `
             <div class="text-center space-y-4 pt-2">
               <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-teal-100 text-teal-700 mx-auto">
@@ -323,7 +323,7 @@ export default function Kuis({ onNavigate, onBack }) {
                 </div>
               </div>
               <div class="p-3.5 rounded-lg text-xs md:text-sm text-left leading-relaxed bg-teal-50 text-teal-900 border border-teal-200">
-                <b>Terima kasih!</b> Anda telah menyelesaikan Pre-Test ini. Akses berkas materi pembelajaran sekarang telah terbuka dan dapat Anda pelajari.
+                Anda telah menyelesaikan Pre-Test ini. Materi pembelajaran sekarang sudah terbuka dan dapat Anda akses.
               </div>
             </div>
           `,
@@ -343,7 +343,7 @@ export default function Kuis({ onNavigate, onBack }) {
           isWeighted: true
         }));
         await Swal.fire({
-          title: 'Kuis Berbobot Selesai!',
+          title: 'Kuis Berbobot Selesai',
           html: `
             <div class="text-center space-y-4 pt-2">
               <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-100 text-amber-700 mx-auto">
@@ -358,7 +358,7 @@ export default function Kuis({ onNavigate, onBack }) {
                 </div>
               </div>
               <div class="p-3.5 rounded-lg text-xs md:text-sm text-left leading-relaxed bg-amber-50 text-amber-950 border border-amber-200">
-                <b>Terima kasih!</b> Anda telah menyelesaikan kuis berbobot ini. Seluruh pilihan jawaban Anda telah direkam dan dinilai berdasarkan bobot masing-masing opsi tanpa sistem kelulusan benar/salah mutlak.
+                Anda telah menyelesaikan kuis berbobot ini. Jawaban Anda sudah tersimpan dan dinilai sesuai bobot setiap pilihan, tanpa batas kelulusan benar atau salah.
               </div>
             </div>
           `,
@@ -381,7 +381,7 @@ export default function Kuis({ onNavigate, onBack }) {
         }
         // Pop-up keterangan kelulusan kuis evaluasi modul
         await Swal.fire({
-          title: isPassed ? 'Selamat, Anda Lulus Kuis!' : 'Belum Memenuhi Kelulusan',
+          title: isPassed ? 'Selamat, Anda Lulus Kuis' : 'Belum Memenuhi Batas Kelulusan',
           html: `
             <div class="text-center space-y-4 pt-2">
               <div class="inline-flex items-center justify-center w-16 h-16 rounded-full ${isPassed ? 'bg-teal-100 text-teal-700' : 'bg-red-100 text-red-600'} text-3xl font-bold mx-auto">
@@ -397,7 +397,7 @@ export default function Kuis({ onNavigate, onBack }) {
               </div>
               <div class="p-3.5 rounded-lg text-xs md:text-sm text-left leading-relaxed ${isPassed ? 'bg-teal-50 text-teal-900 border border-teal-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">
                 ${isPassed
-              ? '<b>Hebat!</b> Anda telah memahami materi modul ini dengan baik dan berhak melanjutkan ke materi/modul berikutnya.'
+              ? 'Nilai Anda telah memenuhi batas kelulusan. Anda dapat melanjutkan ke materi atau modul berikutnya.'
               : 'Nilai Anda belum mencapai batas minimal kelulusan. Silakan pelajari kembali materi pada modul ini dan ulangi kuis evaluasi.'}
               </div>
             </div>
@@ -483,7 +483,7 @@ export default function Kuis({ onNavigate, onBack }) {
             handleSubmit={handleSubmit}
             submitting={submitting}
             isAllAnswered={totalSoal > 0 && answeredCount >= totalSoal}
-            submitLabel={testData?.tipe_kuis === 'pre_test' ? 'Submit Pre-Test' : 'Kumpulkan Jawaban'}
+            submitLabel={testData?.tipe_kuis === 'pre_test' ? 'Kumpulkan Pre-Test' : 'Kumpulkan Jawaban'}
           />
         </div>
       </main>

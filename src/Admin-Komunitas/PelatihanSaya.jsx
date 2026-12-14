@@ -160,17 +160,17 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
       if (errThumbnail || (errMsg && errMsg.toLowerCase().includes('2mb'))) {
         Swal.fire({
           icon: 'warning',
-          title: 'Ukuran Foto Melebihi 2MB!',
+          title: 'Ukuran Gambar Melebihi 2 MB',
           html: `
             <div class="text-left text-xs sm:text-sm text-gray-600 space-y-2 pt-1">
               <p class="bg-red-50 text-red-800 p-2.5 rounded-lg border border-red-200">
                 ${errMsg}
               </p>
-              <p>Harap <b>mengompres foto thumbnail kursus</b> Anda terlebih dahulu agar berukuran di bawah 2MB sebelum menyimpannya.</p>
+              <p>Kompres gambar sampul kursus Anda terlebih dahulu hingga berukuran di bawah 2 MB sebelum mengunggah.</p>
             </div>
           `,
           confirmButtonColor: '#1D4ED8',
-          confirmButtonText: 'Saya Mengerti, Kompres Dulu'
+          confirmButtonText: 'Mengerti'
         });
       } else {
         Swal.fire({
@@ -337,7 +337,7 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
                     )}
                     {course.status === 'draft' && (
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-[8px] text-[11px] font-semibold bg-[#F4F6FA] text-[#475569] uppercase">
-                        Draft
+                        Draf
                       </span>
                     )}
                     {course.status === 'ditolak' && (
@@ -347,17 +347,17 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
                     )}
                     {course.status === 'menunggu_approval' && (
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-[8px] text-[11px] font-semibold bg-[#FEF3C7] text-[#B45309] uppercase">
-                        Menunggu Approval
+                        Menunggu Persetujuan
                       </span>
                     )}
                     {course.butuh_persetujuan && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] text-[11px] font-semibold bg-indigo-50 text-indigo-700">
-                        <Lock className="w-3 h-3" aria-hidden="true" /> Request Akses
+                        <Lock className="w-3 h-3" aria-hidden="true" /> Perlu Persetujuan
                       </span>
                     )}
                     {(course.pending_request_count > 0) && (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] text-[11px] font-semibold bg-[#FEF3C7] text-[#B45309]">
-                        <Users className="w-3 h-3" aria-hidden="true" /> {course.pending_request_count} Request Baru
+                        <Users className="w-3 h-3" aria-hidden="true" /> {course.pending_request_count} Menunggu
                       </span>
                     )}
                   </div>
@@ -483,20 +483,20 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
               {/* Upload Thumbnail Kursus */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1">
-                  Thumbnail / Banner Kursus <span className="text-gray-400 text-xs font-normal">(Opsional, Maks 2MB)</span>
+                  Gambar Sampul Kursus <span className="text-gray-400 text-xs font-normal">(Opsional, Maks. 2 MB)</span>
                 </label>
                 {courseThumbnailPreview ? (
                   <div className="relative rounded-lg overflow-hidden border border-gray-200 h-36 bg-gray-50 flex items-center justify-center">
                     <img 
                       src={courseThumbnailPreview} 
-                      alt="Preview Thumbnail" 
+                      alt="Pratinjau gambar sampul" 
                       className="w-full h-full object-cover"
                     />
                     <button
                       type="button"
                       onClick={handleRemoveCourseThumbnail}
                       className="absolute top-2 right-2 p-1.5 bg-red-600 hover:bg-red-700 text-white rounded-full shadow-md transition-colors cursor-pointer"
-                      title="Hapus Thumbnail"
+                      title="Hapus Gambar Sampul"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -504,8 +504,8 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
                 ) : (
                   <label className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-4 cursor-pointer hover:border-teal-600 hover:bg-teal-50/30 transition-all text-center">
                     <Upload className="w-6 h-6 text-gray-400 mb-1" />
-                    <span className="text-xs font-semibold text-gray-700">Unggah Gambar Thumbnail</span>
-                    <span className="text-[11px] text-gray-500 mt-0.5">Format: JPG, PNG, WEBP (Maksimal 2MB)</span>
+                    <span className="text-xs font-semibold text-gray-700">Unggah Gambar Sampul</span>
+                    <span className="text-[11px] text-gray-500 mt-0.5">Format: JPG, PNG, WEBP (Maksimal 2 MB)</span>
                     <input
                       type="file"
                       accept="image/png,image/jpeg,image/jpg,image/webp"
@@ -558,7 +558,7 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
                   value={formData.capaian_pembelajaran}
                   onChange={e => setFormData({...formData, capaian_pembelajaran: e.target.value})}
                   className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500"
-                  placeholder="Apa yang akan didapatkan peserta..."
+                  placeholder="Tuliskan kompetensi yang dicapai peserta setelah menyelesaikan pelatihan"
                 ></textarea>
               </div>
 
@@ -580,7 +580,7 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
                   <div className="flex-1">
                     <label htmlFor="butuh_persetujuan" className="text-sm font-bold text-[#1E293B] cursor-pointer flex items-center gap-2">
                       <Lock className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
-                      Perlu Permintaan Akses (Request Akses)
+                      Perlu Permintaan Akses
                     </label>
                     <p className="text-xs text-[#475569] mt-1 leading-relaxed">
                       Jika diaktifkan, peserta harus meminta akses ke kursus ini terlebih dahulu. Anda (Admin Komunitas) yang akan memvalidasi dan menyetujui sebelum peserta dapat membuka materi kursus.
@@ -608,7 +608,7 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
                       Sertifikat Ber-TTE Resmi B-Sign (2 Halaman & Lampiran JP)
                     </label>
                     <p className="text-xs text-[#475569] mt-1 leading-relaxed">
-                      Jika diaktifkan, sertifikat kelulusan kursus ini akan memiliki masa tunggu (cooldown) 3 hari untuk penandatanganan elektronik resmi B-Sign BSrE dan memuat rincian materi & JP pada Halaman 2.
+                      Jika diaktifkan, sertifikat kelulusan kursus ini memiliki masa tunggu 3 hari untuk penandatanganan elektronik resmi B-Sign BSrE dan memuat rincian materi dan JP pada Halaman 2.
                     </p>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
@@ -640,7 +640,7 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
                   type="submit"
                   className="flex-1 px-4 py-2.5 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white rounded-[12px] font-semibold text-sm cursor-pointer"
                 >
-                  Simpan Draft
+                  Simpan Draf
                 </button>
               </div>
             </form>

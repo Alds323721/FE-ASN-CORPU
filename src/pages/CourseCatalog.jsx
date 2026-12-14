@@ -121,17 +121,17 @@ const CatalogCard = ({
       title: 'Pembelajaran Terkunci',
       html: `
         <div class="text-left text-sm text-gray-600 space-y-3">
-          <p>Materi pada pembelajaran <b>"${title}"</b> sedang dalam proses pembaruan oleh <b>Admin Komunitas</b>.</p>
+          <p>Materi pada pembelajaran <b>${title}</b> sedang diperbarui oleh <b>Admin Komunitas</b>.</p>
           <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-800 text-xs font-medium">
-            Status: <b>Menunggu Persetujuan (Approval) Admin BKPSDM</b>
+            Status: <b>Menunggu Persetujuan Admin BKPSDM</b>
           </div>
           <p class="text-xs text-gray-500">
-            Katalog pembelajaran otomatis dikunci dan akan dibuka kembali untuk pendaftaran serta akses belajar setelah Admin Komunitas berhasil memperoleh approval resmi dari Admin BKPSDM.
+            Pelatihan ini terkunci sementara dan akan dibuka kembali untuk pendaftaran serta akses belajar setelah disetujui Admin BKPSDM.
           </p>
         </div>
       `,
       confirmButtonColor: '#006A63',
-      confirmButtonText: 'Saya Mengerti'
+      confirmButtonText: 'Mengerti'
     });
   };
 
@@ -141,17 +141,17 @@ const CatalogCard = ({
       title: 'Menunggu Persetujuan Admin',
       html: `
         <div class="text-left text-sm text-gray-600 space-y-3">
-          <p>Permintaan akses Anda untuk pelatihan <b>"${title}"</b> telah dikirimkan dan saat ini sedang dalam peninjauan oleh <b>Admin Komunitas</b>.</p>
+          <p>Permintaan akses Anda untuk pelatihan <b>${title}</b> telah dikirim dan sedang ditinjau oleh <b>Admin Komunitas</b>.</p>
           <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-800 text-xs font-semibold">
             Status Permintaan: <b>Menunggu Persetujuan</b>
           </div>
           <p class="text-xs text-gray-500">
-            Anda akan dapat mengakses seluruh modul dan materi pembelajaran segera setelah Admin Komunitas menyetujui permohonan Anda. Silakan cek kembali secara berkala.
+            Anda dapat mengakses seluruh modul dan materi setelah Admin Komunitas menyetujui permintaan Anda. Silakan periksa kembali secara berkala.
           </p>
         </div>
       `,
       confirmButtonColor: '#006A63',
-      confirmButtonText: 'Saya Mengerti'
+      confirmButtonText: 'Mengerti'
     });
   };
 
@@ -189,7 +189,7 @@ const CatalogCard = ({
         ) : butuh_persetujuan && !isEnrolled ? (
           <div className="absolute top-3 right-3 bg-purple-900/85 backdrop-blur-sm text-purple-100 text-[10px] font-bold px-2.5 py-1 rounded shadow-sm flex items-center gap-1.5 border border-purple-400/30">
             <Lock className="w-3 h-3 text-purple-300" aria-hidden="true" />
-            <span>Perlu Request Akses</span>
+            <span>Perlu Persetujuan Akses</span>
           </div>
         ) : null}
       </div>
@@ -226,7 +226,7 @@ const CatalogCard = ({
               <span>Terkunci (Ditinjau BKPSDM)</span>
             </button>
             <p className="text-[11px] text-gray-400 text-center mt-1.5 font-medium">
-              Tidak dapat diakses sementara (menunggu approval)
+              Tidak dapat diakses sementara (menunggu persetujuan)
             </p>
           </div>
         ) : isEnrolled ? (
@@ -426,10 +426,10 @@ const CatalogContent = ({ onNavigate }) => {
 
   const promptAccessCode = async (courseTitle) => {
     const { value: enteredCode, isConfirmed } = await Swal.fire({
-      title: 'Masukkan Kode Akses Kursus',
+      title: 'Masukkan Kode Akses Pelatihan',
       html: `
         <div class="text-left text-sm text-gray-600 space-y-2 mb-2">
-          <p>Pelatihan <b>"${courseTitle || 'ini'}"</b> memerlukan kode akses dari Admin Komunitas untuk dapat didaftarkan.</p>
+          <p>Pelatihan <b>${courseTitle || 'ini'}</b> memerlukan kode akses dari Admin Komunitas untuk pendaftaran.</p>
         </div>
       `,
       input: 'text',
@@ -482,7 +482,7 @@ const CatalogContent = ({ onNavigate }) => {
       Swal.fire({
         icon: 'success',
         title: 'Pendaftaran Berhasil',
-        text: res.data?.message || 'Anda telah berhasil mendaftar ke pelatihan ini.',
+        text: res.data?.message || 'Anda berhasil mendaftar ke pelatihan ini.',
         confirmButtonColor: '#006A63'
       });
       fetchKatalog(); // refresh to update isEnrolled status
@@ -493,7 +493,7 @@ const CatalogContent = ({ onNavigate }) => {
 
         Swal.fire({
           icon: 'warning',
-          title: isNeedCommunity ? 'Perlu Bergabung Komunitas' : 'Akses Pendaftaran Dibatasi',
+          title: isNeedCommunity ? 'Perlu Bergabung ke Komunitas' : 'Akses Pendaftaran Dibatasi',
           text: errorMsg || 'Anda tidak memiliki akses untuk mendaftar pelatihan ini.',
           showCancelButton: isNeedCommunity,
           confirmButtonText: isNeedCommunity ? 'Buka Menu Komunitas' : 'Mengerti',
@@ -508,7 +508,7 @@ const CatalogContent = ({ onNavigate }) => {
         Swal.fire({
           icon: 'error',
           title: 'Gagal Mendaftar',
-          text: error.response?.data?.message || 'Gagal mendaftar ke pelatihan',
+          text: error.response?.data?.message || 'Gagal mendaftar ke pelatihan.',
           confirmButtonColor: '#006A63'
         });
       }
@@ -529,7 +529,7 @@ const CatalogContent = ({ onNavigate }) => {
         title: isReapply ? 'Ajukan Ulang Akses Pelatihan?' : 'Minta Akses Pelatihan?',
         html: `
           <div class="text-left text-sm text-gray-600 space-y-3">
-            <p>Pelatihan <b>"${courseItem.title || courseItem.judul}"</b> memerlukan persetujuan dari <b>Admin Komunitas</b> sebelum Anda dapat membuka materi pembelajaran.</p>
+            <p>Pelatihan <b>${courseItem.title || courseItem.judul}</b> memerlukan persetujuan dari <b>Admin Komunitas</b> sebelum Anda dapat membuka materi pembelajaran.</p>
             ${isReapply && courseItem.catatan_persetujuan ? `
               <div class="p-3 bg-red-50 border border-red-200 rounded-lg text-red-800 text-xs">
                 <span class="font-bold">Catatan Penolakan Sebelumnya:</span>
@@ -570,8 +570,8 @@ const CatalogContent = ({ onNavigate }) => {
 
         Swal.fire({
           icon: 'warning',
-          title: isNeedCommunity ? 'Perlu Bergabung Komunitas' : 'Akses Pendaftaran Dibatasi',
-          text: errorMsg || 'Anda tidak memiliki akses untuk meminta akses pelatihan ini.',
+          title: isNeedCommunity ? 'Perlu Bergabung ke Komunitas' : 'Akses Pendaftaran Dibatasi',
+          text: errorMsg || 'Anda belum dapat mengajukan akses untuk pelatihan ini.',
           showCancelButton: isNeedCommunity,
           confirmButtonText: isNeedCommunity ? 'Buka Menu Komunitas' : 'Mengerti',
           cancelButtonText: 'Tutup',

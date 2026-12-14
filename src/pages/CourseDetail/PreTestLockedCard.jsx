@@ -17,7 +17,7 @@ export default function PreTestLockedCard({ activeMateri, courseData, onNavigate
         </span>
         <h3 className="text-xl font-bold text-[#1D315F] mb-2">{activeMateri.judul}</h3>
         <p className="text-sm text-gray-600 max-w-lg mb-4 leading-relaxed">
-          Permintaan akses Anda untuk pelatihan ini sedang ditinjau oleh Admin Komunitas. Seluruh video dan berkas materi terkunci dan akan aktif setelah permohonan disetujui.
+          Permintaan akses Anda untuk pelatihan ini sedang ditinjau oleh Admin Komunitas. Seluruh materi dan kuis terkunci hingga permohonan disetujui.
         </p>
       </div>
     );
@@ -71,17 +71,17 @@ export default function PreTestLockedCard({ activeMateri, courseData, onNavigate
         </div>
         <h3 className="text-xl font-bold text-[#1D315F] mb-2">{activeMateri.judul}</h3>
         <p className="text-sm text-gray-600 max-w-lg mb-6 leading-relaxed">
-          Materi ini mewajibkan pengerjaan <strong>Pre-Test</strong> untuk mengukur pemahaman awal Anda sebelum berkas materi dapat dipelajari.
+          Materi ini mewajibkan pengerjaan <strong>Pre-Test</strong> untuk mengukur pemahaman awal Anda sebelum materi dapat dipelajari.
           <br className="hidden sm:inline" />
           <span className="text-xs text-gray-500 mt-1.5 block">
-            Catatan: Tidak ada batas nilai kelulusan minimal. Anda hanya perlu menyelesaikan seluruh pertanyaan.
+            Catatan: Tidak ada nilai kelulusan minimal. Anda cukup menyelesaikan seluruh pertanyaan.
           </span>
         </p>
 
         <div className="flex items-center gap-3 text-xs font-semibold text-gray-600 bg-gray-50 px-5 py-2.5 rounded-xl border border-gray-200 mb-6">
-          <span> Durasi: <strong>{activeMateri.pre_test.durasi || 15} Menit</strong></span>
+          <span>Durasi: <strong>{activeMateri.pre_test.durasi || 15} menit</strong></span>
           <span>•</span>
-          <span> Status: <strong className="text-amber-600">Belum Dikerjakan</strong></span>
+          <span>Status: <strong className="text-amber-600">Belum Dikerjakan</strong></span>
         </div>
 
         <button
@@ -95,7 +95,7 @@ export default function PreTestLockedCard({ activeMateri, courseData, onNavigate
           }}
           className="inline-flex items-center gap-2 px-6 py-3 bg-[#006A63] text-white rounded-xl font-bold text-sm hover:bg-[#00534D] active:scale-95 transition-all shadow-md cursor-pointer"
         >
-          <span>Mulai Kerjakan Pre-Test</span>
+          <span>Mulai Pre-Test</span>
           <ChevronRight className="w-4 h-4" />
         </button>
       </div>

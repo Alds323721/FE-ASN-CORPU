@@ -45,7 +45,7 @@ function getRemainingCooldownParts(tersediaPadaIso, tersediaPadaStr, fallbackSec
 
   return {
     totalSeconds: rawRemaining,
-    label: `Tersisa ${days} Hari ${hours} Jam ${minutes} Menit`
+    label: `Tersisa ${days} hari ${hours} jam ${minutes} menit`
   };
 }
 
@@ -121,7 +121,7 @@ const CertificatePreview = ({ sertifikat, sudahMengisiKuesioner }) => {
       Swal.fire({
         icon: 'warning',
         title: 'Kuesioner Belum Diisi',
-        text: 'Mohon lengkapi kuesioner evaluasi kursus terlebih dahulu agar sertifikat resmi dapat diunduh.',
+        text: 'Mohon lengkapi kuesioner evaluasi pelatihan terlebih dahulu agar sertifikat resmi dapat diunduh.',
         confirmButtonColor: '#006A63'
       });
       return;
@@ -132,7 +132,7 @@ const CertificatePreview = ({ sertifikat, sudahMengisiKuesioner }) => {
         icon: 'info',
         title: sertifikat?.is_kpk ? 'Masa Tunggu Sertifikat KPK' : 'Masa Tunggu TTE Sertifikat',
         text: sertifikat?.cooldown_message || sertifikat?.message || (sertifikat?.is_kpk
-          ? 'Sertifikat khusus kursus KPK baru dapat diunduh setelah proses TTE B-Sign BSrE selesai.'
+          ? 'Sertifikat khusus pelatihan KPK baru dapat diunduh setelah proses TTE B-Sign BSrE selesai.'
           : 'Sertifikat pelatihan ini baru dapat diunduh setelah proses TTE B-Sign BSrE selesai.'),
         confirmButtonColor: '#006A63'
       });
@@ -143,8 +143,8 @@ const CertificatePreview = ({ sertifikat, sudahMengisiKuesioner }) => {
     if (!courseId) {
       Swal.fire({
         icon: 'warning',
-        title: 'ID Pelatihan Tidak Ditemukan',
-        text: 'Data sesi pelatihan tidak ditemukan. Silakan buka kembali dari daftar Pelatihan Saya.',
+        title: 'Data Pelatihan Tidak Ditemukan',
+        text: 'Data sesi pelatihan tidak ditemukan. Silakan buka kembali dari daftar Pelatihanku.',
         confirmButtonColor: '#006A63'
       });
       return;
@@ -176,7 +176,7 @@ const CertificatePreview = ({ sertifikat, sudahMengisiKuesioner }) => {
       window.URL.revokeObjectURL(url);
     } catch (error) {
       console.error('Download error:', error);
-      let serverMessage = 'Pastikan Anda telah lulus Post Test dan berhak mendapatkan sertifikat resmi pelatihan ini.';
+      let serverMessage = 'Pastikan Anda telah lulus Post-Test dan berhak mendapatkan sertifikat resmi pelatihan ini.';
       try {
         if (error.response?.data instanceof Blob) {
           const text = await error.response.data.text();
@@ -205,7 +205,7 @@ const CertificatePreview = ({ sertifikat, sudahMengisiKuesioner }) => {
     navigator.clipboard.writeText(`Saya telah menyelesaikan pelatihan "${title}" di Buleleng ASN Corpu!`);
     Swal.fire({
       icon: 'success',
-      title: 'Tersalin ke Clipboard',
+      title: 'Berhasil Disalin',
       text: 'Pesan pencapaian berhasil disalin ke papan klip.',
       timer: 2000,
       showConfirmButton: false
@@ -218,7 +218,7 @@ const CertificatePreview = ({ sertifikat, sudahMengisiKuesioner }) => {
         <Award className="w-8 h-8 md:w-10 md:h-10 text-[#006A63]" aria-hidden="true" />
       </div>
 
-      <p className="text-xs md:text-sm text-gray-500 uppercase tracking-wider font-semibold mb-2">HALAMAN KELULUSAN</p>
+      <p className="text-xs md:text-sm text-gray-500 uppercase tracking-wider font-semibold mb-2">Halaman Kelulusan</p>
 
       <h2 className="text-2xl md:text-3xl font-semibold text-[#1D315F] mb-4 md:mb-6">
         {sertifikat?.judul_pembelajaran || 'Pelatihan'}
@@ -240,7 +240,7 @@ const CertificatePreview = ({ sertifikat, sudahMengisiKuesioner }) => {
       </div>
 
       <div className="mb-6 md:mb-8">
-        <p className="text-sm md:text-base text-gray-600 font-semibold mb-2">Diberikan Kepada:</p>
+        <p className="text-sm md:text-base text-gray-600 font-semibold mb-2">Diberikan kepada:</p>
         <h3 className="text-xl md:text-2xl font-semibold text-[#1D315F] mb-1">{sertifikat?.nama_peserta || 'Peserta'}</h3>
         <p className="text-sm text-gray-500 font-semibold">NIP: {sertifikat?.nip || '-'}</p>
       </div>
@@ -248,11 +248,11 @@ const CertificatePreview = ({ sertifikat, sudahMengisiKuesioner }) => {
       <div className="grid grid-cols-2 gap-8 md:gap-16 mb-8 md:mb-10 w-full max-w-md">
         <div className="text-center">
           <p className="text-xs text-gray-500 font-semibold mb-1">JPL</p>
-          <p className="text-2xl md:text-3xl font-semibold text-[#1D315F]">{sertifikat?.jpl || 0} Jam</p>
+          <p className="text-2xl md:text-3xl font-semibold text-[#1D315F]">{sertifikat?.jpl || 0} JPL</p>
         </div>
         <div className="text-center">
           <p className="text-xs text-gray-500 font-semibold mb-1">Tanggal</p>
-          <p className="text-base md:text-lg font-semibold text-[#1D315F]">{sertifikat?.tanggal || 'Hari Ini'}</p>
+          <p className="text-base md:text-lg font-semibold text-[#1D315F]">{sertifikat?.tanggal || '-'}</p>
         </div>
       </div>
 
@@ -273,10 +273,10 @@ const CertificatePreview = ({ sertifikat, sudahMengisiKuesioner }) => {
           </div>
           <p className="text-xs text-amber-800 leading-relaxed">
             {sertifikat?.is_kpk
-              ? 'Sertifikat untuk kursus KPK memerlukan tanda tangan digital resmi dari pimpinan melalui aplikasi B-Sign BSrE.'
+              ? 'Sertifikat untuk pelatihan KPK memerlukan tanda tangan digital resmi dari pimpinan melalui aplikasi B-Sign BSrE.'
               : 'Sertifikat untuk pelatihan ini memerlukan tanda tangan digital resmi dari pimpinan melalui aplikasi B-Sign BSrE.'}
             {sertifikat?.tersedia_pada_formatted ? (
-              <> Estimasi dapat diunduh: <b>{cooldownInfo.label}</b> (Mulai <b>{sertifikat.tersedia_pada_formatted} WITA</b>).</>
+              <> Sisa waktu tunggu: <b>{cooldownInfo.label}</b> (tersedia mulai <b>{sertifikat.tersedia_pada_formatted} WITA</b>).</>
             ) : null}
           </p>
         </div>
@@ -311,7 +311,7 @@ const CertificatePreview = ({ sertifikat, sudahMengisiKuesioner }) => {
           className="flex-1 px-6 py-3 border-2 border-[#006A63] text-[#006A63] font-semibold rounded-md hover:bg-[#EFF5F3] transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
           <Share2 className="w-5 h-5" aria-hidden="true" />
-          <span>Bagikan Achievement</span>
+          <span>Bagikan Pencapaian</span>
         </button>
       </div>
     </div>
@@ -324,7 +324,7 @@ const ScoreSummary = ({ resultData }) => (
 
     <div className="space-y-4">
       <div className="flex justify-between items-center pb-4 border-b border-gray-200">
-        <span className="text-gray-600 font-semibold text-sm">Nilai Akhir Post Test</span>
+        <span className="text-gray-600 font-semibold text-sm">Nilai Akhir Post-Test</span>
         <div className="text-right">
           <span className="text-3xl font-semibold text-[#006A63]">{Math.round(resultData.nilai)}</span>
           <span className="text-gray-500 font-semibold">/100</span>
@@ -344,7 +344,7 @@ const ScoreSummary = ({ resultData }) => (
         <Info className="w-5 h-5 text-[#006A63] flex-shrink-0 mt-0.5" aria-hidden="true" />
         <p className="text-xs text-gray-600 font-semibold">
           {Number(resultData.maks_percobaan) === 0
-            ? `Percobaan ke-${resultData.percobaan_ke} (Tanpa Batas Percobaan)`
+            ? `Percobaan ke-${resultData.percobaan_ke} (Tanpa Batas Percobaan).`
             : `Percobaan ke-${resultData.percobaan_ke} dari maksimal ${resultData.maks_percobaan} kali percobaan.`}
         </p>
       </div>
@@ -408,8 +408,8 @@ export default function TestResult({ onNavigate }) {
           localStorage.setItem('userOpenCourseFeedback', '1');
           Swal.fire({
             icon: 'warning',
-            title: 'Wajib Mengisi Feedback Kursus',
-            text: 'Silakan lengkapi Kuesioner Feedback Kursus terlebih dahulu sebelum mengakses Halaman Kelulusan & Sertifikat.',
+            title: 'Wajib Mengisi Umpan Balik Pelatihan',
+            text: 'Silakan lengkapi Kuesioner Evaluasi Pelatihan sebelum mengakses Halaman Kelulusan dan Sertifikat.',
             confirmButtonColor: '#006A63'
           }).then(() => {
             onNavigate('course-detail');
@@ -444,7 +444,7 @@ export default function TestResult({ onNavigate }) {
             </h1>
             <p className="text-sm md:text-base text-gray-600 font-semibold">
               {resultData.apakah_lulus
-                ? 'Anda telah berhasil menyelesaikan program pelatihan dan berhak mendapatkan sertifikat resmi.'
+                ? 'Anda berhasil menyelesaikan program pelatihan ini dan berhak mendapatkan sertifikat resmi.'
                 : (Number(resultData.maks_percobaan) === 0
                     ? 'Nilai Anda masih di bawah standar kelulusan. Anda dapat mencoba kembali kapan saja tanpa batasan.'
                     : `Nilai Anda masih di bawah standar kelulusan. Sisa percobaan Anda: ${resultData.sisa_percobaan} kali.`)
@@ -459,13 +459,13 @@ export default function TestResult({ onNavigate }) {
               ) : (
                 <div className="bg-white border border-[#BBC9C7] rounded-lg p-8 md:p-12 flex flex-col items-center text-center shadow-sm">
                   <h2 className="text-2xl font-bold text-[#1D315F] mb-4">Belum Bisa Mengunduh Sertifikat</h2>
-                  <p className="text-gray-500 mb-6 font-semibold">Anda harus lulus Post Test terlebih dahulu untuk dapat mengunduh sertifikat pelatihan ini.</p>
+                  <p className="text-gray-500 mb-6 font-semibold">Anda harus lulus Post-Test terlebih dahulu untuk mengunduh sertifikat pelatihan ini.</p>
                   {(!resultData.apakah_lulus && (Number(resultData.maks_percobaan) === 0 || resultData.sisa_percobaan > 0)) && (
                     <button
                       onClick={() => onNavigate('post-test')}
                       className="px-6 py-3 bg-[#006A63] text-white font-semibold rounded-md hover:bg-[#00534D] transition-colors cursor-pointer"
                     >
-                      Coba Lagi Post Test
+                      Kerjakan Ulang Post-Test
                     </button>
                   )}
                 </div>

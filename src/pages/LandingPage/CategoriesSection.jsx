@@ -18,7 +18,7 @@ export default function CategoriesSection({ onSelectCategory }) {
     {
       id: 'kepemimpinan',
       title: 'Manajemen Kepemimpinan',
-      desc: 'Pengembangan kepemimpinan manajerial, perencanaan strategis, dan pengawasan ASN.',
+      desc: 'Pengembangan kepemimpinan manajerial serta perencanaan dan pengawasan kinerja ASN.',
       count: 42,
       icon: Users,
       gradient: 'from-[#1D315F] to-[#2563EB]'
@@ -26,7 +26,7 @@ export default function CategoriesSection({ onSelectCategory }) {
     {
       id: 'pelayanan-publik',
       title: 'Pelayanan Publik',
-      desc: 'Standar pelayanan prima, etika publik, dan kepuasan masyarakat berbasis digital.',
+      desc: 'Standar pelayanan prima dan etika pelayanan masyarakat berbasis digital.',
       count: 38,
       icon: HandHeart,
       gradient: 'from-[#006A63] to-[#0D9488]'
@@ -34,7 +34,7 @@ export default function CategoriesSection({ onSelectCategory }) {
     {
       id: 'teknologi-informasi',
       title: 'Teknologi & Informasi',
-      desc: 'Sistem Pemerintahan Berbasis Elektronik (SPBE), keamanan siber, dan data analitik.',
+      desc: 'Penerapan SPBE, keamanan siber, serta analisis data pemerintahan.',
       count: 56,
       icon: Monitor,
       gradient: 'from-[#0284C7] to-[#0EA5E9]'
@@ -42,7 +42,7 @@ export default function CategoriesSection({ onSelectCategory }) {
     {
       id: 'tata-kelola',
       title: 'Tata Kelola Pemerintahan',
-      desc: 'Reformasi birokrasi, sistem akuntabilitas kinerja SAKIP, dan kelembagaan daerah.',
+      desc: 'Reformasi birokrasi, penerapan SAKIP, dan penataan kelembagaan daerah.',
       count: 29,
       icon: Landmark,
       gradient: 'from-[#4F46E5] to-[#6366F1]'
@@ -50,7 +50,7 @@ export default function CategoriesSection({ onSelectCategory }) {
     {
       id: 'hukum-kebijakan',
       title: 'Hukum & Kebijakan',
-      desc: 'Penyusunan regulasi daerah, analisis perundang-undangan, dan kepatuhan hukum ASN.',
+      desc: 'Penyusunan regulasi daerah dan kepatuhan hukum dalam pelaksanaan tugas ASN.',
       count: 21,
       icon: Scale,
       gradient: 'from-[#BE123C] to-[#E11D48]'
@@ -66,7 +66,7 @@ export default function CategoriesSection({ onSelectCategory }) {
     {
       id: 'pengembangan-diri',
       title: 'Pengembangan Diri',
-      desc: 'Internalisasi Core Values BerAKHLAK, komunikasi efektif, dan peningkatan kinerja.',
+      desc: 'Penerapan nilai dasar BerAKHLAK serta penguatan komunikasi kerja ASN.',
       count: 62,
       icon: UserPlus,
       gradient: 'from-[#D97706] to-[#F59E0B]'
@@ -74,7 +74,7 @@ export default function CategoriesSection({ onSelectCategory }) {
     {
       id: 'kesehatan-keselamatan',
       title: 'Kesehatan & Keselamatan',
-      desc: 'Manajemen K3 perkantoran, tanggap darurat bencana, dan mitigasi risiko kerja.',
+      desc: 'Manajemen K3 perkantoran dan kesiapsiagaan tanggap darurat kerja.',
       count: 24,
       icon: ShieldCheck,
       gradient: 'from-[#C2410C] to-[#EA580C]'
@@ -114,7 +114,7 @@ export default function CategoriesSection({ onSelectCategory }) {
             Komunitas & Kategori Pelatihan
           </h2>
           <p className="text-gray-600 text-xs sm:text-sm md:text-base mt-2.5 leading-relaxed font-medium">
-            Temukan berbagai topik dan jalur pengembangan kompetensi terstandar LAN RI yang selaras dengan rumpun jabatan, kompetensi teknis, serta sasaran kinerja Anda di pemerintahan.
+            Pilih topik pelatihan sesuai rumpun jabatan dan kebutuhan kompetensi kerja Anda di Pemkab Buleleng.
           </p>
         </ScrollReveal>
 
@@ -169,8 +169,8 @@ export default function CategoriesSection({ onSelectCategory }) {
                 <Users className="w-5.5 h-5.5 text-amber-300" />
               </div>
               <div>
-                <h4 className="text-sm sm:text-base font-bold text-white">Ingin Mengusulkan Komunitas atau Rumpun Kompetensi Baru?</h4>
-                <p className="text-xs sm:text-sm text-blue-100/80 font-normal">Daftarkan komunitas belajar anda untuk memperluas ruang belajar dan kolaborasi pengembangan kopetensi ASN.</p>
+                <h4 className="text-sm sm:text-base font-bold text-white">Ingin Mendaftarkan Komunitas Belajar?</h4>
+                <p className="text-xs sm:text-sm text-blue-100/80 font-normal">Daftarkan komunitas belajar Anda sebagai wadah diskusi dan pengembangan kompetensi ASN.</p>
               </div>
             </div>
             <button

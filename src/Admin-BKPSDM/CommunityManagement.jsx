@@ -533,14 +533,14 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
 
       Toast.fire({
         icon: 'success',
-        title: 'Data Excel berhasil diekspor'
+        title: 'Data CSV berhasil diekspor'
       });
     } catch (error) {
       console.error('Failed to export Excel:', error);
       adminSwalFire({
         icon: 'error',
-        title: 'Gagal Mengekspor Excel',
-        text: 'Terjadi kesalahan saat mengekspor data ke Excel.',
+        title: 'Gagal Mengekspor CSV',
+        text: 'Terjadi kesalahan saat mengekspor data ke CSV.',
       });
     } finally {
       setExportLoading(prev => ({ ...prev, excel: false }));
@@ -612,7 +612,7 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
           <p>Anda akan menyetujui (ACC) komunitas <b>"${community.nama_komunitas}"</b>.</p>
           <div class="p-3 bg-teal-500/15 border border-teal-400/30 rounded-xl text-teal-200 text-xs">
             <p>• Status komunitas akan berubah menjadi <b>Aktif</b>.</p>
-            <p>• Komunitas akan langsung tampil di halaman Komunitas User.</p>
+            <p>• Komunitas akan langsung tampil di halaman Komunitas Pengguna.</p>
             ${community.nip_admin ? `<p>• NIP Admin <b>${community.nip_admin}</b> akan disinkronkan hak aksesnya.</p>` : ''}
           </div>
         </div>
@@ -761,12 +761,12 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
 
   const handleDelete = async (id) => {
     const result = await adminSwalFire({
-      title: 'Apakah Anda yakin?',
-      text: 'Ingin menghapus komunitas ini secara permanen?',
+      title: 'Hapus Komunitas?',
+      text: 'Komunitas ini akan dihapus secara permanen dan tidak dapat dikembalikan.',
       icon: 'warning',
       showCancelButton: true,
       confirmTone: 'danger',
-      confirmButtonText: 'Ya, Hapus!',
+      confirmButtonText: 'Ya, Hapus',
       cancelButtonText: 'Batal',
     });
 
@@ -1002,10 +1002,10 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
                   onClick={handleExportExcel}
                   disabled={exportLoading.excel || exportLoading.pdf}
                   className="backdrop-blur-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 rounded-xl px-3.5 py-2 min-h-[40px] text-xs font-bold font-urbanist transition-all flex items-center gap-1.5 shadow-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
-                  title="Ekspor seluruh data komunitas terfilter ke file Excel"
+                  title="Ekspor seluruh data komunitas terfilter ke berkas CSV"
                 >
                   <FileSpreadsheet className="w-4 h-4 text-emerald-300" />
-                  <span>{exportLoading.excel ? 'Mengekspor...' : 'Ekspor Excel'}</span>
+                  <span>{exportLoading.excel ? 'Mengekspor...' : 'Ekspor CSV'}</span>
                 </button>
 
                 {/* Tombol Ekspor PDF */}
@@ -1214,7 +1214,7 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
                               ? 'Tidak ada komunitas yang cocok dengan kata kunci pencarian.'
                               : statusFilter === 'menunggu_persetujuan'
                                 ? 'Tidak ada permohonan komunitas yang menunggu persetujuan.'
-                                : 'Belum ada data komunitas.'}
+                                : 'Belum ada komunitas belajar yang terdaftar. Klik Tambah Komunitas Baru untuk menambahkan.'}
                           </p>
                         </div>
                       </td>
@@ -1386,7 +1386,7 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
                     <div className="flex items-center gap-4">
                       {thumbnailPreview ? (
                         <div className="relative w-20 h-20 rounded-2xl border border-white/[0.14] overflow-hidden shrink-0 group">
-                          <img src={thumbnailPreview} alt="Preview" className="w-full h-full object-cover" />
+                          <img src={thumbnailPreview} alt="Pratinjau sampul komunitas" className="w-full h-full object-cover" />
                           <button
                             type="button"
                             onClick={() => { setThumbnailFile(null); setThumbnailPreview(''); }}
@@ -1398,7 +1398,7 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
                       ) : (
                         <div className="w-20 h-20 rounded-2xl border-2 border-dashed border-white/[0.16] flex flex-col items-center justify-center text-slate-400 shrink-0 bg-white/[0.04]">
                           <ImageIcon className="w-6 h-6 mb-1 text-slate-400" />
-                          <span className="text-[10px]">No Image</span>
+                          <span className="text-[10px]">Tanpa Gambar</span>
                         </div>
                       )}
                       <div className="flex-1">
@@ -1574,7 +1574,7 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
                     <div className="flex items-center gap-4">
                       {editThumbnailPreview ? (
                         <div className="relative w-20 h-20 rounded-2xl border border-white/[0.14] overflow-hidden shrink-0 group">
-                          <img src={editThumbnailPreview} alt="Preview" className="w-full h-full object-cover" />
+                          <img src={editThumbnailPreview} alt="Pratinjau sampul komunitas" className="w-full h-full object-cover" />
                           {editThumbnailFile && (
                             <button
                               type="button"
@@ -1591,7 +1591,7 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
                       ) : (
                         <div className="w-20 h-20 rounded-2xl border-2 border-dashed border-white/[0.16] flex flex-col items-center justify-center text-slate-400 shrink-0 bg-white/[0.04]">
                           <ImageIcon className="w-6 h-6 mb-1 text-slate-400" />
-                          <span className="text-[10px]">No Image</span>
+                          <span className="text-[10px]">Tanpa Gambar</span>
                         </div>
                       )}
                       <div className="flex-1">
@@ -1747,7 +1747,7 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
 
                   <div className="pt-4 flex justify-end gap-2.5 border-t border-white/[0.1]">
                     <button type="button" onClick={() => { setShowEditModal(false); setSelectedCommunity(null); }} className="bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.12] text-slate-200 hover:text-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold font-urbanist transition-all cursor-pointer">Batal</button>
-                    <button type="submit" className="bg-gradient-to-b from-teal-400/90 to-teal-500/90 hover:from-teal-300 hover:to-teal-400 text-slate-950 font-bold border border-teal-300/40 px-5 py-2 rounded-2xl text-xs sm:text-sm font-urbanist transition-all shadow-[0_8px_24px_rgba(20,184,166,0.3),inset_0_1px_0_rgba(255,255,255,0.35)] hover:scale-[1.02] active:scale-[0.98] cursor-pointer">Update</button>
+                    <button type="submit" className="bg-gradient-to-b from-teal-400/90 to-teal-500/90 hover:from-teal-300 hover:to-teal-400 text-slate-950 font-bold border border-teal-300/40 px-5 py-2 rounded-2xl text-xs sm:text-sm font-urbanist transition-all shadow-[0_8px_24px_rgba(20,184,166,0.3),inset_0_1px_0_rgba(255,255,255,0.35)] hover:scale-[1.02] active:scale-[0.98] cursor-pointer">Simpan Perubahan</button>
                   </div>
                 </form>
               </div>

@@ -112,8 +112,8 @@ const WelcomeSection = ({ statsData, userData, isSyncingSimpeg, simpegFeedback, 
 
   const namaLengkap = user?.nama_lengkap || 'Peserta ASN';
   const nip = user?.nip || '-';
-  const jabatan = user?.jabatan || 'Aparatur Sipil Negara';
-  const unitKerja = user?.unit_kerja || 'Pemerintah Kabupaten Buleleng';
+  const jabatan = user?.jabatan || '-';
+  const unitKerja = user?.unit_kerja || '-';
   const canSyncSimpeg = /^\d{18}$/.test(String(user?.nip || '').trim());
 
   const stats = [
@@ -322,7 +322,7 @@ const CurrentCourseSection = ({ onNavigate, currentCourse, activitiesData }) => 
                 {/* SELANJUTNYA Box */}
                 <div className="border border-gray-200 rounded-lg p-3.5 sm:p-4 mb-5 bg-gray-50/50">
                   <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">
-                    SELANJUTNYA
+                    Selanjutnya
                   </p>
                   <p className="text-sm font-bold text-[#1D315F] truncate">
                     {currentCourse.next_module || 'Lanjutkan Modul'}
@@ -373,7 +373,7 @@ const CurrentCourseSection = ({ onNavigate, currentCourse, activitiesData }) => 
             onClick={() => onNavigate('my-courses')}
             className="w-full mt-6 py-2 border border-gray-300 text-gray-700 rounded-lg text-xs font-semibold hover:bg-gray-50 transition-colors"
           >
-            Lihat Semua
+            Lihat Pelatihanku
           </button>
         </div>
       </div>
@@ -502,7 +502,7 @@ export default function UserDashboard({ onLogout, onNavigate }) {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F9FAFB]">
-        <div className="text-[#1D315F] font-bold">Memuat Dashboard...</div>
+        <div className="text-[#1D315F] font-bold">Memuat dasbor...</div>
       </div>
     );
   }

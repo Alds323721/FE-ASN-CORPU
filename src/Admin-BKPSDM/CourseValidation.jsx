@@ -442,7 +442,7 @@ const StatCard = ({title, value, subtitle, subtitleColor, icon: Icon, colorClass
                   isEntered={hasEntered}
                 />
                 <StatCard
-                  title="BARU DIVALIDASI"
+                  title="TELAH DIVALIDASI"
                   value={courses.filter(c => c.status === 'dipublikasikan').length}
                   subtitle="Sepanjang waktu"
                   subtitleColor="text-teal-300 font-medium"
@@ -483,7 +483,7 @@ const StatCard = ({title, value, subtitle, subtitleColor, icon: Icon, colorClass
                         type="text"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        placeholder="Cari course..."
+                        placeholder="Cari judul, kategori, atau komunitas..."
                         className="backdrop-blur-[16px] bg-slate-950/55 hover:bg-slate-950/70 focus:bg-slate-950/85 border border-white/[0.08] rounded-2xl pl-10 pr-4 py-2 min-h-[40px] text-xs font-sk-modernist text-white placeholder-slate-400 focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-400/20 w-full transition-all"
                       />
                     </div>
@@ -531,7 +531,7 @@ const StatCard = ({title, value, subtitle, subtitleColor, icon: Icon, colorClass
                               </td>
                               <td className="px-6 py-4">
                                 <p className="text-sm font-semibold text-white font-urbanist">
-                                  {course.perancang?.nama_lengkap || (course.dirancang_oleh_pengguna_id ? `User #${course.dirancang_oleh_pengguna_id}` : '-')}
+                                  {course.perancang?.nama_lengkap || (course.dirancang_oleh_pengguna_id ? `Pengguna #${course.dirancang_oleh_pengguna_id}` : '-')}
                                 </p>
                                 {course.perancang?.nip && (
                                   <p className="text-xs text-slate-400 font-mono font-sk-modernist">NIP: {course.perancang.nip}</p>
@@ -569,10 +569,12 @@ const StatCard = ({title, value, subtitle, subtitleColor, icon: Icon, colorClass
                               <td colSpan="6" className="px-6 py-12 text-center text-slate-300">
                                 <ShieldCheck className="w-10 h-10 mx-auto text-slate-500 mb-2" />
                                 <p className="font-semibold text-white font-urbanist">
-                                  {searchTerm ? 'Tidak ada course yang sesuai dengan pencarian.' : 'Tidak ada course yang menunggu approval.'}
+                                  {searchTerm ? 'Tidak ada kursus yang sesuai dengan pencarian.' : 'Belum ada kursus yang menunggu validasi.'}
                                 </p>
                                 <p className="text-xs text-slate-400 mt-0.5 font-sk-modernist">
-                                  Semua kursus yang diajukan telah selesai divalidasi.
+                                  {searchTerm
+                                    ? 'Ubah kata kunci atau klik Reset untuk melihat semua pengajuan.'
+                                    : 'Pengajuan baru dari Admin Komunitas akan tampil di sini.'}
                                 </p>
                               </td>
                             </tr>

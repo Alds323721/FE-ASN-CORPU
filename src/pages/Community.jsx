@@ -212,8 +212,8 @@ const CommunityContent = ({ onNavigate }) => {
     if (!canJoin) {
       Swal.fire({
         icon: 'warning',
-        title: 'Tidak Dapat Memilih',
-        text: 'Anda hanya dapat memilih komunitas yang sesuai dengan rumpun jabatan Anda.',
+        title: 'Tidak Dapat Bergabung',
+        text: 'Anda hanya dapat bergabung dengan komunitas yang sesuai dengan rumpun jabatan Anda.',
         confirmButtonColor: '#006A63'
       });
       return;
@@ -225,15 +225,15 @@ const CommunityContent = ({ onNavigate }) => {
       ));
       Swal.fire({
         icon: 'success',
-        title: 'Berhasil!',
-        text: res.data?.message || 'Berhasil bergabung dengan komunitas!',
+        title: 'Berhasil Bergabung',
+        text: res.data?.message || 'Anda berhasil bergabung dengan komunitas.',
         confirmButtonColor: '#006A63'
       });
     } catch (error) {
       Swal.fire({
         icon: 'error',
         title: 'Gagal Bergabung',
-        text: error.response?.data?.message || 'Gagal bergabung dengan komunitas',
+        text: error.response?.data?.message || 'Gagal bergabung dengan komunitas.',
         confirmButtonColor: '#006A63'
       });
     }

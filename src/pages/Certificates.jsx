@@ -164,7 +164,7 @@ const CertificateCard = ({ id, image, title, institution, date, certificateId, i
           <span className="font-semibold">{t('certificates.published')}: {date}</span>
         </div>
         <div className="text-xs text-gray-500 mb-4 font-mono bg-gray-50 px-2 py-1 rounded">
-          ID: {certificateId}
+          {t('certificates.certNumber')}: {certificateId}
         </div>
 
         <button
@@ -224,8 +224,8 @@ const CertificatesContent = () => {
         icon: 'info',
         title: certData?.is_kpk ? 'Masa Tunggu Sertifikat KPK' : 'Masa Tunggu TTE Sertifikat',
         text: certData.message || (certData?.is_kpk
-          ? 'Sertifikat khusus kursus KPK baru dapat diunduh 3 hari setelah kursus diselesaikan.'
-          : 'Sertifikat untuk kursus ini sedang dalam proses penandatanganan elektronik (TTE B-Sign BSrE) dan baru dapat diunduh 3 hari setelah kursus diselesaikan.'),
+          ? 'Sertifikat pelatihan KPK sedang dalam proses penerbitan dan dapat diunduh setelah proses selesai.'
+          : 'Sertifikat pelatihan ini sedang dalam proses penandatanganan elektronik (TTE B-Sign BSrE) dan dapat diunduh setelah proses selesai.'),
         confirmButtonColor: '#006A63'
       });
       return;

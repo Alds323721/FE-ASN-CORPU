@@ -300,7 +300,7 @@ describe('UserManagement role filter buttons', () => {
 
     expect(await screen.findByText('Edit Pengguna')).toBeTruthy();
 
-    const unitKerjaInput = screen.getByPlaceholderText('Dinas Komunikasi dan Informatika');
+    const unitKerjaInput = screen.getByPlaceholderText('Contoh: Dinas Komunikasi dan Informatika');
     expect(unitKerjaInput.value).toBe('BKPSDM');
 
     fireEvent.change(unitKerjaInput, { target: { value: 'Dinas Sosial' } });

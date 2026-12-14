@@ -37,7 +37,7 @@ const MaterialModal = ({
           <div className="p-3 bg-amber-50/85 border border-amber-200 rounded-[12px] flex items-start gap-2.5 text-xs text-amber-950">
             <Clock className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
             <p className="leading-relaxed">
-              <b>Peringatan Approval:</b> Pelatihan ini aktif di katalog. Menyimpan perubahan materi akan <b>mengunci pelatihan (berwarna abu-abu)</b> pada katalog peserta hingga disetujui kembali oleh <b>Admin BKPSDM</b>.
+              <b>Peringatan Persetujuan:</b> Pelatihan ini aktif di katalog. Menyimpan perubahan materi akan mengunci pelatihan di katalog peserta hingga disetujui kembali oleh Admin BKPSDM.
             </p>
           </div>
         )}
@@ -319,7 +319,7 @@ const MaterialModal = ({
                     className="w-full text-xs text-[#475569] file:mr-4 file:py-2 file:px-4 file:rounded-[10px] file:border-0 file:text-xs file:font-semibold file:bg-amber-100 file:text-amber-800 hover:file:bg-amber-200"
                   />
                   <p className="text-[11px] text-[#475569] mt-1">
-                    Sistem otomatis mengekstrak berkas dan membaca file launcher (
+                    Sistem otomatis mengekstrak paket dan membaca berkas peluncur (
                     <code className="bg-amber-100 px-1 rounded">imsmanifest.xml</code> /{' '}
                     <code className="bg-amber-100 px-1 rounded">index.html</code>).
                   </p>
@@ -351,7 +351,7 @@ const MaterialModal = ({
                   Materi Halaman Web / Webview
                 </label>
                 <span className="text-[10px] text-sky-800 font-semibold bg-sky-100/80 px-2 py-0.5 rounded">
-                  Scroll-down Webview
+                  Pratinjau Web
                 </span>
               </div>
 
@@ -391,7 +391,7 @@ const MaterialModal = ({
                   className="w-full px-3.5 py-2 border border-slate-300/80 rounded-[10px] text-sm text-[#1E293B] bg-white/85 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500"
                 />
                 <p className="text-[11px] text-[#475569] mt-1 leading-relaxed">
-                  Masukkan URL lengkap artikel / website materi (otomatis menggunakan <b>https://</b>). Konten akan ditampilkan di card preview peserta yang dapat digulir ke bawah (*scroll down*).
+                  Masukkan URL lengkap artikel atau laman materi (otomatis menggunakan <b>https://</b>). Konten ditampilkan pada pratinjau peserta yang dapat digulir ke bawah.
                 </p>
               </div>
 
@@ -405,7 +405,7 @@ const MaterialModal = ({
                       className="text-xs font-semibold text-sky-800 hover:text-sky-950 flex items-center gap-1 cursor-pointer"
                     >
                       <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{showLivePreview ? 'Tutup Uji Tampilan' : 'Uji Tampilan Webview (Live Test)'}</span>
+                      <span>{showLivePreview ? 'Tutup Uji Tampilan' : 'Uji Tampilan Web'}</span>
                     </button>
                     <a
                       href={form.tautan_atau_berkas_embed}
@@ -425,7 +425,7 @@ const MaterialModal = ({
                           Pratinjau: {form.tautan_atau_berkas_embed}
                         </span>
                         <span className="text-[10px] text-sky-700 bg-white px-1.5 py-0.2 rounded border border-sky-200">
-                          Scrollable
+                          Dapat Digulir
                         </span>
                       </div>
                       <div className="h-44 overflow-y-auto w-full bg-slate-50 relative">
@@ -437,7 +437,7 @@ const MaterialModal = ({
                         />
                       </div>
                       <p className="text-[10px] text-[#475569] p-2 bg-slate-50/80 border-t border-slate-100 leading-normal">
-                        *Catatan: Jika halaman tidak muncul, situs target memblokir penyematan (kebijakan X-Frame-Options). Peserta tetap dapat mengakses materi via card interaktif fallback di ruang belajar.
+                        Catatan: Jika halaman tidak muncul, situs tujuan memblokir penyematan di dalam halaman. Peserta tetap dapat membuka materi melalui tautan alternatif di ruang belajar.
                       </p>
                     </div>
                   )}
@@ -543,7 +543,7 @@ const MaterialModal = ({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label htmlFor="materi-durasi-menit" className="block text-xs font-bold text-[#475569] uppercase tracking-wider mb-1">
-                  Estimasi Durasi Materi (Menit)
+                  Estimasi Durasi Belajar (Menit)
                 </label>
                 <input
                   id="materi-durasi-menit"

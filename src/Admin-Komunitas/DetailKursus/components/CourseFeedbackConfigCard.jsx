@@ -187,7 +187,7 @@ export default function CourseFeedbackConfigCard({
       {/* Header */}
       <div className="px-6 py-4 border-b border-slate-200/70 bg-white/45 flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="font-bold text-[#1E293B] text-base">Kuesioner Evaluasi Kursus (Feedback Peserta)</h2>
+          <h2 className="font-bold text-[#1E293B] text-base">Kuesioner Evaluasi Kursus (Umpan Balik Peserta)</h2>
           <p className="text-xs text-[#475569] mt-0.5">
             Susun butir pertanyaan evaluasi yang wajib dijawab peserta di halaman kelulusan sebelum mengunduh sertifikat.
           </p>
@@ -391,7 +391,7 @@ export default function CourseFeedbackConfigCard({
               <div className="px-6 pt-5 pb-3.5 border-b border-slate-200/70 flex items-center justify-between shrink-0">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 text-[#1D4ED8] border border-blue-200">
-                    Pratinjau Kursus (Tampilan Peserta)
+                    Tampilan Peserta
                   </span>
                   <h3 id="preview-kuesioner-title" className="font-bold text-[#1E293B] text-lg mt-1">
                     Kuesioner Evaluasi & Kepuasan Pelatihan
@@ -412,7 +412,7 @@ export default function CourseFeedbackConfigCard({
                 className="flex-1 min-h-0 overflow-y-auto px-6 py-4 space-y-4"
               >
                 <p className="text-xs text-[#475569] leading-relaxed">
-                  Berikut adalah pratinjau form evaluasi yang akan ditampilkan kepada peserta pada halaman kelulusan. Peserta wajib melengkapi kuesioner ini agar tombol unduh sertifikat resmi menjadi aktif.
+                  Pratinjau formulir evaluasi yang tampil kepada peserta di halaman kelulusan. Peserta wajib mengisi kuesioner ini agar tombol unduh sertifikat resmi aktif.
                 </p>
 
                 <div className="space-y-4">

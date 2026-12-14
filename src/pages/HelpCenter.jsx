@@ -327,7 +327,7 @@ const ContactForm = () => {
               <button
                 key={star}
                 type="button"
-                aria-label={`Beri rating ${star} dari 5 bintang`}
+                aria-label={`Beri penilaian ${star} dari 5 bintang`}
                 aria-pressed={formData.rating === star}
                 onClick={() => setFormData({ ...formData, rating: star })}
                 className="p-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006A63] transition-transform hover:scale-110 cursor-pointer"
@@ -378,7 +378,7 @@ export default function HelpCenter({ onNavigate }) {
       setFaqs(Array.isArray(res.data?.data) ? res.data.data : []);
     } catch (error) {
       console.error('Failed to fetch FAQs:', error);
-      setFaqError('Gagal memuat daftar FAQ dari server.');
+      setFaqError('Gagal memuat daftar pertanyaan. Silakan coba lagi.');
     } finally {
       setLoadingFaq(false);
     }
@@ -449,7 +449,7 @@ export default function HelpCenter({ onNavigate }) {
               <div className="space-y-4">
                 {loadingFaq ? (
                   <div className="bg-white border border-[#BBC9C7] rounded-lg p-6 text-sm text-gray-500">
-                    Memuat daftar FAQ...
+                    Memuat daftar pertanyaan...
                   </div>
                 ) : faqError ? (
                   <div role="alert" className="bg-white border border-red-200 rounded-lg p-6 text-center space-y-2">
@@ -465,8 +465,8 @@ export default function HelpCenter({ onNavigate }) {
                 ) : filteredFaqs.length === 0 ? (
                   <div className="bg-white border border-[#BBC9C7] rounded-lg p-6 text-sm text-gray-600">
                     {normalizedQuery
-                      ? 'Tidak ada FAQ yang cocok dengan kata kunci pencarian Anda.'
-                      : 'Belum ada FAQ yang tersedia saat ini.'}
+                      ? 'Tidak ada pertanyaan yang cocok dengan kata kunci pencarian Anda.'
+                      : 'Belum ada pertanyaan yang tersedia saat ini.'}
                   </div>
                 ) : (
                   filteredFaqs.map((faq) => (

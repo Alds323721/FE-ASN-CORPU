@@ -9,21 +9,21 @@ export default function FeaturesBanner() {
           <div className="bg-white/10 p-3.5 rounded-full flex-shrink-0">
             <TrendingUp className="w-5 h-5 text-[#3FCDC1]" />
           </div>
-          <p className="text-[14px] text-gray-200 font-medium">Pembelajaran Berbasis Progres</p>
+          <p className="text-[14px] text-gray-200 font-medium">Pantauan progres belajar</p>
         </div>
 
         <div className="flex items-center gap-5 justify-start md:justify-center py-5 md:py-2 px-4">
           <div className="bg-white/10 p-3.5 rounded-full flex-shrink-0">
             <Award className="w-5 h-5 text-[#3FCDC1]" />
           </div>
-          <p className="text-[14px] text-gray-200 font-medium">Tercatat di sistem kepegawaian</p>
+          <p className="text-[14px] text-gray-200 font-medium">Riwayat pelatihan tercatat di LMS</p>
         </div>
 
         <div className="flex items-center gap-5 justify-start md:justify-center py-5 md:py-2 px-4">
           <div className="bg-white/10 p-3.5 rounded-full flex-shrink-0">
             <CalendarCheck className="w-5 h-5 text-[#3FCDC1]" />
           </div>
-          <p className="text-[14px] text-gray-200 font-medium">Akses tak terbatas untuk ASN</p>
+          <p className="text-[14px] text-gray-200 font-medium">Akses mandiri bagi ASN Buleleng</p>
         </div>
       </div>
     </div>

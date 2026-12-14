@@ -95,10 +95,10 @@ export default function TimerCard({
         {(isPreTest || isWeighted) && (
           <div className="flex justify-between items-center pb-3 border-b border-gray-200">
             <span className="text-gray-600 font-semibold">
-              {isPreTest ? 'Jenis Ujian' : 'Jenis Kuis'}
+              Jenis Evaluasi
             </span>
             <span className="text-[#1D315F] font-semibold">
-              {isPreTest ? 'Pre-Test Materi' : 'Kuis Nilai Berbobot'}
+              {isPreTest ? 'Pre-Test Materi' : 'Kuis Berbobot'}
             </span>
           </div>
         )}

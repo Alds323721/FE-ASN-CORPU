@@ -259,7 +259,7 @@ export default function AuthModal({
         if (typeof resData?.remaining_attempts === 'number') {
           setRemainingAttempts(resData.remaining_attempts);
         }
-        setError(resData?.message || 'Login gagal, periksa kredensial Anda');
+        setError(resData?.message || 'Gagal masuk. Periksa kembali NIP dan kata sandi Anda.');
       }
     } finally {
       setLoading(false);
@@ -346,7 +346,7 @@ export default function AuthModal({
             <div className="mb-6">
               <h3 className="text-[10px] sm:text-xs font-semibold tracking-widest text-white/60 uppercase mb-2">Visi Platform</h3>
               <p className="text-xs sm:text-sm leading-relaxed text-white/90 font-semibold">
-                Mewujudkan ASN Buleleng yang kompetitif, inovatif, dan berdaya saing tinggi melalui pendidikan digital yang terintegrasi dengan sistem kepegawaian.
+                Mewujudkan ASN Buleleng yang kompeten dan inovatif melalui pembelajaran digital yang terhubung dengan data kepegawaian.
               </p>
             </div>
 
@@ -361,11 +361,11 @@ export default function AuthModal({
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="flex-shrink-0 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#3FCDC1] text-[#1D315F] flex items-center justify-center text-[9px] sm:text-[10px] font-semibold mt-0.5">2</span>
-                  <span className="text-xs sm:text-sm">Integrasi data kompetensi dengan sistem kepegawaian</span>
+                  <span className="text-xs sm:text-sm">Mengintegrasikan data kompetensi dengan sistem kepegawaian</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="flex-shrink-0 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#3FCDC1] text-[#1D315F] flex items-center justify-center text-[9px] sm:text-[10px] font-semibold mt-0.5">3</span>
-                  <span className="text-xs sm:text-sm">Sertifikasi otomatis dan terverifikasi instansi</span>
+                  <span className="text-xs sm:text-sm">Menerbitkan sertifikat pelatihan yang terverifikasi BKPSDM</span>
                 </li>
               </ul>
             </div>
@@ -445,7 +445,7 @@ export default function AuthModal({
                   </h3>
                   <p className="text-gray-500 text-xs font-semibold">
                     {resetStep === 'email' && 'Masukkan NIP dan alamat email terdaftar di data kepegawaian untuk verifikasi identitas akun.'}
-                    {resetStep === 'password' && 'Buat kata sandi baru yang kuat untuk akun LMS ASN CORPU Anda.'}
+                    {resetStep === 'password' && 'Buat kata sandi baru untuk akun LMS Buleleng ASN Corpu Anda.'}
                   </p>
                 </div>
 
@@ -634,7 +634,7 @@ export default function AuthModal({
                                     {nipInfo.has_email && nipInfo.masked_email ? (
                                       <div className="mt-2 space-y-1.5">
                                         <p className="text-xs text-gray-700 font-medium leading-relaxed">
-                                          Petunjuk Email Terdaftar: Silakan masukkan alamat email yang sesuai dengan petunjuk sensor berikut untuk memverifikasi identitas akun Anda:
+                                          Petunjuk Email Terdaftar: Masukkan alamat email lengkap yang sesuai dengan alamat email yang disamarkan berikut untuk memverifikasi identitas akun Anda:
                                         </p>
                                         
                                         <div className="p-2.5 bg-white rounded-lg border border-teal-300 shadow-xs flex items-center justify-between gap-2">
@@ -645,12 +645,12 @@ export default function AuthModal({
                                             </span>
                                           </div>
                                           <span className="text-[10px] uppercase font-bold tracking-wider text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200 shrink-0 flex items-center gap-1">
-                                            <span>*</span> Terenkripsi
+                                            <span>*</span> Disamarkan
                                           </span>
                                         </div>
 
                                         <p className="text-[11px] text-gray-500 leading-normal">
-                                          Ketik alamat email lengkap yang sesuai dengan petunjuk sensor di atas pada kolom di bawah.
+                                          Ketik alamat email lengkap yang sesuai dengan alamat email yang disamarkan di atas pada kolom di bawah.
                                         </p>
                                       </div>
                                     ) : (
@@ -670,7 +670,7 @@ export default function AuthModal({
                           <div className="mb-5">
                             <div className="flex items-center justify-between mb-1.5 sm:mb-2">
                               <label className="block text-[#1D315F] text-xs sm:text-sm font-semibold">
-                                {nipInfo?.has_email ? 'MASUKKAN ALAMAT EMAIL LENGKAP' : 'ALAMAT EMAIL'}
+                                {nipInfo?.has_email ? 'Alamat Email Lengkap' : 'Alamat Email'}
                               </label>
                               {isEmailMismatch && (
                                 <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600 bg-rose-100/90 px-2 py-0.5 rounded border border-rose-300">
@@ -701,7 +701,7 @@ export default function AuthModal({
                                     ? 'border-rose-400 focus:ring-rose-300 focus:border-rose-500 bg-rose-50/30'
                                     : 'border-gray-300 focus:ring-[#3FCDC1] focus:border-[#3FCDC1]'
                                 }`}
-                                placeholder={nipInfo?.has_email ? "Ketik email lengkap Anda sesuai petunjuk di atas" : "contoh: user@bkpsdm.go.id"}
+                                placeholder={nipInfo?.has_email ? "Ketik email lengkap Anda sesuai petunjuk di atas" : "contoh: nama@bulelengkab.go.id"}
                               />
                             </div>
                             {isEmailError && (
@@ -747,7 +747,7 @@ export default function AuthModal({
                             }}
                             className="w-full bg-white text-gray-600 border border-gray-300 font-semibold py-2.5 sm:py-3 rounded-lg hover:bg-gray-50 transition-colors text-xs sm:text-sm cursor-pointer"
                           >
-                            Kembali ke Login
+                            Kembali ke Halaman Masuk
                           </button>
                         </form>
                       )}
@@ -763,7 +763,7 @@ export default function AuthModal({
 
                     const check = validatePasswordStrict(newPassword, resetNip);
                     if (!check.isValid) {
-                      setResetError(check.getFirstError() || 'Kata sandi belum memenuhi kombinasi ketat.');
+                      setResetError(check.getFirstError() || 'Kata sandi belum memenuhi persyaratan keamanan.');
                       return;
                     }
 
@@ -814,7 +814,7 @@ export default function AuthModal({
                     }
                   }}>
                     <div className="mb-4">
-                      <label className="block text-[#1D315F] text-xs sm:text-sm font-semibold mb-1.5 sm:mb-2">KATA SANDI BARU</label>
+                      <label className="block text-[#1D315F] text-xs sm:text-sm font-semibold mb-1.5 sm:mb-2">Kata Sandi Baru</label>
                       <div className="relative">
                         <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
                           <Lock className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -843,7 +843,7 @@ export default function AuthModal({
                       />
                     </div>
                     <div className="mb-5">
-                      <label className="block text-[#1D315F] text-xs sm:text-sm font-semibold mb-1.5 sm:mb-2">KONFIRMASI KATA SANDI</label>
+                      <label className="block text-[#1D315F] text-xs sm:text-sm font-semibold mb-1.5 sm:mb-2">Konfirmasi Kata Sandi</label>
                       <div className="relative">
                         <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
                           <Lock className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -905,7 +905,7 @@ export default function AuthModal({
                     ) : (
                       <>
                         <KeyRound className="w-4 h-4 sm:w-5 sm:h-5 text-[#3FCDC1]" aria-hidden="true" />
-                        <span>Masuk dengan SSO</span>
+                        <span>Masuk dengan SSO (Belum Tersedia)</span>
                       </>
                     )}
                   </button>
@@ -944,7 +944,7 @@ export default function AuthModal({
                 </div>
 
                 <div className="mb-4 sm:mb-5">
-                  <label className="block text-[#1D315F] text-xs sm:text-sm font-semibold mb-1.5 sm:mb-2">KATA SANDI</label>
+                  <label className="block text-[#1D315F] text-xs sm:text-sm font-semibold mb-1.5 sm:mb-2">Kata Sandi</label>
                   <div className="relative">
                     <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
                       <Lock className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -1080,7 +1080,7 @@ export default function AuthModal({
 
                 {/* Info Box untuk Pengguna Baru */}
                 <div className="mt-4 p-3 bg-teal-50 border border-teal-200 rounded-lg text-xs text-teal-800 leading-relaxed text-left">
-                  Pertama kali masuk? Klik <button type="button" onClick={() => { setShowForgotPassword(true); setError(''); setResetSuccess(''); setLoginCaptchaToken(''); setResetCaptchaToken(''); loginRecaptchaRef.current?.reset(); resetRecaptchaRef.current?.reset(); }} className="font-bold underline text-teal-900 hover:text-teal-700 cursor-pointer">Lupa Kata Sandi</button> untuk membuat kata sandi Anda dengan kode OTP yang dikirim ke email terdaftar.
+                  Pertama kali masuk? Klik <button type="button" onClick={() => { setShowForgotPassword(true); setError(''); setResetSuccess(''); setLoginCaptchaToken(''); setResetCaptchaToken(''); loginRecaptchaRef.current?.reset(); resetRecaptchaRef.current?.reset(); }} className="font-bold underline text-teal-900 hover:text-teal-700 cursor-pointer">Lupa Kata Sandi</button> untuk memverifikasi NIP dan email terdaftar, lalu buat kata sandi baru Anda.
                 </div>
 
                 <p className="text-[10px] sm:text-xs font-semibold text-gray-400 mt-4 sm:mt-5 text-center flex items-center justify-center gap-1.5">
@@ -1114,7 +1114,7 @@ export default function AuthModal({
             }}
             className="mt-3 sm:mt-4 text-xs font-semibold text-gray-400 hover:text-gray-600 text-center transition-colors cursor-pointer"
           >
-            ← Kembali ke beranda
+            Kembali ke Beranda
           </button>
         </div>
       </div>

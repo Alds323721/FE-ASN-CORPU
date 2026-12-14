@@ -4,7 +4,7 @@ export const GlassStatCardSkeleton = ({ count = 4, className = 'mb-6 sm:mb-8' })
   <div
     className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 ${className}`}
     aria-busy="true"
-    aria-label="Memuat statistik kartu"
+    aria-label="Memuat kartu statistik"
   >
     {[...Array(count)].map((_, idx) => (
       <div key={idx} className="ui-clean-card ios-glass p-5 sm:p-6 flex flex-col justify-between animate-pulse">

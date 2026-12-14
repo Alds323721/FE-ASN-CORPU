@@ -173,7 +173,7 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
       html: `
         <div class="text-left text-sm mb-2 text-slate-700">
           <p class="mb-2">Tolak permohonan akses dari <b>${nama}</b> untuk kursus <b>"${judul}"</b>.</p>
-          <p class="text-xs text-slate-600 mb-2">Silakan tuliskan alasan penolakan yang akan terbaca oleh peserta:</p>
+          <p class="text-xs text-slate-600 mb-2">Silakan tuliskan alasan penolakan yang akan ditampilkan kepada peserta:</p>
         </div>
       `,
       input: 'textarea',
@@ -193,7 +193,7 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
       },
       inputValidator: (value) => {
         if (!value || !value.trim()) {
-          return 'Alasan penolakan wajib diisi agar peserta memahami alasannya!';
+          return 'Alasan penolakan wajib diisi agar peserta mengetahui penyebab penolakan.';
         }
       },
     });
@@ -273,7 +273,7 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
       Swal.fire({
         icon: 'success',
         title: 'Berhasil Disetujui Semua!',
-        text: res.data?.message || 'Seluruh permohonan akses pending telah disetujui.',
+        text: res.data?.message || 'Seluruh permohonan akses yang menunggu telah disetujui.',
         timer: 2000,
         showConfirmButton: false,
         customClass: {
@@ -287,7 +287,7 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
       console.error(error);
       Swal.fire({
         icon: 'error',
-        title: 'Gagal',
+        title: 'Gagal Menyetujui Semua',
         text: error.response?.data?.message || 'Terjadi kesalahan saat menyetujui semua permohonan.',
         confirmButtonColor: '#1D4ED8',
         customClass: {
@@ -361,7 +361,7 @@ const DashboardRequestAksesCard = ({ onStatsUpdated }) => {
             title="Muat ulang data permintaan akses"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#1D4ED8]' : ''}`} aria-hidden="true" />
-            <span>Refresh</span>
+            <span>Muat Ulang</span>
           </button>
 
           {counts.menunggu > 0 && (

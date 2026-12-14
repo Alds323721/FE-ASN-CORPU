@@ -1238,14 +1238,14 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
 
       adminSwalFire({
         title: 'Ekspor Berhasil',
-        text: `Arsip ZIP sertifikat KPK${batchLabel} (${filename}) berhasil diunduh.${countLabel} sesuai NIP peserta.`,
+        text: `Arsip ZIP sertifikat ber-TTE${batchLabel} (${filename}) berhasil diunduh.${countLabel} sesuai NIP peserta.`,
         icon: 'success',
       });
     } catch (err) {
       console.error('Gagal mengunduh ZIP sertifikat KPK:', err);
       let errorMsg = err.code === 'ECONNABORTED'
         ? 'Waktu pengemasan arsip ZIP melebihi batas tunggu. Silakan coba unduh ulang atau gunakan mode per batch.'
-        : 'Terjadi kesalahan saat memproses arsip ZIP sertifikat KPK.';
+        : 'Terjadi kesalahan saat memproses arsip ZIP sertifikat ber-TTE.';
       if (err.response?.data instanceof Blob) {
         try {
           const text = await err.response.data.text();
@@ -1409,7 +1409,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
         if (pdfKeys.length > MAX_IMPORT_CERTIFICATES) {
           adminSwalFire({
             title: `Maksimal ${MAX_IMPORT_CERTIFICATES} File Sertifikat`,
-            text: `Arsip ZIP berisi ${pdfKeys.length} file sertifikat PDF. Rules impor membatasi maksimal ${MAX_IMPORT_CERTIFICATES} file sertifikat per ZIP agar seluruh berkas terbaca dan terkirim ke peserta.`,
+            text: `Arsip ZIP berisi ${pdfKeys.length} berkas sertifikat PDF. Batas impor maksimal ${MAX_IMPORT_CERTIFICATES} berkas per ZIP agar seluruh sertifikat dapat diproses.`,
             icon: 'warning',
           });
           return;
@@ -1465,7 +1465,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
         setExtractedPdfList([]);
         adminSwalFire({
           title: `Maksimal ${MAX_IMPORT_CERTIFICATES} File Sertifikat`,
-          text: `Anda memilih ${pdfFiles.length} file sertifikat PDF. Rules impor membatasi maksimal ${MAX_IMPORT_CERTIFICATES} file sertifikat dalam satu kali proses impor.`,
+          text: `Anda memilih ${pdfFiles.length} berkas sertifikat PDF. Batas impor maksimal ${MAX_IMPORT_CERTIFICATES} berkas dalam satu kali unggahan.`,
           icon: 'warning',
         });
         return;
@@ -1709,7 +1709,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
             </div>
           </div>
           <div class="p-4 bg-amber-400/15 border border-amber-300/30 rounded-2xl text-xs text-amber-100 italic leading-relaxed">
-            "${ulasan.teks_ulasan || 'Peserta memberikan penilaian rating tanpa catatan ulasan teks.'}"
+            ${ulasan.teks_ulasan ? `"${ulasan.teks_ulasan}"` : 'Peserta memberi rating tanpa catatan tertulis.'}
           </div>
         </div>
       `,
@@ -1926,7 +1926,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
               />
               <StatCard
                 title="STATUS ARSIP"
-                value="100% Otentik"
+                value="Terverifikasi QR"
                 icon={CheckCircle}
                 delay={145}
               />
@@ -2131,7 +2131,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
                       <th className="px-6 py-4 text-xs font-bold text-slate-300 uppercase tracking-wider font-urbanist">STATUS POST TEST</th>
                       <th className="px-6 py-4 text-xs font-bold text-slate-300 uppercase tracking-wider font-urbanist">SERTIFIKAT</th>
                       <th className="px-6 py-4 text-xs font-bold text-slate-300 uppercase tracking-wider text-center font-urbanist">RATING & ULASAN</th>
-                      <th className="px-6 py-4 text-xs font-bold text-slate-300 uppercase tracking-wider text-center font-urbanist">PREVIEW SERTIFIKAT</th>
+                      <th className="px-6 py-4 text-xs font-bold text-slate-300 uppercase tracking-wider text-center font-urbanist">PRATINJAU SERTIFIKAT</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/10">
@@ -2225,7 +2225,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
                               title={report.isKpk ? `Pratinjau Sertifikat Ber-TTE Resmi (${report.nip}.pdf)` : 'Pratinjau Sertifikat'}
                             >
                               <Eye className="w-3.5 h-3.5 text-emerald-300" />
-                              <span>Preview</span>
+                              <span>Pratinjau</span>
                             </button>
                           ) : report.hasCertificate && report.statusTte !== 'signed' ? (
                             <span
@@ -2244,7 +2244,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
                     {reports.length === 0 && (
                       <tr>
                         <td colSpan="8" className="px-6 py-8 text-center text-slate-300">
-                          {searchTerm ? 'Tidak ada laporan peserta yang sesuai dengan pencarian.' : 'Tidak ada laporan peserta.'}
+                          {searchTerm ? 'Tidak ada laporan peserta yang sesuai dengan pencarian.' : 'Belum ada data progres peserta yang tercatat.'}
                         </td>
                       </tr>
                     )}
@@ -2275,7 +2275,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
                       <th className="px-6 py-4 text-xs font-bold text-slate-300 uppercase tracking-wider font-urbanist">PESERTA</th>
                       <th className="px-6 py-4 text-xs font-bold text-slate-300 uppercase tracking-wider font-urbanist">PELATIHAN & KOMUNITAS</th>
                       <th className="px-6 py-4 text-xs font-bold text-slate-300 uppercase tracking-wider font-urbanist">PENILAIAN RATING</th>
-                      <th className="px-6 py-4 text-xs font-bold text-slate-300 uppercase tracking-wider font-urbanist">ULASAN / FEEDBACK PESERTA</th>
+                      <th className="px-6 py-4 text-xs font-bold text-slate-300 uppercase tracking-wider font-urbanist">ULASAN PESERTA</th>
                       <th className="px-6 py-4 text-xs font-bold text-slate-300 uppercase tracking-wider font-urbanist">TANGGAL</th>
                     </tr>
                   </thead>
@@ -2354,7 +2354,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
                           </td>
                           <td className="px-6 py-4 max-w-md">
                             <div className="p-3 bg-white/[0.04] rounded-xl border border-white/10 text-xs text-slate-200 italic leading-relaxed">
-                              "{rev.teks_ulasan || 'Peserta memberikan penilaian rating tanpa komentar teks.'}"
+                              {rev.teks_ulasan ? `"${rev.teks_ulasan}"` : 'Peserta memberi rating tanpa catatan tertulis.'}
                             </div>
                           </td>
                           <td className="px-6 py-4 text-xs text-slate-300 whitespace-nowrap">
@@ -2435,7 +2435,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
                           <div className="max-w-md mx-auto text-center space-y-2">
                             <QrCode className="w-8 h-8 text-emerald-400 mx-auto" aria-hidden="true" />
                             <p className="font-bold text-white text-sm font-urbanist">Belum Ada Riwayat Pemindaian QR</p>
-                            <p className="text-xs text-slate-300">Setiap kali QR Code pada sertifikat di-scan atau diverifikasi via tautan publik, data log pemindaian otomatis tersimpan di sini.</p>
+                            <p className="text-xs text-slate-300">Setiap kali QR Code pada sertifikat dipindai atau diverifikasi via tautan publik, data log pemindaian otomatis tersimpan di sini.</p>
                           </div>
                         </td>
                       </tr>
@@ -2506,7 +2506,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
                             <td className="px-6 py-4 text-center">
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 border border-emerald-500/30 text-emerald-300">
                                 <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-                                Sah & Valid
+                                Terverifikasi
                               </span>
                             </td>
 
@@ -3230,7 +3230,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-white">
-                    Mengekstrak Berkas ZIP di Browser...
+                    Mengekstrak Berkas ZIP di Peramban...
                   </h4>
                   <p className="text-xs text-teal-200/80 mt-1">
                     {extractionProgress.total > 0
@@ -3305,7 +3305,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
                   </div>
 
                   <div className="bg-teal-400/15 border border-teal-300/30 rounded-2xl p-3 text-center backdrop-blur-md">
-                    <p className="text-[11px] font-semibold text-teal-200 uppercase tracking-wider">Cocok dg Peserta</p>
+                    <p className="text-[11px] font-semibold text-teal-200 uppercase tracking-wider">Sesuai Peserta</p>
                     <p className="text-xl sm:text-2xl font-black text-teal-300 mt-0.5">
                       {extractedPdfList.filter((item) => item.is_matched).length}
                     </p>
@@ -3414,10 +3414,10 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
                 <span>Mekanisme Keamanan & Validasi Otomatis:</span>
               </div>
               <ul className="list-disc list-inside space-y-1 text-sky-200/90 text-[11px] leading-relaxed pl-1">
-                <li>Maksimal <strong>{MAX_IMPORT_CERTIFICATES} file sertifikat PDF</strong> dalam satu arsip ZIP; seluruh berkas dikirim bertahap otomatis agar terbaca dan terkirim sempurna ke akun peserta.</li>
-                <li>Validasi struktur PDF (%PDF- & %%EOF) dan proteksi path sanitization (anti Zip-Slip).</li>
+                <li>Maksimal <strong>{MAX_IMPORT_CERTIFICATES} berkas sertifikat PDF</strong> per arsip ZIP; seluruh berkas dikirim bertahap otomatis agar setiap sertifikat tersimpan ke akun peserta.</li>
+                <li>Keutuhan berkas PDF dan keamanan struktur arsip ZIP diperiksa sebelum disimpan.</li>
                 <li>Draft PDF internal akan otomatis dibersihkan dan digantikan berkas resmi ber-TTE.</li>
-                <li>Membuka langsung akses unduh sertifikat bagi peserta tanpa masa tunggu pending cooldown 3 hari.</li>
+                <li>Peserta dapat langsung mengunduh sertifikat tanpa menunggu masa tunggu 3 hari.</li>
               </ul>
             </div>
 
@@ -3509,7 +3509,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
                 <div className="bg-teal-400/15 border border-teal-300/30 rounded-2xl p-3.5 text-center backdrop-blur-md">
                   <p className="text-xs font-semibold text-teal-200 uppercase tracking-wider mb-1">Berhasil Diperbarui</p>
                   <p className="text-2xl font-black text-teal-300">{successFilesCount}</p>
-                  <p className="text-[11px] text-teal-300/90 mt-0.5">status TTE: signed</p>
+                  <p className="text-[11px] text-teal-300/90 mt-0.5">Status TTE: Resmi</p>
                 </div>
                 <div className={`border rounded-2xl p-3.5 text-center backdrop-blur-md ${failedFilesCount > 0
                   ? 'bg-amber-400/15 border-amber-300/30'

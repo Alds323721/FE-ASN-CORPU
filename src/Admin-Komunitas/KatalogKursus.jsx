@@ -38,7 +38,12 @@ const CourseCard = ({ course, onNavigate }) => {
               course.status === 'ditolak' ? 'bg-[#FEE2E2] text-[#B91C1C]' :
                 'bg-[#F4F6FA] text-[#475569]'
             }`}>
-            {(course.status || 'draft').replace('_', ' ')}
+            {({
+              dipublikasikan: 'Dipublikasikan',
+              menunggu_approval: 'Menunggu Persetujuan',
+              draft: 'Draf',
+              ditolak: 'Ditolak',
+            }[course.status || 'draft'] || (course.status || 'draft').replace('_', ' '))}
           </span>
         </div>
       </div>
@@ -61,12 +66,12 @@ const CourseCard = ({ course, onNavigate }) => {
           )}
           {course.butuh_persetujuan && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[8px] text-[11px] font-semibold bg-indigo-50 text-indigo-700">
-              <Lock className="w-3 h-3" aria-hidden="true" /> Request Akses
+              <Lock className="w-3 h-3" aria-hidden="true" /> Perlu Persetujuan
             </span>
           )}
           {course.pending_request_count > 0 && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[8px] text-[11px] font-semibold bg-[#FEF3C7] text-[#B45309]">
-              <Users className="w-3 h-3" aria-hidden="true" /> {course.pending_request_count} Pending
+              <Users className="w-3 h-3" aria-hidden="true" /> {course.pending_request_count} Menunggu
             </span>
           )}
         </div>

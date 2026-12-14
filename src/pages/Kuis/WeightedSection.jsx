@@ -18,7 +18,7 @@ export default function WeightedSection({
           <div>
             <h2 className="text-xl md:text-2xl font-bold text-[#1D315F] flex items-center gap-2">
               <Scale className="w-6 h-6 text-amber-600" />
-              {testData?.tipe_kuis === 'kuis_berbobot' ? 'Kuis Nilai Berbobot (Asesmen Mandiri)' : 'Soal Pilihan Berbobot'}
+              {testData?.tipe_kuis === 'kuis_berbobot' ? 'Kuis Berbobot' : 'Soal Pilihan Berbobot'}
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 mt-1">
               Pilihlah salah satu jawaban yang paling tepat sesuai kondisi Anda. Setiap pilihan memiliki bobot penilaian tersendiri.
@@ -100,14 +100,14 @@ export default function WeightedSection({
         {/* Submit Button Section for Weighted Questions */}
         <div className="pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-xs text-gray-500">
-            Pastikan Anda telah memilih jawaban untuk seluruh pertanyaan sebelum menyelesaikan kuis.
+            Pastikan seluruh soal sudah dijawab sebelum mengumpulkan kuis.
           </div>
           <button
             onClick={() => handleSubmit(false)}
             disabled={submitting}
             className="w-full sm:w-auto px-8 py-3 bg-red-500 text-white font-semibold rounded-md hover:bg-red-600 transition-colors shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 text-sm cursor-pointer"
           >
-            {submitting ? 'Mengumpulkan...' : 'Submit Kuis'}
+            {submitting ? 'Mengumpulkan...' : 'Kumpulkan Kuis'}
           </button>
         </div>
       </div>

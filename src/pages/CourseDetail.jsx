@@ -112,7 +112,7 @@ export default function CourseDetail({ onNavigate, onBack }) {
           Swal.fire({
             icon: 'info',
             title: 'Lanjut ke Kuis Berbobot',
-            text: `Modul ini memiliki kuis nilai berbobot: "${curMod.kuis_berbobot.judul}". Membuka kuis...`,
+            text: `Modul ini memiliki Kuis Berbobot: "${curMod.kuis_berbobot.judul}". Membuka kuis...`,
             timer: 2000,
             showConfirmButton: false
           });
@@ -146,11 +146,11 @@ export default function CourseDetail({ onNavigate, onBack }) {
               Swal.fire({
                 icon: 'success',
                 title: 'Seluruh Modul Telah Selesai Dipelajari',
-                text: 'Anda telah menyelesaikan seluruh materi dan kuis modul pelatihan. Lanjutkan ke Post Test Akhir Pelatihan?',
+                text: 'Anda telah menyelesaikan seluruh materi dan kuis modul pelatihan. Lanjutkan ke Post-Test Pelatihan?',
                 showCancelButton: true,
                 confirmButtonColor: '#006A63',
                 cancelButtonColor: '#6B7280',
-                confirmButtonText: 'Mulai Post Test Sekarang',
+                confirmButtonText: 'Mulai Post-Test',
                 cancelButtonText: 'Nanti'
               }).then((res) => {
                 if (res.isConfirmed) {
@@ -240,7 +240,7 @@ export default function CourseDetail({ onNavigate, onBack }) {
     if (!courseId) {
       Swal.fire({
         icon: 'warning',
-        title: 'ID Pelatihan Tidak Ditemukan',
+        title: 'Data Pelatihan Tidak Ditemukan',
         text: 'Data sesi pelatihan tidak ditemukan. Silakan kembali ke katalog pelatihan.',
         confirmButtonColor: '#006A63'
       });
@@ -323,7 +323,7 @@ export default function CourseDetail({ onNavigate, onBack }) {
       Swal.fire({
         icon: 'info',
         title: 'Materi Masih Terkunci',
-        text: 'Materi selanjutnya belum dapat diakses. Selesaikan syarat materi/kuis terlebih dahulu.',
+        text: 'Materi selanjutnya belum dapat diakses. Selesaikan materi atau kuis sebelumnya terlebih dahulu.',
         confirmButtonColor: '#006A63'
       });
       return;
@@ -358,7 +358,7 @@ export default function CourseDetail({ onNavigate, onBack }) {
           toast: true,
           position: 'top-end',
           title: 'Materi Selesai Dipelajari',
-          text: 'Progres Anda telah tersimpan. Klik tombol Selanjutnya untuk beralih.',
+          text: 'Progres Anda telah tersimpan. Klik tombol di bawah untuk melanjutkan ke tahap berikutnya.',
           timer: 3500,
           showConfirmButton: false
         });
@@ -396,14 +396,14 @@ export default function CourseDetail({ onNavigate, onBack }) {
             <div class="text-left text-sm text-gray-600 space-y-2 pt-1">
               <p>Selamat! Anda telah menyelesaikan seluruh materi pada <b>${nextStep.modul.judul}</b>.</p>
               <p class="text-xs text-teal-800 bg-teal-50 p-2.5 rounded border border-teal-200">
-                Langkah berikutnya: Selesaikan <b>${nextStep.kuis.judul || 'Kuis Evaluasi Modul'}</b> untuk mengukur pemahaman Anda dan membuka modul berikutnya.
+                Langkah berikutnya: Selesaikan <b>${nextStep.kuis.judul || 'Kuis Evaluasi Modul'}</b> untuk mengukur pemahaman Anda dan membuka tahap berikutnya.
               </p>
             </div>
           `,
           showCancelButton: true,
           confirmButtonColor: '#006A63',
           cancelButtonColor: '#6B7280',
-          confirmButtonText: 'Mulai Kerjakan Kuis Sekarang',
+          confirmButtonText: 'Kerjakan Kuis',
           cancelButtonText: 'Tetap di Halaman Ini',
           timer: 3000,
           timerProgressBar: true
@@ -439,11 +439,11 @@ export default function CourseDetail({ onNavigate, onBack }) {
           const result = await Swal.fire({
             icon: 'success',
             title: 'Seluruh Silabus Telah Selesai Dipelajari',
-            text: 'Anda telah menyelesaikan seluruh materi dan evaluasi modul. Lanjutkan ke Post Test Akhir Pelatihan?',
+            text: 'Anda telah menyelesaikan seluruh materi dan evaluasi modul. Lanjutkan ke Post-Test Pelatihan?',
             showCancelButton: true,
             confirmButtonColor: '#006A63',
             cancelButtonColor: '#6B7280',
-            confirmButtonText: 'Mulai Post Test Sekarang',
+            confirmButtonText: 'Mulai Post-Test',
             cancelButtonText: 'Nanti'
           });
           if (result.isConfirmed) {
@@ -587,7 +587,7 @@ export default function CourseDetail({ onNavigate, onBack }) {
       Swal.fire({
         icon: 'info',
         title: 'Halaman Kelulusan Masih Terkunci',
-        text: 'Selesaikan seluruh materi modul, kuis evaluasi, dan lulus Post Test Akhir Pelatihan terlebih dahulu untuk membuka Halaman Kelulusan.',
+        text: 'Selesaikan seluruh materi modul, kuis evaluasi, dan lulus Post-Test Pelatihan terlebih dahulu untuk membuka Halaman Kelulusan.',
         confirmButtonColor: '#006A63'
       });
       return;
@@ -596,8 +596,8 @@ export default function CourseDetail({ onNavigate, onBack }) {
       handleScrollToFeedback();
       Swal.fire({
         icon: 'warning',
-        title: 'Wajib Mengisi Feedback Kursus',
-        text: 'Silakan isi dan kirim Kuesioner Feedback Kursus pada bagian di bawah terlebih dahulu sebelum membuka Halaman Kelulusan.',
+        title: 'Wajib Mengisi Evaluasi Pelatihan',
+        text: 'Silakan isi dan kirim Kuesioner Evaluasi Pelatihan pada bagian di bawah sebelum membuka Halaman Kelulusan.',
         confirmButtonColor: '#006A63'
       });
       return;
@@ -653,7 +653,7 @@ export default function CourseDetail({ onNavigate, onBack }) {
                   <span className="text-[10px] bg-amber-200 text-amber-900 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider">Menunggu Persetujuan</span>
                 </h3>
                 <p className="text-xs text-amber-800 leading-relaxed">
-                  Permintaan akses Anda untuk pelatihan ini telah dikirimkan dan saat ini sedang ditinjau oleh Admin Komunitas. Seluruh materi, kuis, dan evaluasi akan terbuka secara otomatis segera setelah disetujui.
+                  Permintaan akses Anda untuk pelatihan ini sedang ditinjau oleh Admin Komunitas. Seluruh materi, kuis, dan evaluasi akan terbuka otomatis setelah disetujui.
                 </p>
               </div>
             </div>
@@ -685,7 +685,7 @@ export default function CourseDetail({ onNavigate, onBack }) {
                   <span className="text-[10px] bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Terkunci Sementara</span>
                 </h3>
                 <p className="text-xs text-amber-800 leading-relaxed">
-                  Admin Komunitas baru saja memperbarui materi pembelajaran pada pelatihan ini. Seluruh materi dan kuis sementara terkunci dan akan dibuka kembali secara otomatis setelah mendapatkan persetujuan (approval) resmi dari Admin BKPSDM.
+                  Admin Komunitas baru saja memperbarui materi pelatihan ini. Seluruh materi dan kuis terkunci sementara dan akan terbuka otomatis setelah disetujui Admin BKPSDM.
                 </p>
               </div>
             </div>

@@ -71,10 +71,10 @@ export default function LandingNavbar({ onLoginClick, onLogout }) {
                 type="button"
                 onClick={onLoginClick}
                 className="inline-flex items-center gap-2 min-h-[44px] bg-[#006A63] hover:bg-[#00554F] text-white px-4 rounded-xl font-semibold text-xs sm:text-sm shadow-xs transition-all cursor-pointer"
-                title="Masuk ke Dashboard LMS tanpa login ulang"
+                title="Buka Dasbor LMS"
               >
                 <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
-                <span>Dashboard LMS</span>
+                <span>Dasbor LMS</span>
               </button>
             )}
             <button
@@ -87,7 +87,7 @@ export default function LandingNavbar({ onLoginClick, onLogout }) {
                 }
               }}
               aria-label="Keluar dari sesi"
-              title="Keluar Total"
+              title="Keluar dari akun"
               className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-gray-200 bg-white text-xs sm:text-sm font-semibold text-[#4B5563] hover:text-red-700 hover:border-red-300 transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" aria-hidden="true" />
@@ -102,7 +102,7 @@ export default function LandingNavbar({ onLoginClick, onLogout }) {
               className="group relative inline-flex items-center gap-2 bg-[#1D315F] hover:bg-[#152747] text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm shadow-xs hover:shadow-md hover:shadow-[#1D315F]/20 transition-all duration-200 active:scale-[0.98] cursor-pointer border border-[#1D315F]/20"
               title="Masuk ke Akun LMS"
             >
-              <span>Log In</span>
+              <span>Masuk</span>
               <LogIn className="w-4 h-4 text-white/90 group-hover:translate-x-0.5 group-hover:text-amber-300 transition-all duration-200" />
             </button>
           )

@@ -49,7 +49,7 @@ const ModuleModal = ({
               ) : (
                 <div className="ui-glass-subcard w-16 h-16 rounded-[10px] border-2 border-dashed border-slate-300/80 flex flex-col items-center justify-center text-[#475569] shrink-0">
                   <ImageIcon className="w-5 h-5 mb-0.5 text-[#475569]" aria-hidden="true" />
-                  <span className="text-[9px]">No Image</span>
+                  <span className="text-[9px]">Tanpa Gambar</span>
                 </div>
               )}
               <div className="flex-1">

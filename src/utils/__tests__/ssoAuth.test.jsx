@@ -233,7 +233,7 @@ describe('SSO auth utilities and callback', () => {
     render(<SsoCallback onLoginSuccess={vi.fn()} onBackToHome={onBackToHome} />);
 
     await waitFor(() => {
-      expect(screen.getByText(/Parameter otorisasi SSO \(code\/state\) tidak ditemukan/)).toBeTruthy();
+      expect(screen.getByText(/Sesi masuk SSO tidak valid atau sudah kedaluwarsa/)).toBeTruthy();
     });
 
     expect(api.get).not.toHaveBeenCalled();

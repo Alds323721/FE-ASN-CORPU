@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import fs from 'node:fs';
+import path from 'node:path';
 import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
@@ -153,5 +155,57 @@ describe('Admin BKPSDM Dark/Light Theme Switch', () => {
 
     const bell = screen.getByTestId('notification-bell-mock');
     expect(bell.getAttribute('data-is-dark')).toBe('false');
+  });
+
+  it('keeps the exact same Stretch Pro page title font and tracking in light mode as in dark mode', async () => {
+    const indexCss = fs.readFileSync(path.resolve(__dirname, '../../index.css'), 'utf8');
+    const lightCss = fs.readFileSync(path.resolve(__dirname, '../admin-bkpsdm-light.css'), 'utf8');
+
+    const darkFontRules = indexCss.slice(
+      indexCss.indexOf('/* Dashboard Admin BKPSDM:'),
+      indexCss.indexOf('@layer base')
+    );
+    const lightFontRules = lightCss.slice(
+      lightCss.indexOf('/* Typography aligned with DESIGN.md Section 4'),
+      lightCss.indexOf('.admin-dashboard-container[data-admin-theme="light"] ::selection')
+    );
+
+    const styleEl = document.createElement('style');
+    styleEl.textContent = `${darkFontRules}\n${lightFontRules}`;
+    document.head.appendChild(styleEl);
+
+    try {
+      const { container } = render(<AdminDashboard onNavigate={vi.fn()} onLogout={vi.fn()} />);
+
+      const toggleBtn = await screen.findByTestId('admin-theme-toggle');
+      const heading = screen.getByRole('heading', { level: 1, name: /Dashboard Admin BKPSDM/i });
+      const rootShell = container.querySelector('.admin-dashboard-container');
+
+      const darkHeadingStyle = window.getComputedStyle(heading);
+      expect(darkHeadingStyle.fontFamily).toContain('Stretch Pro');
+      expect(darkHeadingStyle.letterSpacing).toBe('0.04em');
+
+      fireEvent.click(toggleBtn);
+      await waitFor(() => {
+        expect(rootShell.getAttribute('data-admin-theme')).toBe('light');
+      });
+
+      const lightHeadingStyle = window.getComputedStyle(heading);
+      expect(lightHeadingStyle.fontFamily).toBe(darkHeadingStyle.fontFamily);
+      expect(lightHeadingStyle.letterSpacing).toBe(darkHeadingStyle.letterSpacing);
+
+      const paragraph = container.querySelector('p');
+      if (paragraph) {
+        expect(window.getComputedStyle(paragraph).fontFamily).toContain('Plus Jakarta Sans');
+      }
+
+      const monoSample = document.createElement('span');
+      monoSample.className = 'font-mono';
+      rootShell.appendChild(monoSample);
+      expect(window.getComputedStyle(monoSample).fontFamily).toContain('monospace');
+      monoSample.remove();
+    } finally {
+      styleEl.remove();
+    }
   });
 });

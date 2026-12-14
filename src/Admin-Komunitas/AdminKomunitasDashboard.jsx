@@ -495,7 +495,7 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
         <option value="all">Semua</option>
         <option value="dipublikasikan">Aktif</option>
         <option value="menunggu_approval">Menunggu</option>
-        <option value="draft">Draft</option>
+        <option value="draft">Draf</option>
         <option value="ditolak">Ditolak</option>
       </select>
     </div>
@@ -569,21 +569,21 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
       <section aria-label="Statistik Utama">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
           <StatPill
-            title="TOTAL PESERTA"
+            title="Total Peserta"
             value={stats.totalPeserta}
             subtitle="Terdaftar di komunitas"
             icon={Users}
             loading={loading}
           />
           <StatPill
-            title="PEMBELAJARAN AKTIF"
+            title="Pembelajaran Aktif"
             value={stats.aktif}
             subtitle="Telah dipublikasikan"
             icon={FileText}
             loading={loading}
           />
           <StatPill
-            title="RATA-RATA PROGRES"
+            title="Rata-Rata Progres"
             value={stats.rataProgres}
             suffix="%"
             subtitle="Dari seluruh peserta"
@@ -592,7 +592,7 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
             loading={loading}
           />
           <StatPill
-            title="SERTIFIKAT TERBIT"
+            title="Sertifikat Terbit"
             value={stats.sertifikat}
             subtitle="Telah diverifikasi"
             icon={Award}
@@ -697,7 +697,7 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
                     <AnimatedNumber value={stats.pendingRequests} />
                   </p>
                   <p className="text-[11px] text-[#475569] mt-1.5 truncate">
-                    {stats.pendingRequests > 0 ? 'Perlu validasi' : 'Semua terjawab'}
+                    {stats.pendingRequests > 0 ? 'Perlu validasi' : 'Semua sudah ditinjau'}
                   </p>
                 </div>
               </div>
@@ -751,7 +751,7 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
             onClick={() => onNavigate && onNavigate('laporan-progress')}
             className="w-full py-2 px-4 rounded-[12px] bg-white/65 hover:bg-white/90 border border-white/85 text-[#475569] hover:text-[#1D4ED8] font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer min-h-[40px]"
           >
-            <span>Lihat Laporan Progress Lengkap</span>
+            <span>Lihat Laporan Progres Lengkap</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </section>
@@ -808,7 +808,7 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
               Daftar Pembelajaran di Komunitas
             </h2>
             <p className="text-xs sm:text-[13px] text-[#475569] mt-0.5">
-              5 Pembelajaran terbaru yang dikelola oleh komunitas Anda
+              Pembelajaran terbaru yang dikelola komunitas Anda
             </p>
           </div>
           {(normalizedQuery || courseStatusFilter !== 'all') && (
@@ -932,8 +932,13 @@ const AdminKomunitasDashboard = ({ onNavigate, onLogout }) => {
                         </div>
                       </td>
                       <td className="px-6 py-4 text-center">
-                        <span className={`inline-flex px-3 py-1 rounded-[8px] text-xs font-medium capitalize ${statusClass}`}>
-                          {status.replace('_', ' ')}
+                        <span className={`inline-flex px-3 py-1 rounded-[8px] text-xs font-medium ${statusClass}`}>
+                          {({
+                            dipublikasikan: 'Dipublikasikan',
+                            menunggu_approval: 'Menunggu Persetujuan',
+                            draft: 'Draf',
+                            ditolak: 'Ditolak',
+                          }[status] || status.replace('_', ' '))}
                         </span>
                       </td>
                       <td className="px-6 py-4 text-center">

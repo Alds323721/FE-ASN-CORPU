@@ -271,7 +271,7 @@ const CourseReviewsCard = ({
             <p className="text-xs text-[#475569] max-w-md mx-auto">
               {selectedReviewStar === 'all'
                 ? 'Ulasan dan penilaian dari peserta pelatihan akan otomatis tampil di sini setelah peserta menyelesaikan materi dan mengirimkan evaluasi.'
-                : 'Silakan pilih filter rating lainnya untuk melihat ulasan peserta.'}
+                : 'Pilih filter jumlah bintang lainnya untuk melihat ulasan peserta.'}
             </p>
           </div>
         ) : (
@@ -292,7 +292,7 @@ const CourseReviewsCard = ({
                         </div>
                         <div>
                           <h4 className="text-sm font-bold text-[#1E293B] leading-tight">
-                            {rev.peserta?.nama_lengkap || 'Peserta Anonim'}
+                            {rev.peserta?.nama_lengkap || 'Peserta'}
                           </h4>
                           <p className="text-xs text-[#475569] mt-0.5">
                             NIP: <span className="font-mono text-[#1E293B]">{rev.peserta?.nip || '-'}</span> •{' '}
@@ -325,7 +325,7 @@ const CourseReviewsCard = ({
                     <div className="bg-white/75 border border-white/90 rounded-[10px] p-3 sm:p-3.5 text-xs text-[#1E293B] leading-relaxed relative">
                       <MessageSquare className="w-3.5 h-3.5 text-[#475569] absolute top-3.5 left-3 pointer-events-none" aria-hidden="true" />
                       <p className="pl-6 italic text-[#1E293B] font-normal">
-                        "{rev.teks_ulasan || 'Peserta memberikan penilaian rating tanpa komentar teks.'}"
+                        {rev.teks_ulasan ? `"${rev.teks_ulasan}"` : 'Peserta memberi rating tanpa catatan tertulis.'}
                       </p>
                     </div>
                   </div>

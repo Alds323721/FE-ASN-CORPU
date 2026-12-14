@@ -58,7 +58,7 @@ const PusatBantuan = ({ onNavigate, onLogout }) => {
         subjek,
         deskripsi
       });
-      alert('Keluhan / tiket bantuan berhasil dikirimkan ke tim teknis BKPSDM!');
+      alert('Tiket bantuan berhasil dikirim ke tim teknis BKPSDM.');
       setSubjek('');
       setDeskripsi('');
     } catch (error) {
@@ -133,7 +133,7 @@ const PusatBantuan = ({ onNavigate, onLogout }) => {
                 </div>
                 <div>
                   <h4 className="font-semibold text-[#1E293B] text-xs mb-1">Buat Kursus Baru</h4>
-                  <p className="text-[11px] text-[#475569] line-clamp-2">Langkah membuat draft awal pelatihan.</p>
+                  <p className="text-[11px] text-[#475569] line-clamp-2">Buat dan kelola draf awal pelatihan.</p>
                 </div>
               </button>
               <button
@@ -159,7 +159,7 @@ const PusatBantuan = ({ onNavigate, onLogout }) => {
                 </div>
                 <div>
                   <h4 className="font-semibold text-[#1E293B] text-xs mb-1">Pantau Progres Peserta</h4>
-                  <p className="text-[11px] text-[#475569] line-clamp-2">Memonitor tingkat kelulusan dan skor.</p>
+                  <p className="text-[11px] text-[#475569] line-clamp-2">Memantau tingkat kelulusan dan skor peserta.</p>
                 </div>
               </button>
               <button
@@ -311,7 +311,7 @@ const PusatBantuan = ({ onNavigate, onLogout }) => {
                 </div>
                 <div>
                   <p className="font-semibold text-[#475569]">Layanan WhatsApp</p>
-                  <p className="font-semibold text-[#1E293B] mt-0.5">+62 812-3456-7890</p>
+                  <p className="font-semibold text-[#1E293B] mt-0.5">Nomor WhatsApp belum dikonfigurasi</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">

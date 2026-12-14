@@ -32,7 +32,7 @@ const SuratPernyataanCard = ({
             <h4 className="text-sm font-bold text-emerald-950 mb-1">Status Pengunggahan: Bersifat Opsional</h4>
             <p className="text-xs text-emerald-900 leading-relaxed">
               Pengunggahan berkas Surat Pernyataan Keabsahan Konten bersifat <b>opsional</b>. Admin Komunitas{' '}
-              <b>tetap bisa mengajukan approval publikasi ke Admin BKPSDM</b> meskipun berkas ini tidak diisi atau tidak diunggah.
+              <b>tetap dapat mengajukan persetujuan publikasi ke Admin BKPSDM</b> meskipun berkas ini tidak diisi atau tidak diunggah.
             </p>
           </div>
         </div>
@@ -46,7 +46,7 @@ const SuratPernyataanCard = ({
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-bold text-[#1E293B] truncate">
-                  Surat_Pernyataan_Keabsahan_Terupload.pdf
+                  Surat Pernyataan Keabsahan Konten (PDF)
                 </p>
                 <p className="text-xs text-emerald-800 font-semibold mt-0.5">Berkas telah tersimpan di server</p>
               </div>
@@ -92,7 +92,7 @@ const SuratPernyataanCard = ({
                 onChange={(e) => setSuratFile(e.target.files[0] || null)}
                 className="text-xs text-[#475569] file:mr-4 file:py-2 file:px-4 file:rounded-[10px] file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#1D4ED8] hover:file:bg-blue-100"
               />
-              <p className="text-xs text-[#475569] mt-2">Maksimal ukuran file 5MB (Format .pdf) • Opsional</p>
+              <p className="text-xs text-[#475569] mt-2">Maksimal ukuran berkas 5 MB (format .pdf) • Opsional</p>
               {suratFile && (
                 <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 bg-blue-50/90 border border-blue-200 rounded-[10px] text-xs text-[#1E40AF] font-medium">
                   <span>Berkas dipilih: <b>{suratFile.name}</b> (Akan diunggah saat klik <b>Simpan Perubahan</b>)</span>

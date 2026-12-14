@@ -45,7 +45,7 @@ export default function SsoCallback({ mode = 'callback', onLoginSuccess, onBackT
       setErrorMessage(
         oauthErrorDescription
           ? `Autentikasi SSO dibatalkan atau gagal: ${oauthErrorDescription}`
-          : 'Autentikasi SSO dibatalkan atau ditolak oleh server SANG BULELENG.'
+          : 'Autentikasi SSO dibatalkan atau ditolak oleh layanan SANG BULELENG.'
       );
       return;
     }
@@ -66,7 +66,7 @@ export default function SsoCallback({ mode = 'callback', onLoginSuccess, onBackT
           if (cancelled) return;
           if (!data?.access_token || !data?.user) {
             setStatus('error');
-            setErrorMessage('Respons autentikasi SSO dari server tidak lengkap.');
+            setErrorMessage('Data masuk SSO yang diterima tidak lengkap. Silakan coba kembali.');
             return;
           }
 
@@ -81,7 +81,7 @@ export default function SsoCallback({ mode = 'callback', onLoginSuccess, onBackT
           if (cancelled) return;
           const msg =
             err?.response?.data?.message ||
-            'Gagal memverifikasi login SSO SANG BULELENG. Silakan coba kembali.';
+            'Gagal memverifikasi sesi masuk SSO SANG BULELENG. Silakan coba kembali.';
           setStatus('error');
           setErrorMessage(msg);
         });
@@ -109,7 +109,7 @@ export default function SsoCallback({ mode = 'callback', onLoginSuccess, onBackT
       if (lastLaunchTs > 0 && Date.now() - lastLaunchTs < SSO_LOOP_GUARD_MS) {
         setStatus('error');
         setErrorMessage(
-          'Parameter otorisasi SSO (code/state) tidak ditemukan. Silakan ulangi login dari beranda.'
+          'Sesi masuk SSO tidak valid atau sudah kedaluwarsa. Silakan ulangi masuk dari beranda.'
         );
         return;
       }
@@ -128,7 +128,7 @@ export default function SsoCallback({ mode = 'callback', onLoginSuccess, onBackT
           sessionStorage.removeItem(SSO_AUTO_LAUNCH_KEY);
           ssoLoginUrlRequests.delete(launchKey);
           setStatus('error');
-          setErrorMessage('URL login SSO dari server tidak tersedia. Silakan ulangi login dari beranda.');
+          setErrorMessage('Tautan masuk SSO sedang tidak tersedia. Silakan ulangi masuk dari beranda.');
           return;
         }
         window.location.replace(data.url);
@@ -139,7 +139,7 @@ export default function SsoCallback({ mode = 'callback', onLoginSuccess, onBackT
         ssoLoginUrlRequests.delete(launchKey);
         const msg =
           err?.response?.data?.message ||
-          'Layanan SSO belum dapat diakses saat ini. Silakan ulangi login dari beranda.';
+          'Layanan SSO belum dapat diakses saat ini. Silakan ulangi masuk dari beranda.';
         setStatus('error');
         setErrorMessage(msg);
       });
@@ -160,7 +160,7 @@ export default function SsoCallback({ mode = 'callback', onLoginSuccess, onBackT
       const res = await api.get('/sso/login-url');
       const targetUrl = res?.data?.url;
       if (!targetUrl) {
-        throw new Error('URL login SSO tidak tersedia.');
+        throw new Error('Tautan masuk SSO tidak tersedia.');
       }
       window.location.replace(targetUrl);
     } catch (err) {
@@ -200,7 +200,7 @@ export default function SsoCallback({ mode = 'callback', onLoginSuccess, onBackT
             <p className="text-sm text-slate-600 leading-relaxed">
               {status === 'redirecting'
                 ? 'Menghubungkan ke portal autentikasi SANG BULELENG. Mohon tunggu sebentar.'
-                : 'Sedang menghubungkan akun SSO SANG BULELENG Anda ke platform ASN CORPU. Mohon tunggu sebentar.'}
+                : 'Sedang menghubungkan akun SSO SANG BULELENG Anda ke Buleleng ASN Corpu. Mohon tunggu sebentar.'}
             </p>
           </div>
         ) : (
@@ -208,7 +208,7 @@ export default function SsoCallback({ mode = 'callback', onLoginSuccess, onBackT
             <div className="w-12 h-12 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-center justify-center">
               <AlertCircle className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h1 className="text-lg font-bold text-[#1D315F]">Login SSO Tidak Berhasil</h1>
+            <h1 className="text-lg font-bold text-[#1D315F]">Masuk SSO Tidak Berhasil</h1>
             <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 w-full leading-relaxed">
               {errorMessage}
             </p>

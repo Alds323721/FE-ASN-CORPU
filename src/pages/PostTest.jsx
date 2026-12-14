@@ -83,7 +83,7 @@ const PostTestHeader = ({ onBack, testData, currentQuestion }) => (
   <div className="bg-[#1D315F] py-6 md:py-8 px-6 md:px-12 relative overflow-hidden" style={{ backgroundImage: `url(${hiasanImg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
     <div className="absolute inset-0 bg-[#1D315F] opacity-55"></div>
     <div className="max-w-7xl mx-auto relative z-10">
-      <h1 className="text-white text-2xl md:text-3xl font-semibold mb-4">Post Test Akhir</h1>
+      <h1 className="text-white text-2xl md:text-3xl font-semibold mb-4">Post-Test</h1>
 
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-white text-xs sm:text-sm">
@@ -99,7 +99,7 @@ const PostTestHeader = ({ onBack, testData, currentQuestion }) => (
         </div>
 
         <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold">
-          <span className="text-white">Post Test</span>
+          <span className="text-white">Post-Test</span>
           <span>•</span>
           <div className="flex items-center gap-1">
             <div className="w-16 sm:w-20 h-1.5 bg-[#3FCDC1] rounded-full"></div>
@@ -284,7 +284,7 @@ const QuestionCard = ({
           className="flex items-center gap-2 text-gray-500 hover:text-[#F59E0B] transition-colors text-sm font-semibold cursor-pointer"
         >
           <Flag className="w-4 h-4" aria-hidden="true" />
-          <span className="hidden sm:inline">Tandai Ragu</span>
+          <span className="hidden sm:inline">Ragu-ragu</span>
         </button>
       </div>
 
@@ -293,7 +293,7 @@ const QuestionCard = ({
           <div className="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 text-xs sm:text-sm text-teal-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span className="font-bold text-[#006A63]">
-                Petunjuk #{questionData.nomor_urut || questionNumber} ({questionData.arah === 'menurun' ? 'Menurun' : 'Mendatar'}):
+                Petunjuk {questionData.nomor_urut || questionNumber} ({questionData.arah === 'menurun' ? 'Menurun' : 'Mendatar'}):
               </span>{' '}
               <span className="font-semibold">{questionData.teks_soal}</span>
             </div>
@@ -425,7 +425,7 @@ const QuestionCard = ({
             type="button"
             onClick={onNext}
             disabled={isDisabled.next}
-            title={isDisabled.next ? 'Lengkapi seluruh soal untuk mengumpulkan' : undefined}
+            title={isDisabled.next ? 'Ini adalah soal terakhir' : undefined}
             className={`px-6 py-2.5 bg-[#006A63] text-white font-semibold rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer ${isDisabled.next ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#00534D]'
               }`}
           >
@@ -529,14 +529,14 @@ export default function PostTest({ onNavigate, onBack }) {
           setTestData(res.data.data);
         }
       } catch (error) {
-        const errorMsg = error.response?.data?.message || 'Gagal mengambil soal post test.';
+        const errorMsg = error.response?.data?.message || 'Gagal mengambil soal Post-Test.';
         const isAlreadyPassed = errorMsg.toLowerCase().includes('sudah lulus');
 
         await Swal.fire({
           icon: isAlreadyPassed ? 'info' : 'error',
-          title: isAlreadyPassed ? 'Pelatihan Telah Diselesaikan' : 'Gagal Memuat Soal',
+          title: isAlreadyPassed ? 'Pelatihan Sudah Selesai' : 'Gagal Memuat Soal',
           text: isAlreadyPassed 
-            ? 'Anda telah berhasil menyelesaikan program pelatihan ini dan lulus Post Test.' 
+            ? 'Anda telah menyelesaikan program pelatihan ini dan lulus Post-Test.' 
             : errorMsg,
           confirmButtonColor: '#006A63',
           confirmButtonText: isAlreadyPassed ? 'Lihat Hasil & Sertifikat' : 'Kembali',
@@ -560,7 +560,7 @@ export default function PostTest({ onNavigate, onBack }) {
     } else {
       Swal.fire({
         icon: 'warning',
-        title: 'ID Tidak Ditemukan',
+        title: 'Sesi Pelatihan Tidak Ditemukan',
         text: 'Data sesi pelatihan tidak ditemukan.',
         confirmButtonColor: '#006A63'
       }).then(() => {
@@ -637,18 +637,18 @@ export default function PostTest({ onNavigate, onBack }) {
 
     if (!isTimeUp) {
       const confirmResult = await Swal.fire({
-        title: 'Kumpulkan Post Test?',
+        title: 'Kumpulkan Post-Test?',
         html: unansweredCount > 0 ? `
           <div class="text-left text-sm text-gray-600 space-y-2 pt-1">
             <p>Masih ada <b class="text-red-500">${unansweredCount} dari ${totalSoal} butir soal</b> yang belum Anda jawab.</p>
             <p class="text-xs text-amber-800 bg-amber-50 p-2.5 rounded border border-amber-200">
-              Catatan: Post Test merupakan evaluasi akhir penentu kelulusan Anda. Soal yang tidak terjawab akan bernilai 0.
+              Catatan: Post-Test merupakan evaluasi akhir penentu kelulusan Anda. Soal yang tidak terjawab akan bernilai 0.
             </p>
           </div>
         ` : `
           <div class="text-left text-sm text-gray-600 space-y-2 pt-1">
             <p>Anda telah menjawab seluruh <b>${totalSoal} butir soal</b>.</p>
-            <p>Apakah Anda yakin ingin menyelesaikan dan mengumpulkan Post Test ini?</p>
+            <p>Apakah Anda yakin ingin menyelesaikan dan mengumpulkan Post-Test ini?</p>
           </div>
         `,
         icon: unansweredCount > 0 ? 'warning' : 'question',
@@ -703,18 +703,18 @@ export default function PostTest({ onNavigate, onBack }) {
         localStorage.setItem('userOpenCourseFeedback', 'true');
         await Swal.fire({
           icon: 'success',
-          title: 'Anda Lulus Post Test',
+          title: 'Anda Lulus Post-Test',
           html: `
             <div class="text-left text-sm text-gray-600 space-y-2.5 pt-1">
-              <p>Jawaban Post Test Anda berhasil dikumpulkan dengan nilai akhir <b class="text-[#006A63]">${Math.round(resultPayload.nilai || 0)}/100</b> (<b>Lulus</b>).</p>
+              <p>Jawaban Post-Test Anda berhasil dikumpulkan dengan nilai akhir <b class="text-[#006A63]">${Math.round(resultPayload.nilai || 0)}/100</b> (<b>Lulus</b>).</p>
               <div class="p-3 bg-teal-50 border border-teal-200 rounded-lg text-xs text-teal-900 leading-relaxed">
-                <b>Langkah Wajib Selanjutnya:</b><br/>
-                Silakan isi <b>Feedback & Evaluasi Kursus</b> terlebih dahulu pada halaman kursus untuk membuka <b>Halaman Kelulusan & Sertifikat Resmi</b>.
+                <b>Langkah selanjutnya:</b><br/>
+                Isi kuesioner evaluasi pelatihan pada halaman pelatihan untuk membuka halaman kelulusan dan sertifikat.
               </div>
             </div>
           `,
           confirmButtonColor: '#006A63',
-          confirmButtonText: 'Isi Feedback Kursus Sekarang',
+          confirmButtonText: 'Isi Evaluasi Pelatihan',
           allowOutsideClick: false
         });
 
@@ -725,8 +725,8 @@ export default function PostTest({ onNavigate, onBack }) {
       // Alert Post Test Berhasil di Submit
       await Swal.fire({
         icon: 'success',
-        title: 'Post Test Berhasil Dikumpulkan!',
-        text: 'Jawaban Post Test Anda telah berhasil tersimpan dan diproses oleh sistem.',
+        title: 'Post-Test Berhasil Dikumpulkan',
+        text: 'Jawaban Post-Test Anda sudah tersimpan.',
         confirmButtonColor: '#006A63',
         confirmButtonText: 'Lihat Hasil Evaluasi',
         timer: 3000,
@@ -739,8 +739,8 @@ export default function PostTest({ onNavigate, onBack }) {
       console.error('Error submitting post test:', error);
       Swal.fire({
         icon: 'error',
-        title: 'Gagal Mengumpulkan Post Test',
-        text: error.response?.data?.message || 'Terjadi kesalahan saat mengumpulkan Post Test. Silakan coba kembali.',
+        title: 'Gagal Mengumpulkan Post-Test',
+        text: error.response?.data?.message || 'Terjadi kesalahan saat mengumpulkan Post-Test. Silakan coba kembali.',
         confirmButtonColor: '#006A63'
       });
     } finally {
@@ -832,7 +832,7 @@ export default function PostTest({ onNavigate, onBack }) {
                   className="w-full px-8 py-3 bg-red-500 text-white font-semibold rounded-md hover:bg-red-600 transition-colors shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
-                  <span>{submitting ? 'Mengumpulkan...' : 'Submit Post Test'}</span>
+                  <span>{submitting ? 'Mengumpulkan...' : 'Kumpulkan Post-Test'}</span>
                 </button>
               </div>
             </div>
@@ -847,7 +847,7 @@ export default function PostTest({ onNavigate, onBack }) {
               className="w-full px-8 py-3 bg-red-500 text-white font-semibold rounded-md hover:bg-red-600 transition-colors shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
-              <span>{submitting ? 'Mengumpulkan...' : 'Submit Post Test'}</span>
+              <span>{submitting ? 'Mengumpulkan...' : 'Kumpulkan Post-Test'}</span>
             </button>
           </div>
         </div>

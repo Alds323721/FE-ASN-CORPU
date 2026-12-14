@@ -363,7 +363,7 @@ const DynamicChart = ({ data, isEntered = false }) => {
   if (!data || data.length === 0) {
     return (
       <div className="h-56 sm:h-64 flex items-center justify-center text-slate-400 text-xs italic font-normal">
-        Belum ada data tren sertifikat.
+        Belum ada sertifikat yang diterbitkan dalam 6 bulan terakhir.
       </div>
     );
   }
@@ -674,7 +674,7 @@ const AdminDashboard = ({ onNavigate, onLogout }) => {
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
               <div className="min-w-0 flex-1">
                 <p className="text-xs sm:text-sm text-slate-200 font-normal leading-relaxed">
-                  Pusat kendali ekosistem pelatihan, verifikasi sertifikasi, dan analitik pembelajaran ASN Corporate University.
+                  Ringkasan peserta, komunitas belajar, tren penerbitan sertifikat, dan antrean validasi kursus ASN Corporate University.
                 </p>
               </div>
 
@@ -713,8 +713,7 @@ const AdminDashboard = ({ onNavigate, onLogout }) => {
               <StatCard
                 title="Total Peserta"
                 value={stats?.total_peserta || 0}
-                trend="up"
-                trendValue="↑ Aktif bulan ini"
+                subtitle="Peserta terdaftar"
                 icon={Users}
                 accentColor="teal"
                 delay={35}
@@ -732,8 +731,7 @@ const AdminDashboard = ({ onNavigate, onLogout }) => {
               <StatCard
                 title="Total Komunitas"
                 value={stats?.total_komunitas || 0}
-                trend="up"
-                trendValue="↑ Diperbarui"
+                subtitle="Komunitas belajar terdaftar"
                 icon={MessageSquare}
                 accentColor="amber"
                 delay={105}
@@ -850,7 +848,7 @@ const AdminDashboard = ({ onNavigate, onLogout }) => {
                       </div>
                     );
                   }) : (
-                    <p className="text-xs text-slate-400 py-6 text-center italic font-normal">Tidak ada data komunitas.</p>
+                    <p className="text-xs text-slate-400 py-6 text-center italic font-normal">Belum ada komunitas belajar yang terdaftar.</p>
                   )}
                 </div>
               </div>

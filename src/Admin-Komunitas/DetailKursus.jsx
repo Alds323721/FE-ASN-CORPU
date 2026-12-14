@@ -457,17 +457,17 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       if (errThumbnail || (errMsg && errMsg.toLowerCase().includes('2mb'))) {
         Swal.fire({
           icon: 'warning',
-          title: 'Ukuran Foto Melebihi 2MB!',
+          title: 'Ukuran Foto Melebihi 2 MB',
           html: `
             <div class="text-left text-xs sm:text-sm text-gray-600 space-y-2 pt-1">
               <p class="bg-red-50 text-red-800 p-2.5 rounded-lg border border-red-200">
                 ${errMsg}
               </p>
-              <p>Harap <b>mengompres foto thumbnail kursus</b> Anda terlebih dahulu agar berukuran di bawah 2MB sebelum menyimpannya.</p>
+              <p>Kompres gambar sampul kursus agar berukuran di bawah 2 MB sebelum menyimpan.</p>
             </div>
           `,
           confirmButtonColor: '#1D4ED8',
-          confirmButtonText: 'Saya Mengerti, Kompres Dulu'
+          confirmButtonText: 'Mengerti'
         });
       } else {
         Swal.fire({
@@ -485,7 +485,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
     if (!course) return;
     const result = await Swal.fire({
       title: 'Hapus Pelatihan?',
-      text: `Apakah Anda yakin ingin menghapus pelatihan "${course.judul_pembelajaran}"? Seluruh modul, materi, kuis, dan data terkait akan dihapus secara total dan permanen.`,
+      text: `Apakah Anda yakin ingin menghapus pelatihan "${course.judul_pembelajaran}"? Seluruh modul, materi, kuis, dan data terkait akan dihapus secara permanen.`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#DC2626',
@@ -502,7 +502,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       await Swal.fire({
         icon: 'success',
         title: 'Berhasil Dihapus',
-        text: 'Pelatihan telah dihapus secara total.',
+        text: 'Pelatihan telah dihapus secara permanen.',
         timer: 1500,
         showConfirmButton: false
       });
@@ -617,17 +617,17 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       if (errThumbnail || (errMsg && errMsg.toLowerCase().includes('2mb'))) {
         Swal.fire({
           icon: 'warning',
-          title: 'Ukuran Foto Melebihi 2MB!',
+          title: 'Ukuran Foto Melebihi 2 MB',
           html: `
             <div class="text-left text-xs sm:text-sm text-gray-600 space-y-2 pt-1">
               <p class="bg-red-50 text-red-800 p-2.5 rounded-lg border border-red-200">
                 ${errMsg}
               </p>
-              <p>Harap <b>mengompres foto thumbnail modul</b> Anda terlebih dahulu agar berukuran di bawah 2MB sebelum menyimpannya.</p>
+              <p>Kompres gambar sampul modul agar berukuran di bawah 2 MB sebelum menyimpan.</p>
             </div>
           `,
           confirmButtonColor: '#1D4ED8',
-          confirmButtonText: 'Saya Mengerti, Kompres Dulu'
+          confirmButtonText: 'Mengerti'
         });
       } else {
         Swal.fire({
@@ -950,7 +950,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
           <div class="text-left text-sm text-gray-600 space-y-2">
             <p>Perubahan pada materi pembelajaran ini akan mengubah status kursus menjadi <b>Menunggu Approval Admin BKPSDM</b>.</p>
             <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-800 text-xs font-semibold">
-              Pada katalog peserta, kursus otomatis terkunci dan berubah menjadi abu-abu sampai diverifikasi serta disetujui kembali oleh Admin BKPSDM.
+              Di katalog peserta, kursus akan terkunci sementara hingga diverifikasi dan disetujui kembali oleh Admin BKPSDM.
             </div>
             <p class="text-xs text-gray-500">Apakah Anda yakin ingin menyimpan perubahan materi ini?</p>
           </div>
@@ -1051,8 +1051,8 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         if (!editMaterialForm.tautan_atau_berkas_embed.trim()) {
           Swal.fire({
             icon: 'warning',
-            title: 'Tautan H5P Diperlukan',
-            text: 'Silakan masukkan tautan atau embed H5P.',
+            title: 'Tautan Materi Diperlukan',
+            text: 'Silakan lengkapi tautan materi.',
             confirmButtonColor: '#1D4ED8'
           });
           return;
@@ -1080,7 +1080,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
         html: `
           <div class="text-sm text-gray-600 space-y-2">
             <p>Materi berhasil disimpan.</p>
-            ${course?.status === 'dipublikasikan' ? '<p class="text-xs text-amber-700 font-medium">Status kursus kini <b>Menunggu Approval Admin BKPSDM</b> dan otomatis terkunci (abu-abu) di katalog peserta sampai disetujui kembali.</p>' : ''}
+            ${course?.status === 'dipublikasikan' ? '<p class="text-xs text-amber-700 font-medium">Status kursus kini <b>Menunggu Persetujuan Admin BKPSDM</b> dan terkunci sementara di katalog peserta hingga disetujui kembali.</p>' : ''}
           </div>
         `,
         confirmButtonColor: '#1D4ED8',
@@ -1285,7 +1285,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       Swal.fire({
         icon: 'warning',
         title: 'Butir Soal Belum Lengkap',
-        text: 'Teks pertanyaan dan minimal pilihan opsi A & B wajib diisi!',
+        text: 'Teks pertanyaan serta minimal opsi A dan B wajib diisi.',
         confirmButtonColor: '#1D4ED8'
       });
       return;
@@ -1337,7 +1337,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       Swal.fire({
         icon: 'warning',
         title: 'Butir Soal Belum Lengkap',
-        text: 'Teks pertanyaan dan minimal pilihan opsi A & B beserta bobot nilainya wajib diisi!',
+        text: 'Teks pertanyaan serta minimal opsi A dan B beserta bobot nilainya wajib diisi.',
         confirmButtonColor: '#1D4ED8'
       });
       return;
@@ -1432,7 +1432,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       Swal.fire({
         icon: 'warning',
         title: 'Belum Ada Titik Kosong',
-        text: 'Apit minimal 1 kata kunci dengan tanda kurung siku, contoh: Anak ayam lahir dari [telur] dan ikan bernafas dengan [insang]',
+        text: 'Apit minimal 1 kata kunci dengan tanda kurung siku, contoh: Peserta wajib menyelesaikan [modul] sebelum mengikuti [ujian].',
         confirmButtonColor: '#1D4ED8'
       });
       return;
@@ -1500,7 +1500,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       Swal.fire({
         icon: 'warning',
         title: 'Petunjuk Wajib Diisi',
-        text: 'Tuliskan petunjuk (clue) untuk kata ini!',
+        text: 'Tuliskan petunjuk untuk kata ini.',
         confirmButtonColor: '#1D4ED8'
       });
       return;
@@ -1735,7 +1735,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       await Swal.fire({
         icon: 'success',
         title: 'Surat Berhasil Diunggah!',
-        text: 'Surat pernyataan komitmen telah berhasil disimpan.',
+        text: 'Surat pernyataan keabsahan berhasil disimpan.',
         confirmButtonColor: '#1D4ED8',
         timer: 2000,
         showConfirmButton: true
@@ -1829,7 +1829,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       title: 'Ajukan Approval Publikasi?',
       html: `
         <div class="text-left text-sm text-gray-600 space-y-3 pt-2">
-          <p>Kursus <b>"${course.judul_pembelajaran}"</b> akan diajukan ke tim <b>BKPSDM</b> untuk proses review dan persetujuan publikasi.</p>
+          <p>Kursus <b>"${course.judul_pembelajaran}"</b> akan diajukan ke tim <b>BKPSDM</b> untuk proses peninjauan dan persetujuan publikasi.</p>
           <div class="bg-teal-50 border border-teal-200 rounded-lg p-3 text-xs text-teal-800 space-y-1">
             <div class="font-semibold">Kelengkapan Kursus Saat Ini:</div>
             <div>Jumlah Modul: <b>${modules.length}</b> modul</div>
@@ -1990,7 +1990,12 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
                         ? 'bg-[#FEE2E2] text-[#B91C1C]'
                         : 'bg-[#F4F6FA] text-[#475569]'
                   }`}>
-                  {course.status.replace('_', ' ')}
+                  {({
+                    dipublikasikan: 'Dipublikasikan',
+                    menunggu_approval: 'Menunggu Persetujuan',
+                    draft: 'Draf',
+                    ditolak: 'Ditolak',
+                  }[course.status] || course.status.replace('_', ' '))}
                 </span>
               )}
               <span className="px-3 py-1 text-xs font-semibold rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8]">

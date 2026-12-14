@@ -46,7 +46,7 @@ const SyllabusItem = ({ index, title, subtitle, duration, status, onClick, isAct
           ))}
         </div>
         <p className="text-xs text-gray-500 mb-1 font-semibold line-clamp-1">{subtitle}</p>
-        {duration && <p className="text-xs text-gray-400 font-semibold">{duration} Menit</p>}
+        {duration && <p className="text-xs text-gray-400 font-semibold">{duration} menit</p>}
       </div>
     </div>
   );
@@ -121,7 +121,7 @@ export default function CourseOutlineSidebar({
                   itemRef={isActiveItem ? activeItemRef : null}
                   index={i + 1}
                   title={mat.judul}
-                  subtitle={`Tipe: ${mat.tipe === 'h5p' ? 'H5P Interaktif' : mat.tipe === 'scorm' ? 'SCORM Interaktif' : mat.tipe === 'tautan_web' ? 'Materi Web (Webview)' : isMateriVideo(mat) ? 'Video' : 'Materi Bacaan'}`}
+                  subtitle={`Tipe: ${mat.tipe === 'h5p' ? 'H5P Interaktif' : mat.tipe === 'scorm' ? 'SCORM Interaktif' : mat.tipe === 'tautan_web' ? 'Materi Web' : isMateriVideo(mat) ? 'Video' : 'Materi Bacaan'}`}
                   duration={mat.durasi}
                   status={status}
                   badge={badge}
@@ -151,7 +151,7 @@ export default function CourseOutlineSidebar({
                 key={`kuis-${modul.kuis.kuis_id}`}
                 index="Kuis"
                 title={modul.kuis.judul}
-                subtitle={modul.kuis.is_completed ? 'Kuis Evaluasi Modul (Telah Selesai)' : 'Kuis Evaluasi Modul'}
+                subtitle="Kuis Evaluasi Modul"
                 duration={modul.kuis.durasi}
                 status={modul.kuis.is_completed ? 'completed' : (modul.kuis.is_locked ? 'locked' : 'pending')}
                 badge={modul.kuis.is_completed ? 'Selesai / Lulus' : null}
@@ -167,7 +167,7 @@ export default function CourseOutlineSidebar({
                     Swal.fire({
                       icon: 'success',
                       title: 'Kuis Sudah Diselesaikan',
-                      text: 'Anda telah menyelesaikan dan lulus Kuis Evaluasi Modul ini. Kuis yang telah selesai tidak dapat dijawab kembali.',
+                      text: 'Anda telah menyelesaikan dan lulus Kuis Evaluasi Modul ini. Kuis yang telah selesai tidak dapat dikerjakan ulang.',
                       confirmButtonColor: '#006A63'
                     });
                     return;
@@ -176,7 +176,7 @@ export default function CourseOutlineSidebar({
                     Swal.fire({
                       icon: 'info',
                       title: 'Kuis Masih Terkunci',
-                      text: courseData?.lock_reason || 'Selesaikan seluruh materi pada modul ini terlebih dahulu sebelum mengerjakan kuis.',
+                      text: courseData?.lock_reason || 'Selesaikan seluruh materi pada modul ini sebelum mengerjakan kuis.',
                       confirmButtonColor: '#006A63'
                     });
                     return;
@@ -191,9 +191,9 @@ export default function CourseOutlineSidebar({
             {modul.kuis_berbobot && (
               <SyllabusItem
                 key={`kuis-berbobot-${modul.kuis_berbobot.kuis_id}`}
-                index="Asesmen"
+                index="Kuis"
                 title={modul.kuis_berbobot.judul}
-                subtitle={modul.kuis_berbobot.is_completed ? 'Kuis Nilai Berbobot (Telah Selesai)' : 'Kuis Nilai Berbobot'}
+                subtitle="Kuis Berbobot"
                 duration={modul.kuis_berbobot.durasi}
                 status={modul.kuis_berbobot.is_completed ? 'completed' : (modul.kuis_berbobot.is_locked ? 'locked' : 'pending')}
                 badge={modul.kuis_berbobot.is_completed ? 'Selesai' : null}
@@ -208,8 +208,8 @@ export default function CourseOutlineSidebar({
                   if (modul.kuis_berbobot.is_completed || isCourseDone) {
                     Swal.fire({
                       icon: 'success',
-                      title: 'Asesmen Sudah Diselesaikan',
-                      text: 'Anda telah menyelesaikan Kuis Nilai Berbobot ini. Asesmen yang telah selesai tidak dapat dijawab kembali.',
+                      title: 'Kuis Berbobot Sudah Diselesaikan',
+                      text: 'Anda telah menyelesaikan Kuis Berbobot ini. Kuis yang telah selesai tidak dapat dikerjakan ulang.',
                       confirmButtonColor: '#006A63'
                     });
                     return;
@@ -217,8 +217,8 @@ export default function CourseOutlineSidebar({
                   if (modul.kuis_berbobot.is_locked) {
                     Swal.fire({
                       icon: 'info',
-                      title: 'Kuis Masih Terkunci',
-                      text: courseData?.lock_reason || 'Selesaikan seluruh materi pada modul ini terlebih dahulu sebelum mengerjakan asesmen.',
+                      title: 'Kuis Berbobot Masih Terkunci',
+                      text: courseData?.lock_reason || 'Selesaikan seluruh materi pada modul ini sebelum mengerjakan kuis berbobot.',
                       confirmButtonColor: '#006A63'
                     });
                     return;
@@ -237,9 +237,9 @@ export default function CourseOutlineSidebar({
         <div className="pt-3 border-t border-gray-200">
           <p className="text-xs md:text-sm text-[#006A63] font-bold mb-2">Evaluasi Akhir Pelatihan</p>
           <SyllabusItem
-            index="Final"
-            title={courseData.post_test.judul || 'Post Test Akhir'}
-            subtitle={courseData.post_test.is_completed ? 'Post Test Telah Diselesaikan (Lulus)' : 'Tes Evaluasi Akhir Kelulusan'}
+            index="Akhir"
+            title={courseData.post_test.judul || 'Post-Test'}
+            subtitle="Evaluasi Akhir Kelulusan"
             duration={courseData.post_test.durasi}
             status={courseData.post_test.is_completed ? 'completed' : (courseData.post_test.is_locked ? 'locked' : 'pending')}
             badge={courseData.post_test.is_completed ? 'Selesai / Lulus' : null}
@@ -256,16 +256,16 @@ export default function CourseOutlineSidebar({
                   if (onSelectFeedbackSection) onSelectFeedbackSection();
                   Swal.fire({
                     icon: 'info',
-                    title: 'Post Test Sudah Selesai (Lulus)',
-                    text: 'Anda telah menyelesaikan dan lulus Post Test! Silakan lengkapi Feedback Kursus pada bagian di bawah terlebih dahulu untuk membuka Halaman Kelulusan & Sertifikat.',
+                    title: 'Post-Test Sudah Selesai (Lulus)',
+                    text: 'Anda telah lulus Post-Test. Silakan lengkapi Kuesioner Evaluasi Pelatihan pada bagian di bawah untuk membuka Halaman Kelulusan dan Sertifikat.',
                     confirmButtonColor: '#006A63'
                   });
                   return;
                 }
                 Swal.fire({
                   icon: 'success',
-                  title: 'Post Test Sudah Selesai (Lulus)',
-                  text: 'Post Test pada pelatihan ini telah selesai dikerjakan dan tidak dapat dijawab kembali. Anda dapat langsung melihat nilai akhir dan sertifikat di Halaman Kelulusan.',
+                  title: 'Post-Test Sudah Selesai (Lulus)',
+                  text: 'Post-Test pada pelatihan ini telah selesai dikerjakan dan tidak dapat dikerjakan ulang. Anda dapat langsung melihat nilai akhir dan sertifikat di Halaman Kelulusan.',
                   showCancelButton: true,
                   confirmButtonColor: '#006A63',
                   cancelButtonColor: '#6B7280',
@@ -285,8 +285,8 @@ export default function CourseOutlineSidebar({
               if (courseData.post_test.is_locked) {
                 Swal.fire({
                   icon: 'info',
-                  title: 'Post Test Masih Terkunci',
-                  text: courseData?.lock_reason || 'Selesaikan seluruh modul dan kuis evaluasi terlebih dahulu sebelum membuka Post Test.',
+                  title: 'Post-Test Masih Terkunci',
+                  text: courseData?.lock_reason || 'Selesaikan seluruh modul dan kuis evaluasi sebelum membuka Post-Test.',
                   confirmButtonColor: '#006A63'
                 });
                 return;
@@ -301,20 +301,20 @@ export default function CourseOutlineSidebar({
       {courseData?.is_enrolled && (
         <div className="pt-3 mt-3 border-t border-gray-200 space-y-1">
           <div className="flex items-center justify-between mb-2">
-            <p className="text-xs md:text-sm text-[#006A63] font-bold">Feedback & Kelulusan Kursus</p>
+            <p className="text-xs md:text-sm text-[#006A63] font-bold">Evaluasi & Kelulusan Pelatihan</p>
             <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-teal-50 text-[#006A63] border border-teal-200">
-              Kategori: Kursus
+              Evaluasi Pelatihan
             </span>
           </div>
 
           <SyllabusItem
-            index="Feedback"
-            title="Kuesioner Feedback Kursus"
+            index="Evaluasi"
+            title="Kuesioner Evaluasi Pelatihan"
             subtitle={
               !courseData?.post_test?.is_completed && courseData?.status_pendaftaran !== 'lulus' && courseData?.status_pendaftaran !== 'selesai'
-                ? 'Terkunci: Selesaikan seluruh kurikulum & Post Test dahulu'
+                ? 'Terkunci: Selesaikan seluruh kurikulum dan Post-Test'
                 : courseData?.kuesioner_selesai
-                  ? 'Evaluasi kursus telah selesai diisi'
+                  ? 'Evaluasi pelatihan telah selesai diisi'
                   : 'Wajib diisi sebelum ke Halaman Kelulusan'
             }
             status={
@@ -329,7 +329,7 @@ export default function CourseOutlineSidebar({
                 ? null
                 : courseData?.kuesioner_selesai
                   ? 'Feedback Selesai'
-                  : 'Wajib Feedback'
+                  : 'Wajib Evaluasi'
             }
             isActive={false}
             onClick={() => {
@@ -342,8 +342,8 @@ export default function CourseOutlineSidebar({
                 if (onSelectFeedbackSection) onSelectFeedbackSection();
                 Swal.fire({
                   icon: 'info',
-                  title: 'Feedback Kursus Belum Terbuka',
-                  text: 'Selesaikan seluruh modul dan lulus Post Test Akhir terlebih dahulu untuk mengisi Kuesioner Feedback Kursus.',
+                  title: 'Evaluasi Pelatihan Belum Terbuka',
+                  text: 'Selesaikan seluruh modul dan lulus Post-Test terlebih dahulu untuk mengisi Kuesioner Evaluasi Pelatihan.',
                   confirmButtonColor: '#006A63'
                 });
                 return;
@@ -363,7 +363,7 @@ export default function CourseOutlineSidebar({
                     : courseData?.sertifikat?.cooldown
                     ? `${courseData?.sertifikat?.is_kpk ? 'Masa Tunggu TTE KPK' : 'Masa Tunggu TTE'} (Tersedia ${courseData.sertifikat.tersedia_pada_formatted || ''})`
                     : 'Klik untuk melihat nilai akhir & unduh sertifikat'
-                  : 'Terkunci: Isi Feedback Kursus terlebih dahulu'
+                  : 'Terkunci: Isi Kuesioner Evaluasi Pelatihan terlebih dahulu'
               }
               status={courseData?.kuesioner_selesai ? 'completed' : 'locked'}
               badge={
@@ -381,8 +381,8 @@ export default function CourseOutlineSidebar({
                   if (onSelectFeedbackSection) onSelectFeedbackSection();
                   Swal.fire({
                     icon: 'warning',
-                    title: 'Wajib Mengisi Feedback Kursus',
-                    text: 'Silakan isi dan kirim Kuesioner Feedback Kursus pada bagian di bawah terlebih dahulu sebelum menuju ke Halaman Kelulusan.',
+                    title: 'Wajib Mengisi Evaluasi Pelatihan',
+                    text: 'Silakan isi dan kirim Kuesioner Evaluasi Pelatihan pada bagian di bawah sebelum menuju ke Halaman Kelulusan.',
                     confirmButtonColor: '#006A63'
                   });
                   return;

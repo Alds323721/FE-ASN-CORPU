@@ -34,7 +34,7 @@ const CourseCard = ({ image, category, title, instructor, jpl, modules, rating }
       </div>
 
       <button onClick={onExplore || (() => {})} className="w-full py-2.5 border border-[#006A63] text-[#006A63] bg-[#FFFFFF] rounded-md text-[13px] font-bold hover:bg-[#006A63] hover:text-white transition-colors cursor-pointer">
-        Mulai Belajar
+        Lihat Detail Pelatihan
       </button>
     </div>
   </div>
@@ -76,8 +76,8 @@ export default function PopularCoursesSection({ onExplore, onNavigate }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-10 gap-4">
           <div>
-            <h2 className="text-xl md:text-2xl font-bold text-[#1D315F] mb-2">Pelatihan Terpopuler</h2>
-            <p className="text-gray-500 text-xs sm:text-sm">Ikuti pelatihan yang paling banyak diminati oleh rekan-rekan ASN lainnya.</p>
+            <h2 className="text-xl md:text-2xl font-bold text-[#1D315F] mb-2">Pilihan Pelatihan</h2>
+            <p className="text-gray-500 text-xs sm:text-sm">Pilihan pelatihan untuk ASN Kabupaten Buleleng.</p>
           </div>
           <button type="button" onClick={onExplore || (() => onNavigate && onNavigate('catalog'))} className="text-[#3FCDC1] text-xs sm:text-sm font-bold flex items-center gap-1 hover:underline cursor-pointer">
             Lihat Semua Pelatihan <ChevronRight className="w-4 h-4" />

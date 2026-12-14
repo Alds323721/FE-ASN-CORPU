@@ -66,7 +66,7 @@ export const QuestionCard = ({
           className="flex items-center gap-2 text-gray-500 hover:text-[#F59E0B] transition-colors text-sm font-semibold cursor-pointer"
         >
           <Flag className="w-4 h-4" aria-hidden="true" />
-          <span className="hidden sm:inline">Tandai Ragu</span>
+          <span className="hidden sm:inline">Ragu-ragu</span>
         </button>
       </div>
 
@@ -76,7 +76,7 @@ export const QuestionCard = ({
           <div className="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 text-xs sm:text-sm text-teal-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <span className="font-bold text-[#006A63]">
-                Petunjuk #{questionData.nomor_urut || questionNumber} ({questionData.arah === 'menurun' ? 'Menurun' : 'Mendatar'}):
+                Petunjuk {questionData.nomor_urut || questionNumber} ({questionData.arah === 'menurun' ? 'Menurun' : 'Mendatar'}):
               </span>{' '}
               <span className="font-semibold">{questionData.teks_soal}</span>
             </div>
@@ -206,7 +206,7 @@ export const QuestionCard = ({
             type="button"
             onClick={onNext}
             disabled={isDisabled.next}
-            title={isDisabled.next ? 'Lengkapi seluruh soal untuk mengumpulkan' : undefined}
+            title={isDisabled.next ? 'Ini adalah soal terakhir' : undefined}
             className={`px-6 py-2.5 bg-[#006A63] text-white font-semibold rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer ${
               isDisabled.next ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#00534D]'
             }`}
@@ -316,7 +316,7 @@ export default function MultipleChoiceSection({
               className="w-full px-8 py-3 bg-red-500 text-white font-semibold rounded-md hover:bg-red-600 transition-colors shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
-              <span>{submitting ? 'Mengumpulkan...' : 'Submit Kuis'}</span>
+              <span>{submitting ? 'Mengumpulkan...' : 'Kumpulkan Kuis'}</span>
             </button>
           </div>
         </div>
@@ -331,7 +331,7 @@ export default function MultipleChoiceSection({
           className="w-full px-8 py-3 bg-red-500 text-white font-semibold rounded-md hover:bg-red-600 transition-colors shadow-lg flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
         >
           <Send className="w-4 h-4" aria-hidden="true" />
-          <span>{submitting ? 'Mengumpulkan...' : 'Submit Kuis'}</span>
+          <span>{submitting ? 'Mengumpulkan...' : 'Kumpulkan Kuis'}</span>
         </button>
       </div>
     </div>

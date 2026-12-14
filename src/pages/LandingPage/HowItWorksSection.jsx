@@ -14,35 +14,35 @@ export default function HowItWorksSection({ onLoginClick }) {
   const steps = [
     {
       step: '01',
-      title: 'Login dengan NIP Resmi',
-      desc: 'Masuk ke portal dengan 18 digit NIP resmi Anda. Untuk pertama kali, kata sandi dapat diatur langsung secara mandiri melalui menu Lupa Sandi.',
+      title: 'Masuk dengan NIP',
+      desc: 'Masuk ke portal dengan 18 digit NIP Anda. Bagi pengguna baru, buat kata sandi melalui menu Lupa Kata Sandi.',
       icon: Fingerprint,
       gradient: 'from-[#1D315F] to-[#2563EB]',
-      highlights: ['Autentikasi Aman & Cepat', 'Profil ASN Terverifikasi']
+      highlights: ['Verifikasi 18 Digit NIP', 'Profil ASN Terverifikasi']
     },
     {
       step: '02',
-      title: 'Pilih Pelatihan & Jalur',
-      desc: 'Eksplorasi katalog pelatihan terakreditasi dan pilih materi yang selaras dengan rumpun jabatan, kompetensi teknis, dan sasaran kinerja Anda.',
+      title: 'Pilih Pelatihan',
+      desc: 'Buka katalog pelatihan dan pilih materi sesuai rumpun jabatan serta kebutuhan tugas Anda.',
       icon: BookOpenCheck,
       gradient: 'from-[#0284C7] to-[#38BDF8]',
-      highlights: ['Katalog Standar LAN RI', 'Sesuai Kebutuhan Karier']
+      highlights: ['Sesuai Rumpun Jabatan', 'Materi Terstruktur']
     },
     {
       step: '03',
       title: 'Belajar Mandiri & Kuis',
-      desc: 'Akses modul pembelajaran interaktif, video materi, dan studi kasus kapan saja. Selesaikan kuis evaluasi pemahaman di akhir materi sesuai ritme Anda.',
+      desc: 'Pelajari modul dan video materi kapan saja, lalu kerjakan kuis evaluasi di akhir pelatihan.',
       icon: GraduationCap,
       gradient: 'from-[#D97706] to-[#F59E0B]',
-      highlights: ['Materi Interaktif & Ringkas', 'Kuis Evaluasi Pemahaman']
+      highlights: ['Modul & Video Pembelajaran', 'Kuis Evaluasi Pemahaman']
     },
     {
       step: '04',
       title: 'Dapatkan E-Sertifikat',
-      desc: 'Unduh sertifikat digital resmi ber-barcode validasi setelah menuntaskan kursus. Capaian jam pelajaran (JP) otomatis terintegrasi ke portofolio ASN.',
+      desc: 'Unduh sertifikat digital resmi dengan kode verifikasi setelah menuntaskan pelatihan. Capaian jam pelajaran (JPL) tercatat di riwayat belajar akun Anda.',
       icon: Award,
       gradient: 'from-[#059669] to-[#10B981]',
-      highlights: ['Barcode Verifikasi Resmi', 'Terintegrasi Riwayat Diklat']
+      highlights: ['Kode Verifikasi Resmi', 'Tercatat di Riwayat Pelatihan']
     }
   ];
 
@@ -70,7 +70,7 @@ export default function HowItWorksSection({ onLoginClick }) {
         {/* Section Header */}
         <ScrollReveal animation="fade-up" className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1D315F] tracking-tight leading-tight">
-            Cara Kerja & Alur Platform
+            Alur Penggunaan Platform
           </h2>
           <p className="text-gray-600 text-xs sm:text-sm md:text-base mt-3 leading-relaxed font-medium">
             Empat langkah praktis bagi Aparatur Sipil Negara di lingkungan Pemkab Buleleng untuk meningkatkan kompetensi secara mandiri hingga penerbitan sertifikat resmi.
@@ -139,10 +139,10 @@ export default function HowItWorksSection({ onLoginClick }) {
             <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 text-center lg:text-left">
               <div className="max-w-2xl">
                 <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-snug">
-                  Siap Meningkatkan Kompetensi Anda?
+                  Mulai Penuhi Target 20 JPL Tahun Ini
                 </h3>
                 <p className="text-xs sm:text-sm text-blue-100/90 mt-2 leading-relaxed font-normal">
-                  Penuhi target minimal 20 Jam Pelajaran (JP) per tahun dengan fleksibilitas pembelajaran mandiri di Buleleng ASN Corporate University.
+                  Penuhi target minimal 20 Jam Pelajaran (JPL) per tahun melalui pembelajaran mandiri di Buleleng ASN Corporate University.
                 </p>
               </div>
 

@@ -166,7 +166,7 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
       Swal.fire({
         icon: 'success',
         title: 'Berhasil Disetujui Semua!',
-        text: res.data?.message || 'Seluruh permohonan akses pending telah disetujui.',
+        text: res.data?.message || 'Seluruh permohonan akses yang menunggu telah disetujui.',
         timer: 2000,
         showConfirmButton: false
       });
@@ -204,7 +204,7 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
             <p className="text-xs text-[#475569]">
               {course.butuh_persetujuan 
                 ? 'Validasi dan berikan izin bagi peserta sebelum mereka dapat mempelajari materi kursus ini.'
-                : 'Kursus ini saat ini berstatus terbuka langsung. Anda dapat mengubahnya ke mode Request Akses pada Informasi Dasar.'}
+                : 'Kursus ini berstatus terbuka langsung. Anda dapat mengubahnya ke mode Perlu Permintaan Akses pada Informasi Dasar.'}
             </p>
           </div>
         </div>
@@ -237,7 +237,7 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
           <div className="bg-blue-50/75 border border-blue-200/90 rounded-[14px] p-4 flex items-start gap-3">
             <Lock className="w-5 h-5 text-[#1D4ED8] shrink-0 mt-0.5" aria-hidden="true" />
             <div className="text-xs text-blue-950 leading-relaxed">
-              <b>Informasi:</b> Kursus ini saat ini diatur dalam mode <b>Terbuka Langsung</b>. Semua peserta di komunitas dapat mendaftar dan langsung mengakses materi.
+              <b>Informasi:</b> Kursus ini diatur dalam mode <b>Terbuka Langsung</b>. Semua peserta di komunitas dapat mendaftar dan langsung mengakses materi.
               Jika Anda ingin peserta harus meminta persetujuan terlebih dahulu, aktifkan opsi <i>"Perlu Permintaan Akses"</i> di bagian <b>Informasi Dasar Kursus</b> di atas.
             </div>
           </div>
@@ -432,7 +432,7 @@ const CourseAccessRequestsCard = ({ course, isReadOnly, onRequestsUpdated }) => 
                           className="px-3 py-1.5 bg-white/80 border border-blue-200 text-[#1D4ED8] hover:bg-blue-50 rounded-[10px] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Ubah Jadi Disetujui</span>
+                          <span>Ubah Menjadi Disetujui</span>
                         </button>
                       )}
 

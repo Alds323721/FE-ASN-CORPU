@@ -110,7 +110,7 @@ export default function CourseFeedbackKuesioner({
       if (q.apakah_wajib && !answers[q.kuesioner_id]) {
         Swal.fire({
           icon: 'warning',
-          title: 'Feedback Kursus Belum Lengkap',
+          title: 'Evaluasi Pelatihan Belum Lengkap',
           text: `Mohon jawab butir kuesioner: "${q.pertanyaan}".`,
           confirmButtonColor: '#006A63'
         });
@@ -135,13 +135,13 @@ export default function CourseFeedbackKuesioner({
 
       await Swal.fire({
         icon: 'success',
-        title: 'Feedback Kursus Terkirim!',
+        title: 'Evaluasi Pelatihan Terkirim',
         text:
           variant === 'section'
-            ? 'Terima kasih telah mengisi Feedback Kursus. Anda sekarang akan diarahkan ke Halaman Kelulusan & Sertifikat!'
-            : res.data?.message || 'Terima kasih telah mengisi kuesioner. Akses unduh sertifikat resmi kini telah aktif!',
+            ? 'Terima kasih telah mengisi evaluasi pelatihan. Anda sekarang akan diarahkan ke Halaman Kelulusan dan Sertifikat.'
+            : res.data?.message || 'Terima kasih telah mengisi kuesioner. Akses unduh sertifikat resmi kini sudah aktif.',
         confirmButtonColor: '#006A63',
-        confirmButtonText: variant === 'section' ? 'Buka Halaman Kelulusan' : 'OK'
+        confirmButtonText: variant === 'section' ? 'Buka Halaman Kelulusan' : 'Tutup'
       });
 
       if (onSubmitted) onSubmitted();
@@ -149,7 +149,7 @@ export default function CourseFeedbackKuesioner({
       console.error('Error submitting kuesioner:', err);
       Swal.fire({
         icon: 'error',
-        title: 'Gagal Mengirim Feedback',
+        title: 'Gagal Mengirim Evaluasi',
         text: err.response?.data?.message || 'Terjadi kesalahan saat menyimpan respons Anda.',
         confirmButtonColor: '#006A63'
       });
@@ -163,7 +163,7 @@ export default function CourseFeedbackKuesioner({
   if (loading) {
     return (
       <div className={`bg-white border border-[#BBC9C7] rounded-xl p-6 ${isSection ? '' : 'mt-6'} text-center text-xs text-gray-500 font-medium`}>
-        Memuat kuesioner feedback kursus...
+        Memuat kuesioner evaluasi pelatihan...
       </div>
     );
   }
@@ -175,7 +175,7 @@ export default function CourseFeedbackKuesioner({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-[#006A63] border border-teal-200">
-              Kategori: Feedback Kursus
+              Evaluasi Pelatihan
             </span>
             <span
               className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
@@ -189,19 +189,19 @@ export default function CourseFeedbackKuesioner({
               {sudahMengisi
                 ? 'Selesai Diisi'
                 : isPostTestCompleted
-                  ? 'Wajib Diisi Sebelum Halaman Kelulusan'
-                  : 'Menunggu Penyelesaian Post Test'}
+                  ? 'Wajib Diisi Sebelum Kelulusan'
+                  : 'Menunggu Penyelesaian Post-Test'}
             </span>
           </div>
         </div>
 
         <h3 className={`font-bold text-[#1D315F] ${isSection ? 'text-lg md:text-xl mt-2' : 'text-base mt-1.5'}`}>
-          Kuesioner Feedback & Evaluasi Penyelenggaraan Kursus
+          Kuesioner Evaluasi Penyelenggaraan Pelatihan
         </h3>
         <p className="text-xs text-gray-600 mt-1 leading-relaxed">
           {sudahMengisi
-            ? 'Terima kasih telah mengisi kuesioner evaluasi kursus ini. Tanggapan Anda telah tercatat dalam kategori evaluasi kursus.'
-            : 'Peserta wajib mengisi kuesioner feedback kursus ini setelah menyelesaikan Post Test untuk dapat melanjutkan ke Halaman Kelulusan dan mengunduh sertifikat resmi.'}
+            ? 'Terima kasih telah mengisi evaluasi pelatihan ini. Tanggapan Anda telah tersimpan.'
+            : 'Isi kuesioner evaluasi pelatihan ini setelah menyelesaikan Post-Test untuk membuka Halaman Kelulusan dan mengunduh sertifikat resmi.'}
         </p>
       </div>
 
@@ -214,10 +214,10 @@ export default function CourseFeedbackKuesioner({
                 <Lock className="w-6 h-6 text-gray-400 shrink-0 mt-0.5" />
                 <div className="leading-relaxed">
                   <p className="font-bold text-sm text-gray-600">
-                    Kuesioner Feedback Kursus & Halaman Kelulusan Masih Terkunci
+                    Kuesioner Evaluasi Pelatihan & Halaman Kelulusan Masih Terkunci
                   </p>
                   <p className="text-gray-500 font-medium mt-0.5">
-                    Selesaikan seluruh kurikulum pelatihan (materi modul, kuis evaluasi, dan lulus Post Test Akhir) terlebih dahulu untuk mengisi Feedback Kursus serta mengakses Halaman Kelulusan & Sertifikat Resmi.
+                    Selesaikan seluruh materi modul, kuis evaluasi, dan lulus Post-Test terlebih dahulu untuk mengisi evaluasi pelatihan serta membuka Halaman Kelulusan dan Sertifikat Resmi.
                   </p>
                 </div>
               </div>
@@ -242,10 +242,10 @@ export default function CourseFeedbackKuesioner({
               </div>
               <div>
                 <h4 className="text-sm font-bold text-[#1D315F]">
-                  Feedback Kursus Terbuka Setelah Lulus Post Test Akhir
+                  Evaluasi Pelatihan Terbuka Setelah Lulus Post-Test
                 </h4>
                 <p className="text-xs text-gray-600 mt-1 leading-relaxed max-w-2xl">
-                  Selesaikan seluruh materi modul dan kerjakan <b>Post Test Akhir Pelatihan</b> terlebih dahulu. Setelah lulus Post Test, formulir Feedback Kursus ini akan terbuka secara otomatis sebagai syarat wajib menuju <b>Halaman Kelulusan</b>.
+                  Selesaikan seluruh materi modul dan kerjakan <b>Post-Test Pelatihan</b>. Setelah lulus Post-Test, formulir evaluasi pelatihan akan terbuka otomatis sebagai syarat menuju <b>Halaman Kelulusan</b>.
                 </p>
               </div>
             </div>
@@ -260,10 +260,10 @@ export default function CourseFeedbackKuesioner({
                 <CheckCircle2 className="w-6 h-6 text-[#006A63] shrink-0 mt-0.5" />
                 <div className="leading-relaxed">
                   <p className="font-bold text-sm text-[#006A63]">
-                    Kuesioner Feedback Kursus Telah Selesai Diisi & Tersimpan
+                    Evaluasi Pelatihan Selesai Diisi
                   </p>
                   <p className="text-teal-800 font-medium mt-0.5">
-                    Hasil evaluasi kursus Anda ({rating}/5 Bintang) telah tersimpan. Halaman Kelulusan & Sertifikat Resmi sudah dapat diakses langsung.
+                    Hasil evaluasi pelatihan Anda ({rating}/5 bintang) telah tersimpan. Halaman Kelulusan dan Sertifikat Resmi sudah dapat diakses.
                   </p>
                 </div>
               </div>
@@ -300,10 +300,10 @@ export default function CourseFeedbackKuesioner({
               <div className="space-y-4 pt-1">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs sm:text-sm font-bold text-[#1D315F]">
-                    Hasil Jawaban Feedback Anda (Tersimpan)
+                    Ringkasan Jawaban Evaluasi Anda
                   </h4>
                   <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                    Data Evaluasi Tersimpan
+                    Tersimpan
                   </span>
                 </div>
 
@@ -370,10 +370,10 @@ export default function CourseFeedbackKuesioner({
                   <div className={isSection ? 'md:col-span-7 bg-gray-50 border border-gray-200 rounded-xl p-4' : 'bg-gray-50 border border-gray-200 rounded-xl p-3.5'}>
                     <span className="text-xs font-bold text-[#1D315F] mb-1 flex items-center gap-1.5">
                       <MessageSquare className="w-3.5 h-3.5 text-[#006A63]" />
-                      <span>Ulasan / Masukan yang Tersimpan:</span>
+                      <span>Ulasan atau Masukan Anda:</span>
                     </span>
                     <p className="text-xs text-gray-700 font-medium mt-1 leading-relaxed">
-                      {saran ? `"${saran}"` : 'Tidak ada catatan tambahan (Telah selesai dievaluasi).'}
+                      {saran ? `"${saran}"` : 'Tidak ada catatan tambahan.'}
                     </p>
                   </div>
                 </div>
@@ -422,10 +422,10 @@ export default function CourseFeedbackKuesioner({
             <div className={isSection ? 'grid grid-cols-1 md:grid-cols-12 gap-5 pt-3 border-t border-gray-100' : 'space-y-4 pt-2 border-t border-gray-100'}>
               <div className={isSection ? 'md:col-span-5 bg-amber-50/40 border border-amber-200/70 rounded-xl p-4 flex flex-col justify-center' : ''}>
                 <label className="block text-xs font-bold text-[#1D315F] mb-1">
-                  Tingkat Kepuasan Kursus (Bintang):
+                  Tingkat Kepuasan Pelatihan:
                 </label>
                 <p className="text-[11px] text-gray-500 mb-2.5">
-                  Berikan penilaian bintang untuk kualitas materi & penyelenggaraan kursus ini.
+                  Berikan penilaian bintang untuk kualitas materi dan penyelenggaraan pelatihan ini.
                 </p>
                 <div className="flex items-center gap-2">
                   {[1, 2, 3, 4, 5].map((star) => (
@@ -451,13 +451,13 @@ export default function CourseFeedbackKuesioner({
               <div className={isSection ? 'md:col-span-7' : ''}>
                 <label className="block text-xs font-bold text-[#1D315F] mb-1 flex items-center gap-1.5">
                   <MessageSquare className="w-3.5 h-3.5 text-[#006A63]" />
-                  <span>Ulasan, Kritik, atau Masukan untuk Kursus Ini (Opsional):</span>
+                  <span>Ulasan atau Masukan (Opsional):</span>
                 </label>
                 <textarea
                   rows={3}
                   value={saran}
                   onChange={(e) => setSaran(e.target.value)}
-                  placeholder="Tuliskan kesan, pesan, atau masukan Anda mengenai materi dan penyelenggaraan kursus ini..."
+                  placeholder="Tuliskan ulasan atau masukan Anda mengenai materi dan penyelenggaraan pelatihan ini..."
                   className="w-full p-3 border border-gray-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-[#006A63] focus:border-transparent resize-none"
                 />
               </div>
@@ -471,10 +471,10 @@ export default function CourseFeedbackKuesioner({
               >
                 <span>
                   {submitting
-                    ? 'Mengirim Feedback Kursus...'
+                    ? 'Mengirim Evaluasi Pelatihan...'
                     : isSection
-                      ? 'Kirim Feedback Kursus & Lanjut ke Halaman Kelulusan'
-                      : 'Kirim Feedback & Aktifkan Sertifikat'}
+                      ? 'Kirim Evaluasi & Lanjut ke Halaman Kelulusan'
+                      : 'Kirim Evaluasi & Aktifkan Sertifikat'}
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
