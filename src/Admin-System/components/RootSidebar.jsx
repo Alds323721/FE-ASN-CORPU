@@ -5,6 +5,7 @@ import {
   Database, 
   FileCheck2,
   HardDrive, 
+  KeyRound,
   LogOut, 
   X,
   ShieldAlert,
@@ -42,6 +43,36 @@ const RootSidebar = ({ currentRoute = 'admin-system', onNavigate, onLogout, isOp
     },
   ];
 
+  const integrationItems = [
+    {
+      id: 'root-api-clients',
+      label: 'Manajemen API Token',
+      icon: KeyRound,
+    },
+  ];
+
+  const renderNavItem = (item) => {
+    const Icon = item.icon;
+    const isActive = currentRoute === item.id;
+    return (
+      <button
+        key={item.id}
+        onClick={() => {
+          if (onNavigate) onNavigate(item.id);
+          if (setIsOpen && window.innerWidth < 1024) setIsOpen(false);
+        }}
+        className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+          isActive 
+            ? 'bg-teal-700 text-white shadow-md' 
+            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+        }`}
+      >
+        <Icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-white' : 'text-gray-400'}`} />
+        <span className="text-left truncate leading-tight flex-1">{item.label}</span>
+      </button>
+    );
+  };
+
   return (
     <>
       {isOpen && (
@@ -71,27 +102,13 @@ const RootSidebar = ({ currentRoute = 'admin-system', onNavigate, onLogout, isOp
             Infrastruktur Sistem
           </div>
 
-          {menuItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = currentRoute === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => {
-                  if (onNavigate) onNavigate(item.id);
-                  if (setIsOpen && window.innerWidth < 1024) setIsOpen(false);
-                }}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                  isActive 
-                    ? 'bg-teal-700 text-white shadow-md' 
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-                }`}
-              >
-                <Icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-white' : 'text-gray-400'}`} />
-                <span className="text-left truncate leading-tight flex-1">{item.label}</span>
-              </button>
-            );
-          })}
+          {menuItems.map(renderNavItem)}
+
+          <div className="px-3 pt-4 pb-2 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+            Integrasi &amp; Keamanan
+          </div>
+
+          {integrationItems.map(renderNavItem)}
         </div>
 
         {/* Footer Actions */}

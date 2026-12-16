@@ -356,18 +356,18 @@ export const parseBlobError = async (err) => {
   return fallback;
 };
 
+const escapeHtml = (val) =>
+  String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+
 /**
  * Confirm Delete TTE Certificate Backup Archive Modal (no decorative emojis)
  */
 export const confirmDeleteTteBackup = async (backupItem) => {
-  const escapeHtml = (val) =>
-    String(val ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
-
   const fileName = escapeHtml(backupItem?.nama_file || 'Arsip backup TTE');
   const size = escapeHtml(
     backupItem?.ukuran_formatted ||
@@ -405,6 +405,82 @@ export const confirmDeleteTteBackup = async (backupItem) => {
     html: htmlContent,
     icon: 'warning',
     confirmText: 'Ya, Hapus Arsip',
+    cancelText: 'Batal',
+    isDanger: true,
+  });
+};
+
+/**
+ * Confirm Regenerate API Client Token Modal
+ */
+export const confirmRegenerateApiToken = async (client) => {
+  const appName = escapeHtml(client?.nama_aplikasi || 'Aplikasi Client');
+  const appCode = escapeHtml(client?.kode_aplikasi || '-');
+  const prefix = escapeHtml(client?.token_prefix || '-');
+
+  const htmlContent = `
+    <div class="space-y-3 pt-1">
+      <p class="text-sm text-slate-600">
+        Anda akan menerbitkan token Bearer baru untuk aplikasi client berikut.
+      </p>
+
+      <div class="bg-amber-50/70 p-3.5 rounded-xl border border-amber-200 space-y-1.5 text-xs">
+        <div class="font-bold text-slate-900">${appName}</div>
+        <div class="flex flex-wrap justify-between gap-2 text-slate-700 font-mono">
+          <span>Kode: <b>${appCode}</b></span>
+          <span>Prefix aktif: <b>${prefix}...</b></span>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs leading-relaxed">
+        <b>Peringatan Keamanan:</b> Token lama akan langsung dinonaktifkan seketika. Aplikasi client eksternal harus segera diperbarui dengan token baru.
+      </div>
+    </div>
+  `;
+
+  return confirmAction({
+    title: 'Terbitkan Ulang API Token?',
+    html: htmlContent,
+    icon: 'warning',
+    confirmText: 'Ya, Terbitkan Token Baru',
+    cancelText: 'Batal',
+    isDanger: true,
+  });
+};
+
+/**
+ * Confirm Delete API Client Modal
+ */
+export const confirmDeleteApiClient = async (client) => {
+  const appName = escapeHtml(client?.nama_aplikasi || 'Aplikasi Client');
+  const appCode = escapeHtml(client?.kode_aplikasi || '-');
+  const instansi = escapeHtml(client?.instansi_pemilik || 'Tidak tercatat');
+
+  const htmlContent = `
+    <div class="space-y-3 pt-1">
+      <p class="text-sm text-slate-600">
+        Apakah Anda yakin ingin menghapus pendaftaran client API ini dari daftar aktif?
+      </p>
+
+      <div class="bg-rose-50 p-3.5 rounded-xl border border-rose-200 space-y-1.5 text-xs">
+        <div class="font-bold text-slate-900">${appName}</div>
+        <div class="flex flex-wrap justify-between gap-2 text-slate-700">
+          <span class="font-mono">Kode: <b>${appCode}</b></span>
+          <span>Instansi: <b>${instansi}</b></span>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs leading-relaxed">
+        Token milik aplikasi client ini akan langsung tertolak pada seluruh endpoint integrasi ASN-CORPU.
+      </div>
+    </div>
+  `;
+
+  return confirmAction({
+    title: 'Hapus Aplikasi Client API?',
+    html: htmlContent,
+    icon: 'warning',
+    confirmText: 'Ya, Hapus Client',
     cancelText: 'Batal',
     isDanger: true,
   });

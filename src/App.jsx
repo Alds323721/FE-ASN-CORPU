@@ -42,6 +42,7 @@ const RootLogAktivitas = lazy(() => import('./Admin-System/RootLogAktivitas'))
 const RootBackupDb = lazy(() => import('./Admin-System/RootBackupDb'))
 const RootBackupSertifikatTte = lazy(() => import('./Admin-System/RootBackupSertifikatTte'))
 const RootEFileManager = lazy(() => import('./Admin-System/RootEFileManager'))
+const RootApiClients = lazy(() => import('./Admin-System/RootApiClients'))
 
 const routePaths = {
   'portal': '/',
@@ -66,6 +67,7 @@ const routePaths = {
   'root-backup-db': '/admin-system/backup-db',
   'root-backup-sertifikat-tte': '/admin-system/backup-sertifikat-tte',
   'root-e-file': '/admin-system/e-file',
+  'root-api-clients': '/admin-system/api-clients',
   'dashboard': '/dashboard',
   'catalog': '/catalog',
   'pelatihan': '/catalog',
@@ -160,6 +162,7 @@ function App() {
       if (path === '/admin-system/backup-db') return 'root-backup-db';
       if (path === '/admin-system/backup-sertifikat-tte') return 'root-backup-sertifikat-tte';
       if (path === '/admin-system/e-file') return 'root-e-file';
+      if (path === '/admin-system/api-clients') return 'root-api-clients';
       return 'admin-system';
     }
 
@@ -226,7 +229,7 @@ function App() {
     if (path === '/help-center') return 'help-center';
 
     // Rute yang tersimpan di localStorage
-    const adminSystemRoutes = ['admin-system', 'root-log-aktivitas', 'root-backup-db', 'root-backup-sertifikat-tte', 'root-e-file'];
+    const adminSystemRoutes = ['admin-system', 'root-log-aktivitas', 'root-backup-db', 'root-backup-sertifikat-tte', 'root-e-file', 'root-api-clients'];
     const adminKomunitasRoutes = ['admin-komunitas', 'pelatihan-saya', 'laporan-progress', 'katalog-kursus', 'detail-kursus', 'bank-soal', 'pusat-bantuan'];
     const adminBkpsdmRoutes = ['admin', 'user-management', 'community-management', 'category-management', 'course-validation', 'course-review', 'monitoring-reports', 'faq-management'];
 
@@ -250,7 +253,7 @@ function App() {
   const [showLoginSuccess, setShowLoginSuccess] = useState(false)
   const [sessionTimeoutAlert, setSessionTimeoutAlert] = useState(false)
 
-  const adminSystemRoutes = ['admin-system', 'root-log-aktivitas', 'root-backup-db', 'root-backup-sertifikat-tte', 'root-e-file'];
+  const adminSystemRoutes = ['admin-system', 'root-log-aktivitas', 'root-backup-db', 'root-backup-sertifikat-tte', 'root-e-file', 'root-api-clients'];
   const adminKomunitasRoutes = ['admin-komunitas', 'pelatihan-saya', 'laporan-progress', 'katalog-kursus', 'detail-kursus', 'bank-soal', 'pusat-bantuan'];
   const adminBkpsdmRoutes = ['admin', 'user-management', 'community-management', 'category-management', 'course-validation', 'course-review', 'monitoring-reports', 'faq-management'];
 
@@ -639,6 +642,7 @@ function App() {
           {currentRoute === 'root-backup-db' && <RootBackupDb />}
           {currentRoute === 'root-backup-sertifikat-tte' && <RootBackupSertifikatTte />}
           {currentRoute === 'root-e-file' && <RootEFileManager />}
+          {currentRoute === 'root-api-clients' && <RootApiClients />}
         </RootLayout>
       );
     }
