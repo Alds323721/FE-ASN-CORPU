@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import LandingNavbar from './LandingPage/LandingNavbar';
 import HeroSection from './LandingPage/HeroSection';
-import AuthModal from './LandingPage/AuthModal';
 import CategoriesSection from './LandingPage/CategoriesSection';
 import CommunityRegistrationSection from './LandingPage/CommunityRegistrationSection';
 import NewsSection from './LandingPage/NewsSection';
@@ -9,6 +8,8 @@ import HowItWorksSection from './LandingPage/HowItWorksSection';
 import LandingFooter from './LandingPage/LandingFooter';
 import { ChevronUp } from 'lucide-react';
 import { isAuthenticated } from '../utils/auth';
+
+const AuthModal = lazy(() => import('./LandingPage/AuthModal'));
 
 export default function LandingPage({ onLogin, onNavigate, onLogout }) {
   const [showAuth, setShowAuth] = useState(false);
@@ -104,11 +105,15 @@ export default function LandingPage({ onLogin, onNavigate, onLogout }) {
       <LandingFooter onFooterLinkClick={handleAuthClick} />
 
       {/* 2-Panel Auth Modal untuk Login LMS */}
-      <AuthModal
-        showAuth={showAuth}
-        setShowAuth={setShowAuth}
-        onLogin={() => onLogin(intendedRoute)}
-      />
+      {showAuth && (
+        <Suspense fallback={null}>
+          <AuthModal
+            showAuth={showAuth}
+            setShowAuth={setShowAuth}
+            onLogin={() => onLogin(intendedRoute)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -1,46 +1,47 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { CheckCircle2, AlertCircle } from 'lucide-react'
 import './index.css'
 import LandingPage from './pages/LandingPage'
-import UserDashboard from './pages/UserDashboard'
-import CourseCatalog from './pages/CourseCatalog'
-import MyCourses from './pages/MyCourses'
-import Community from './pages/Community'
-import CourseDetail from './pages/CourseDetail'
-import PostTest from './pages/PostTest'
-import Kuis from './pages/Kuis'
-import TestResult from './pages/TestResult'
-import HelpCenter from './pages/HelpCenter'
-import Certificates from './pages/Certificates'
-import PublicCertificateVerification from './pages/PublicCertificateVerification'
-import SsoCallback from './pages/SsoCallback'
-import KmsRouter from './kms/KmsRouter'
 import LoadingSkeleton from './components/LoadingSkeleton'
 import AdminLoadingSkeleton from './components/AdminLoadingSkeleton'
 import CourseReviewSkeleton from './components/CourseReviewSkeleton'
-import AdminDashboard from './Admin-BKPSDM/AdminDashboard'
-import UserManagement from './Admin-BKPSDM/UserManagement'
-import CommunityManagement from './Admin-BKPSDM/CommunityManagement'
-import CourseValidation from './Admin-BKPSDM/CourseValidation'
-import CourseReview from './Admin-BKPSDM/CourseReview'
-import MonitoringReports from './Admin-BKPSDM/MonitoringReports'
-import CategoryManagement from './Admin-BKPSDM/CategoryManagement'
-import FaqManagement from './Admin-BKPSDM/FaqManagement'
-import AdminKomunitasDashboard from './Admin-Komunitas/AdminKomunitasDashboard'
 import AdminKomunitasSkeleton from './Admin-Komunitas/AdminKomunitasSkeleton'
-import PelatihanSaya from './Admin-Komunitas/PelatihanSaya'
-import LaporanProgress from './Admin-Komunitas/LaporanProgress'
-import KatalogKursus from './Admin-Komunitas/KatalogKursus'
-import DetailKursus from './Admin-Komunitas/DetailKursus'
-import BankSoal from './Admin-Komunitas/BankSoal'
-import PusatBantuan from './Admin-Komunitas/PusatBantuan'
-import RootLayout from './Admin-System/components/RootLayout'
-import RootDashboard from './Admin-System/RootDashboard'
-import RootLogAktivitas from './Admin-System/RootLogAktivitas'
-import RootBackupDb from './Admin-System/RootBackupDb'
-import RootBackupSertifikatTte from './Admin-System/RootBackupSertifikatTte'
-import RootEFileManager from './Admin-System/RootEFileManager'
 import { isAuthenticated, getUserRole, getUserRoles, getActiveRole, setActiveRole, logout, promptLmsExit, clearAuth, checkNewTabTimeout } from './utils/auth'
+
+const UserDashboard = lazy(() => import('./pages/UserDashboard'))
+const CourseCatalog = lazy(() => import('./pages/CourseCatalog'))
+const MyCourses = lazy(() => import('./pages/MyCourses'))
+const Community = lazy(() => import('./pages/Community'))
+const CourseDetail = lazy(() => import('./pages/CourseDetail'))
+const PostTest = lazy(() => import('./pages/PostTest'))
+const Kuis = lazy(() => import('./pages/Kuis'))
+const TestResult = lazy(() => import('./pages/TestResult'))
+const HelpCenter = lazy(() => import('./pages/HelpCenter'))
+const Certificates = lazy(() => import('./pages/Certificates'))
+const PublicCertificateVerification = lazy(() => import('./pages/PublicCertificateVerification'))
+const SsoCallback = lazy(() => import('./pages/SsoCallback'))
+const KmsRouter = lazy(() => import('./kms/KmsRouter'))
+const AdminDashboard = lazy(() => import('./Admin-BKPSDM/AdminDashboard'))
+const UserManagement = lazy(() => import('./Admin-BKPSDM/UserManagement'))
+const CommunityManagement = lazy(() => import('./Admin-BKPSDM/CommunityManagement'))
+const CourseValidation = lazy(() => import('./Admin-BKPSDM/CourseValidation'))
+const CourseReview = lazy(() => import('./Admin-BKPSDM/CourseReview'))
+const MonitoringReports = lazy(() => import('./Admin-BKPSDM/MonitoringReports'))
+const CategoryManagement = lazy(() => import('./Admin-BKPSDM/CategoryManagement'))
+const FaqManagement = lazy(() => import('./Admin-BKPSDM/FaqManagement'))
+const AdminKomunitasDashboard = lazy(() => import('./Admin-Komunitas/AdminKomunitasDashboard'))
+const PelatihanSaya = lazy(() => import('./Admin-Komunitas/PelatihanSaya'))
+const LaporanProgress = lazy(() => import('./Admin-Komunitas/LaporanProgress'))
+const KatalogKursus = lazy(() => import('./Admin-Komunitas/KatalogKursus'))
+const DetailKursus = lazy(() => import('./Admin-Komunitas/DetailKursus'))
+const BankSoal = lazy(() => import('./Admin-Komunitas/BankSoal'))
+const PusatBantuan = lazy(() => import('./Admin-Komunitas/PusatBantuan'))
+const RootLayout = lazy(() => import('./Admin-System/components/RootLayout'))
+const RootDashboard = lazy(() => import('./Admin-System/RootDashboard'))
+const RootLogAktivitas = lazy(() => import('./Admin-System/RootLogAktivitas'))
+const RootBackupDb = lazy(() => import('./Admin-System/RootBackupDb'))
+const RootBackupSertifikatTte = lazy(() => import('./Admin-System/RootBackupSertifikatTte'))
+const RootEFileManager = lazy(() => import('./Admin-System/RootEFileManager'))
 
 const routePaths = {
   'portal': '/',
@@ -745,6 +746,22 @@ function App() {
     return <LandingPage onLogin={handleLoginSuccess} onNavigate={handleNavigate} onLogout={handleTotalLogout} />;
   };
 
+  const renderSuspenseFallback = () => {
+    if (adminSystemRoutes.includes(currentRoute)) {
+      return <AdminLoadingSkeleton />
+    }
+    if (adminKomunitasRoutes.includes(currentRoute)) {
+      return <AdminKomunitasSkeleton />
+    }
+    if (currentRoute === 'course-review') {
+      return <CourseReviewSkeleton />
+    }
+    if (adminBkpsdmRoutes.includes(currentRoute)) {
+      return <AdminLoadingSkeleton />
+    }
+    return <LoadingSkeleton />
+  }
+
   return (
     <>
       {showLoginSuccess && (
@@ -774,7 +791,9 @@ function App() {
           </button>
         </div>
       )}
-      {renderRoute()}
+      <Suspense fallback={renderSuspenseFallback()}>
+        {renderRoute()}
+      </Suspense>
     </>
   )
 }

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import logoImg from '../../assets/logo-removebg-preview 1.png';
-import asnCorpuLogo from '../../assets/ASN-CORPU.png';
-import logoLanRi from '../../assets/logo-lan-ri.webp';
+import logoImg from '../../assets/logo-pemkab-buleleng.webp';
+import asnCorpuLogo from '../../assets/ASN-CORPU-logo.webp';
+import logoLanRi from '../../assets/logo-lan-ri-sm.webp';
 import { LayoutDashboard, LogIn, LogOut } from 'lucide-react';
 import {
   getActiveRole,
@@ -41,16 +41,25 @@ export default function LandingNavbar({ onLoginClick, onLogout }) {
         <img
           src={logoLanRi}
           alt="Logo LAN RI"
+          width={240}
+          height={108}
+          decoding="async"
           className="h-7 sm:h-8 w-auto object-contain shrink-0"
         />
         <img
           src={logoImg}
           alt="Logo Pemkab Buleleng"
+          width={192}
+          height={180}
+          decoding="async"
           className="h-8 sm:h-9 w-auto object-contain shrink-0"
         />
         <img
           src={asnCorpuLogo}
           alt="Logo Buleleng ASN Corpu"
+          width={192}
+          height={192}
+          decoding="async"
           className="h-8 sm:h-9 w-auto object-contain shrink-0"
         />
         <span className="hidden min-[520px]:inline font-extrabold text-base sm:text-xl text-[#1D315F] tracking-tight truncate">

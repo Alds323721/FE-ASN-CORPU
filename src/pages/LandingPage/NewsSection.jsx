@@ -122,6 +122,7 @@ export default function NewsSection() {
                     alt={item.title}
                     className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
                     loading="lazy"
+                    decoding="async"
                   />
 
                   {/* Soft bottom vignette overlay */}
@@ -168,6 +169,7 @@ export default function NewsSection() {
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`Baca berita: ${item.title}`}
                       className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#006A63] group-hover:text-[#004D47] transition-colors group/btn"
                     >
                       <span>Baca Berita</span>

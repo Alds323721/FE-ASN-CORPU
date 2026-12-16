@@ -8,7 +8,7 @@ import {
   LogIn
 } from 'lucide-react';
 import ScrollReveal from '../../components/ScrollReveal';
-import hiasanBalinese from '../../assets/Hiasan.png';
+import hiasanBalinese from '../../assets/Hiasan-optimized.webp';
 
 export default function HowItWorksSection({ onLoginClick }) {
   const steps = [
@@ -58,7 +58,7 @@ export default function HowItWorksSection({ onLoginClick }) {
     <section className="relative w-full py-16 sm:py-24 bg-gradient-to-b from-white via-[#F4F9FB] to-[#EBF3F6] overflow-hidden">
       {/* Authentic Balinese Decorative Watermark Accent */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl opacity-[0.05] pointer-events-none select-none">
-        <img src={hiasanBalinese} alt="" className="w-full h-auto object-contain" />
+        <img src={hiasanBalinese} alt="" width={960} height={271} loading="lazy" decoding="async" className="w-full h-auto object-contain" />
       </div>
 
       {/* Atmospheric Soft Ambient Glows */}

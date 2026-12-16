@@ -473,7 +473,9 @@ export default function NotificationBell({ onNavigate, isDark = false, theme = '
             <div
               aria-hidden="true"
               onClick={handleCloseDropdown}
-              className="fixed inset-0 bg-slate-950/45 backdrop-blur-[2px] z-[79] sm:hidden animate-in fade-in duration-150"
+              className={`fixed inset-0 backdrop-blur-[6px] z-[79] sm:hidden animate-in fade-in duration-150 ${
+                isDark ? 'bg-slate-950/60' : 'bg-slate-950/35'
+              }`}
             />
           )}
           <NotificationDropdown

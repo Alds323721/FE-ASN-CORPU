@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import api from '../../api/axios';
 import { setAuth } from '../../utils/auth';
-import logoImg from '../../assets/logo-removebg-preview 1.png';
-import asnCorpuLogo from '../../assets/ASN-CORPU.png';
+import logoImg from '../../assets/logo-pemkab-buleleng.webp';
+import asnCorpuLogo from '../../assets/ASN-CORPU-logo.webp';
 import { PasswordRequirementsList, validatePasswordStrict } from '../../components/PasswordRequirements';
 import ReCaptcha from '../../components/ReCaptcha';
 import {
@@ -338,8 +338,8 @@ export default function AuthModal({
         <div className="w-full md:w-[42%] bg-[#1D315F] p-6 sm:p-8 md:p-8 lg:p-10 flex flex-col justify-between text-white order-2 md:order-1">
           <div>
             <div className="flex items-center gap-2.5 mb-8">
-              <img src={logoImg} alt="Logo BKPSDM" className="w-7 sm:w-8 h-7 sm:h-8 object-contain" />
-              <img src={asnCorpuLogo} alt="Logo ASN Corpu" className="w-7 sm:w-8 h-7 sm:h-8 object-contain" />
+              <img src={logoImg} alt="Logo BKPSDM" width={192} height={180} decoding="async" className="w-7 sm:w-8 h-7 sm:h-8 object-contain" />
+              <img src={asnCorpuLogo} alt="Logo ASN Corpu" width={192} height={192} decoding="async" className="w-7 sm:w-8 h-7 sm:h-8 object-contain" />
               <span className="font-semibold text-sm sm:text-base">SI-BIJAK PATEN</span>
             </div>
 

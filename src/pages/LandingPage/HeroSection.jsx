@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   BookMarked
 } from 'lucide-react';
-import sloganWhiteImg from '../../assets/slogan_asn_buleleng_white.png';
+import sloganWhiteImg from '../../assets/slogan_asn_buleleng_white.webp';
 import asnTeamImg from '../../assets/asn_workers_team.webp';
 
 export default function HeroSection({ onAuthClick, onKmsClick }) {
@@ -90,6 +90,10 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
           <img
             src={sloganWhiteImg}
             alt="ASN Kompeten Buleleng Paten"
+            width={455}
+            height={251}
+            fetchPriority="high"
+            decoding="async"
             className="w-[124px] xs:w-[134px] sm:w-[178px] h-auto object-contain drop-shadow-md -rotate-2 translate-x-2 -translate-y-2.5 sm:translate-x-3 sm:-translate-y-3.5"
           />
         </div>
@@ -288,7 +292,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                       <BookOpen className="w-4.5 h-4.5 xl:w-5 xl:h-5 stroke-[2.2]" />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Modul Pembelajaran</h4>
+                      <h2 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Modul Pembelajaran</h2>
                       <p className="text-[10px] xl:text-[11px] text-gray-500 leading-tight">Akses modul pelatihan sesuai bidang kerja</p>
                     </div>
                   </div>
@@ -304,7 +308,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                       <Route className="w-4.5 h-4.5 xl:w-5 xl:h-5 stroke-[2.2]" />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Jalur Pengembangan</h4>
+                      <h2 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Jalur Pengembangan</h2>
                       <p className="text-[10px] xl:text-[11px] text-gray-500 leading-tight">Sesuai kebutuhan jabatan & karier</p>
                     </div>
                   </div>
@@ -320,7 +324,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                       <Users2 className="w-4.5 h-4.5 xl:w-5 xl:h-5 stroke-[2.2]" />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Komunitas Belajar</h4>
+                      <h2 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Komunitas Belajar</h2>
                       <p className="text-[10px] xl:text-[11px] text-gray-500 leading-tight">Berbagi ilmu dan pengalaman</p>
                     </div>
                   </div>
@@ -336,7 +340,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                       <Award className="w-4.5 h-4.5 xl:w-5 xl:h-5 stroke-[2.2]" />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Sertifikat</h4>
+                      <h2 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Sertifikat</h2>
                       <p className="text-[10px] xl:text-[11px] text-gray-500 leading-tight">Unduh sertifikat resmi setelah lulus pelatihan</p>
                     </div>
                   </div>
@@ -352,7 +356,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                       <CheckCircle2 className="w-4.5 h-4.5 xl:w-5 xl:h-5 stroke-[2.2]" />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Uji Kompetensi</h4>
+                      <h2 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Uji Kompetensi</h2>
                       <p className="text-[10px] xl:text-[11px] text-gray-500 leading-tight">Asesmen & kuis pemahaman materi</p>
                     </div>
                   </div>
@@ -368,7 +372,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                       <Bell className="w-4.5 h-4.5 xl:w-5 xl:h-5 stroke-[2.2]" />
                     </div>
                     <div className="min-w-0">
-                      <h4 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Informasi Terbaru</h4>
+                      <h2 className="text-xs xl:text-sm font-bold text-[#1D315F] truncate">Informasi Terbaru</h2>
                       <p className="text-[10px] xl:text-[11px] text-gray-500 leading-tight">Berita, agenda, dan pengumuman kedinasan</p>
                     </div>
                   </div>
@@ -395,6 +399,9 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
               <img
                 src={sloganWhiteImg}
                 alt="ASN Kompeten Buleleng Paten"
+                width={455}
+                height={251}
+                decoding="async"
                 className="w-64 sm:w-80 md:w-96 lg:w-[420px] xl:w-[480px] h-auto object-contain drop-shadow-xl hover:scale-105 transition-transform duration-300"
               />
             </div>
@@ -405,6 +412,10 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                 <img
                   src={asnTeamImg}
                   alt="Aparatur Sipil Negara Kabupaten Buleleng"
+                  width={966}
+                  height={552}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-auto object-contain object-right-bottom drop-shadow-2xl pointer-events-none"
                 />
               </div>
@@ -428,7 +439,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                   <BookOpen className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Modul Pembelajaran</h4>
+                  <h2 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Modul Pembelajaran</h2>
                   <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">Akses modul pelatihan sesuai bidang kerja</p>
                 </div>
               </div>
@@ -444,7 +455,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                   <Route className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Jalur Pengembangan</h4>
+                  <h2 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Jalur Pengembangan</h2>
                   <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">Sesuai kebutuhan jabatan & karier</p>
                 </div>
               </div>
@@ -460,7 +471,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                   <Users2 className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Komunitas Belajar</h4>
+                  <h2 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Komunitas Belajar</h2>
                   <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">Berbagi ilmu dan pengalaman</p>
                 </div>
               </div>
@@ -476,7 +487,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                   <Award className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Sertifikat</h4>
+                  <h2 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Sertifikat</h2>
                   <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">Unduh sertifikat resmi setelah lulus pelatihan</p>
                 </div>
               </div>
@@ -492,7 +503,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                   <CheckCircle2 className="w-4.5 h-4.5 sm:w-5 sm:h-5 stroke-[2.2]" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Uji Kompetensi</h4>
+                  <h2 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Uji Kompetensi</h2>
                   <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">Asesmen & kuis pemahaman materi</p>
                 </div>
               </div>
@@ -508,7 +519,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
                   <Bell className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Informasi Terbaru</h4>
+                  <h2 className="text-xs sm:text-sm font-bold text-[#1D315F] truncate">Informasi Terbaru</h2>
                   <p className="text-[11px] sm:text-xs text-gray-500 leading-tight">Berita, agenda, dan pengumuman kedinasan</p>
                 </div>
               </div>

@@ -324,8 +324,8 @@
 
 .admin-dashboard-container[data-admin-theme="light"] .ios-glass-modal {
   background: linear-gradient(165deg, rgba(255, 255, 255, 0.90) 0%, rgba(248, 250, 252, 0.96) 100%);
-  backdrop-filter: blur(24px) saturate(165%);
   -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
   border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96);
   color: #1e293b;
@@ -399,6 +399,10 @@
 .admin-dashboard-container[data-admin-theme="light"] [class~="text-teal-300"],
 .admin-dashboard-container[data-admin-theme="light"] [class~="text-teal-400"],
 .admin-dashboard-container[data-admin-theme="light"] [class~="text-teal-500"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-teal-100/"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-teal-200/"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-teal-300/"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-teal-400/"],
 .admin-dashboard-container[data-admin-theme="light"] [class~="hover:text-teal-200"]:hover,
 .admin-dashboard-container[data-admin-theme="light"] [class~="hover:text-teal-300"]:hover,
 .admin-dashboard-container[data-admin-theme="light"] .group:hover [class~="group-hover:text-teal-300"] {
@@ -481,7 +485,10 @@
 
 .admin-dashboard-container[data-admin-theme="light"] [class~="text-emerald-100"],
 .admin-dashboard-container[data-admin-theme="light"] [class~="text-emerald-200"],
-.admin-dashboard-container[data-admin-theme="light"] [class~="text-emerald-300"] {
+.admin-dashboard-container[data-admin-theme="light"] [class~="text-emerald-300"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-emerald-100/"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-emerald-200/"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-emerald-300/"] {
   color: #15803d;
 }
 
@@ -550,6 +557,10 @@
 .admin-dashboard-container[data-admin-theme="light"] [class~="text-amber-200"],
 .admin-dashboard-container[data-admin-theme="light"] [class~="text-amber-300"],
 .admin-dashboard-container[data-admin-theme="light"] [class~="text-amber-400"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-amber-100/"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-amber-200/"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-amber-300/"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-amber-400/"],
 .admin-dashboard-container[data-admin-theme="light"] [class~="hover:text-amber-200"]:hover {
   color: #b45309;
 }
@@ -651,6 +662,14 @@
 .admin-dashboard-container[data-admin-theme="light"] [class~="text-blue-300"],
 .admin-dashboard-container[data-admin-theme="light"] [class~="hover:text-sky-200"]:hover {
   color: #1d4ed8;
+}
+
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-sky-100/"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-sky-200/"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-sky-300/"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-blue-200/"],
+.admin-dashboard-container[data-admin-theme="light"] [class*="text-blue-300/"] {
+  color: #1e3a8a;
 }
 
 .admin-dashboard-container[data-admin-theme="light"] [class~="bg-purple-500/20"],

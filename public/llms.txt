@@ -1,0 +1,15 @@
+# Buleleng ASN Corporate University (ASN CORPU)
+
+> Portal pembelajaran digital dan pengembangan kompetensi terintegrasi bagi Aparatur Sipil Negara (ASN) di lingkungan Pemerintah Kabupaten Buleleng, dikelola oleh BKPSDM Kabupaten Buleleng.
+
+## Layanan Utama
+
+- [Portal Utama](https://asncorpu.bulelengkab.go.id/): Halaman utama Buleleng ASN CORPU (akses HCDP & IDP, LMS, dan KMS).
+- [LMS SI-BIJAK PATEN](https://asncorpu.bulelengkab.go.id/LMS): Sistem manajemen pembelajaran untuk pelatihan, pre-test, post-test, kuis, dan penerbitan sertifikat ASN.
+- [Knowledge Management System (KMS)](https://asncorpu.bulelengkab.go.id/kms): Repositori pengetahuan dan pembelajaran kolaboratif ASN Kabupaten Buleleng.
+- [Verifikasi Sertifikat](https://asncorpu.bulelengkab.go.id/validasi-sertifikat): Halaman publik validasi keabsahan sertifikat pelatihan ASN.
+
+## Kontak Pengelola
+
+- Instansi: Badan Kepegawaian dan Pengembangan Sumber Daya Manusia (BKPSDM) Kabupaten Buleleng
+- Situs Resmi BKPSDM: https://bkpsdm.bulelengkab.go.id/

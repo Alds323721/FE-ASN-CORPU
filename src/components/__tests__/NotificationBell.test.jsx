@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import fs from 'node:fs';
+import path from 'node:path';
 import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
@@ -230,5 +232,43 @@ describe('NotificationBell & NotificationDropdown', () => {
     } finally {
       Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: originalInnerWidth });
     }
+  });
+
+  it('applies high-legibility frosted glass classes for both dark and light modes without nested banner blur', async () => {
+    const { rerender } = render(<NotificationBell onNavigate={vi.fn()} isDark />);
+
+    fireEvent.click(await screen.findByRole('button', { name: /notifikasi/i }));
+    const darkDialog = await screen.findByRole('dialog', { name: /notifikasi/i });
+    expect(darkDialog.className).toContain('notification-glass-modal');
+    expect(darkDialog.className).not.toContain('notification-glass-modal-light');
+
+    const darkBanner = screen.getByText(/aktifkan notifikasi browser/i).closest('div')?.parentElement;
+    expect(darkBanner?.className).not.toContain('backdrop-blur-md');
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+    rerender(<NotificationBell onNavigate={vi.fn()} isDark={false} />);
+    fireEvent.click(await screen.findByRole('button', { name: /notifikasi/i }));
+    const lightDialog = await screen.findByRole('dialog', { name: /notifikasi/i });
+    expect(lightDialog.className).toContain('notification-glass-modal-light');
+
+    const lightBanner = screen.getByText(/aktifkan notifikasi browser/i).closest('div')?.parentElement;
+    expect(lightBanner?.className).not.toContain('backdrop-blur-md');
+
+    const indexCss = fs.readFileSync(path.resolve(__dirname, '../../index.css'), 'utf8');
+    const darkRuleMatch = indexCss.match(/\.notification-glass-modal\s*\{[^}]*\}/);
+    const lightRuleMatch = indexCss.match(/\.notification-glass-modal-light\s*\{[^}]*\}/);
+
+    expect(darkRuleMatch?.[0]).toBeTruthy();
+    expect(lightRuleMatch?.[0]).toBeTruthy();
+    expect(darkRuleMatch[0].indexOf('-webkit-backdrop-filter')).toBeLessThan(
+      darkRuleMatch[0].indexOf('\n  backdrop-filter:')
+    );
+    expect(lightRuleMatch[0].indexOf('-webkit-backdrop-filter')).toBeLessThan(
+      lightRuleMatch[0].indexOf('\n  backdrop-filter:')
+    );
+    expect(indexCss).toContain('@media (prefers-reduced-transparency: reduce)');
+    expect(indexCss).toContain('@media (forced-colors: active)');
   });
 });

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../api/axios';
+import Swal from 'sweetalert2';
 import logoImg from '../assets/logo-removebg-preview 1.png';
 import AdminKomunitasProfile from '../components/AdminKomunitasProfile';
 import { 
@@ -48,7 +49,12 @@ const PusatBantuan = ({ onNavigate, onLogout }) => {
   const handleSubmitKeluhan = async (e) => {
     e.preventDefault();
     if (!subjek.trim() || !deskripsi.trim()) {
-      alert('Subjek dan deskripsi keluhan wajib diisi.');
+      Swal.fire({
+        icon: 'warning',
+        title: 'Data Belum Lengkap',
+        text: 'Subjek dan deskripsi keluhan wajib diisi.',
+        confirmButtonColor: '#1D4ED8'
+      });
       return;
     }
 
@@ -58,12 +64,24 @@ const PusatBantuan = ({ onNavigate, onLogout }) => {
         subjek,
         deskripsi
       });
-      alert('Tiket bantuan berhasil dikirim ke tim teknis BKPSDM.');
       setSubjek('');
       setDeskripsi('');
+      Swal.fire({
+        icon: 'success',
+        title: 'Tiket Berhasil Dikirim',
+        text: 'Tiket bantuan berhasil dikirim ke tim teknis BKPSDM.',
+        confirmButtonColor: '#1D4ED8',
+        timer: 2500,
+        timerProgressBar: true
+      });
     } catch (error) {
       console.error('Error submitting tiket:', error);
-      alert(error.response?.data?.message || 'Gagal mengirim keluhan.');
+      Swal.fire({
+        icon: 'error',
+        title: 'Gagal Mengirim Keluhan',
+        text: error.response?.data?.message || 'Gagal mengirim keluhan.',
+        confirmButtonColor: '#1D4ED8'
+      });
     } finally {
       setIsSubmitting(false);
     }

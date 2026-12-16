@@ -9,6 +9,7 @@ import { useAdminBkpsdmTheme } from './utils/adminBkpsdmTheme';
 import logoBuleleng from '../assets/logo-removebg-preview 1.png';
 import asnCorpuLogo from '../assets/ASN-CORPU.png';
 import { logout } from '../utils/auth';
+import { useModalEscape } from '../utils/useModalEscape';
 import { getCachedAdminData, setCachedAdminData } from './utils/adminPageCache';
 import {
   Users, LayoutDashboard, ShieldCheck, BarChart3, LogOut,
@@ -378,6 +379,13 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
   const [thumbnailPreview, setThumbnailPreview] = useState('');
   const [editThumbnailFile, setEditThumbnailFile] = useState(null);
   const [editThumbnailPreview, setEditThumbnailPreview] = useState('');
+
+  useModalEscape(showDetailModal && Boolean(selectedCommunity), () => setShowDetailModal(false));
+  useModalEscape(showAddModal, () => setShowAddModal(false));
+  useModalEscape(showEditModal && Boolean(selectedCommunity), () => {
+    setShowEditModal(false);
+    setSelectedCommunity(null);
+  });
 
   useEffect(() => {
     if (!loading) {
@@ -1277,14 +1285,24 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
 
           {/* ================= MODAL DETAIL KOMUNITAS ================= */}
           {showDetailModal && selectedCommunity && (
-            <div className="fixed inset-0 bg-slate-950/55 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Detail Permohonan Komunitas"
+              className="fixed inset-0 bg-slate-950/55 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200"
+            >
               <div className="ios-glass-modal rounded-[28px] max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto text-slate-100 animate-in zoom-in-95 duration-200">
                 <div className="flex justify-between items-center mb-4 pb-3.5 border-b border-white/[0.1]">
                   <div className="flex items-center gap-2">
                     <h2 className="text-lg font-bold text-white font-urbanist tracking-tight">Detail Permohonan Komunitas</h2>
                     {getStatusBadge(selectedCommunity.status)}
                   </div>
-                  <button onClick={() => setShowDetailModal(false)} className="text-slate-300 hover:text-white p-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.08] transition-all cursor-pointer">
+                  <button
+                    type="button"
+                    onClick={() => setShowDetailModal(false)}
+                    aria-label="Tutup modal detail komunitas"
+                    className="text-slate-300 hover:text-white p-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.08] transition-all cursor-pointer"
+                  >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
@@ -1372,11 +1390,21 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
 
           {/* ================= MODAL TAMBAH KOMUNITAS BARU ================= */}
           {showAddModal && (
-            <div className="fixed inset-0 bg-slate-950/55 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Tambah Komunitas Baru"
+              className="fixed inset-0 bg-slate-950/55 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200"
+            >
               <div className="ios-glass-modal rounded-[28px] max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto text-slate-100 animate-in zoom-in-95 duration-200">
                 <div className="flex justify-between items-center mb-5 pb-3.5 border-b border-white/[0.1]">
                   <h2 className="text-lg sm:text-xl font-bold text-white font-urbanist tracking-tight">Tambah Komunitas Baru</h2>
-                  <button onClick={() => setShowAddModal(false)} className="text-slate-300 hover:text-white p-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.08] transition-all cursor-pointer">
+                  <button
+                    type="button"
+                    onClick={() => setShowAddModal(false)}
+                    aria-label="Tutup modal tambah komunitas"
+                    className="text-slate-300 hover:text-white p-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.08] transition-all cursor-pointer"
+                  >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
@@ -1560,11 +1588,21 @@ const CommunityManagement = ({ onNavigate, onLogout }) => {
 
           {/* ================= MODAL EDIT KOMUNITAS ================= */}
           {showEditModal && selectedCommunity && (
-            <div className="fixed inset-0 bg-slate-950/55 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Edit Komunitas"
+              className="fixed inset-0 bg-slate-950/55 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200"
+            >
               <div className="ios-glass-modal rounded-[28px] max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto text-slate-100 animate-in zoom-in-95 duration-200">
                 <div className="flex justify-between items-center mb-5 pb-3.5 border-b border-white/[0.1]">
                   <h2 className="text-lg sm:text-xl font-bold text-white font-urbanist tracking-tight">Edit Komunitas</h2>
-                  <button onClick={() => { setShowEditModal(false); setSelectedCommunity(null); }} className="text-slate-300 hover:text-white p-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.08] transition-all cursor-pointer">
+                  <button
+                    type="button"
+                    onClick={() => { setShowEditModal(false); setSelectedCommunity(null); }}
+                    aria-label="Tutup modal edit komunitas"
+                    className="text-slate-300 hover:text-white p-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.08] transition-all cursor-pointer"
+                  >
                     <X className="w-4 h-4" />
                   </button>
                 </div>

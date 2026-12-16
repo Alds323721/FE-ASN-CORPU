@@ -1,6 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Courgette&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap');
-@import url('https://db.onlinewebfonts.com/c/97386c1d7bdb684478ab36ec4e1129c8?family=Sk-Modernist');
-@import url('https://db.onlinewebfonts.com/c/bdfb9509197f3e9d0e05e3c1ed2cbafd?family=Stretch+Pro');
 @import "tailwindcss";
 
 @font-face {
@@ -617,8 +614,8 @@
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes scrollRevealBidirectional {
       entry 0% {
-        opacity: 0.15;
-        transform: translateY(32px) scale(0.975);
+        opacity: 1;
+        transform: translateY(18px) scale(0.985);
       }
 
       entry 100%,
@@ -628,8 +625,8 @@
       }
 
       exit 100% {
-        opacity: 0.15;
-        transform: translateY(-32px) scale(0.975);
+        opacity: 1;
+        transform: translateY(-18px) scale(0.985);
       }
     }
 
@@ -806,8 +803,8 @@
 /* Apple iOS-inspired Dark Glassmorphism Modal Utilities */
 .ios-glass-modal {
   background: linear-gradient(165deg, rgba(30, 41, 59, 0.56) 0%, rgba(15, 23, 42, 0.68) 100%);
-  backdrop-filter: blur(28px) saturate(185%);
   -webkit-backdrop-filter: blur(28px) saturate(185%);
+  backdrop-filter: blur(28px) saturate(185%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
     0 30px 70px -15px rgba(0, 0, 0, 0.72),
@@ -847,13 +844,83 @@
 /* Apple iOS-inspired Light Glassmorphism Modal & Scrollbar Utilities */
 .ios-glass-modal-light {
   background: linear-gradient(165deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 250, 252, 0.9) 100%);
-  backdrop-filter: blur(28px) saturate(185%);
   -webkit-backdrop-filter: blur(28px) saturate(185%);
+  backdrop-filter: blur(28px) saturate(185%);
   border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow:
     0 24px 60px -16px rgba(15, 23, 42, 0.22),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
     inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+:root {
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+/* High-legibility Frosted Glass Notification Modal (Dark & Light Mode) */
+.notification-glass-modal {
+  background: linear-gradient(165deg var(--in-oklab), rgba(15, 23, 42, 0.92) 0%, rgba(10, 16, 30, 0.96) 100%);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 30px 70px -15px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+}
+
+.notification-glass-modal-light {
+  background: linear-gradient(165deg var(--in-oklab), rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.97) 100%);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  box-shadow:
+    0 24px 60px -16px rgba(15, 23, 42, 0.24),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(15, 23, 42, 0.05);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.2) transparent;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .notification-glass-modal {
+    background: rgba(15, 23, 42, 0.98);
+  }
+  .notification-glass-modal-light {
+    background: rgba(255, 255, 255, 0.99);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .notification-glass-modal {
+    background: #0f172a;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .notification-glass-modal-light {
+    background: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .notification-glass-modal,
+  .notification-glass-modal-light {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .ios-glass-scroll-light {
@@ -1520,5 +1587,32 @@ dialog.root-native-dialog:not([open]) {
 
   .root-responsive-table tbody td.root-table-empty-cell::before {
     content: none;
+  }
+}
+
+/* Prevent iOS Safari & Chrome auto-zoom on focused form fields (computed font-size >= 16px) */
+@media (hover: none) and (pointer: coarse), (max-width: 1024px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="hidden"]):not([type="color"]),
+  textarea,
+  select,
+  [contenteditable="true"],
+  [contenteditable=""],
+  .swal2-input,
+  .swal2-textarea,
+  .swal2-select {
+    font-size: max(16px, 1rem, 1em);
+  }
+}
+
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="hidden"]):not([type="color"]),
+  textarea,
+  select,
+  [contenteditable="true"],
+  [contenteditable=""],
+  .swal2-input,
+  .swal2-textarea,
+  .swal2-select {
+    font-size: max(16px, 1rem, 1em);
   }
 }

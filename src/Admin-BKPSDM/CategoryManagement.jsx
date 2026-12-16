@@ -9,6 +9,7 @@ import { useAdminBkpsdmTheme } from './utils/adminBkpsdmTheme';
 import logoBuleleng from '../assets/logo-removebg-preview 1.png';
 import asnCorpuLogo from '../assets/ASN-CORPU.png';
 import { logout } from '../utils/auth';
+import { useModalEscape } from '../utils/useModalEscape';
 import { getCachedAdminData, setCachedAdminData } from './utils/adminPageCache';
 import {
   Users, LayoutDashboard, ShieldCheck, BarChart3, LogOut, Bell, Settings,
@@ -314,6 +315,8 @@ const AdminHeader = ({ setIsOpen, onNavigate }) => {
   });
       const [submitting, setSubmitting] = useState(false);
       const [errorMsg, setErrorMsg] = useState('');
+
+  useModalEscape(isModalOpen, () => setIsModalOpen(false), { disabled: submitting });
 
   useEffect(() => {
     if (!loading) {
@@ -711,7 +714,12 @@ const AdminHeader = ({ setIsOpen, onNavigate }) => {
 
     {/* Modal Add / Edit Category */}
     {isModalOpen && (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/55 backdrop-blur-md animate-in fade-in duration-200">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={editingCategory ? 'Edit Kategori Kursus' : 'Tambah Kategori Kursus Baru'}
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/55 backdrop-blur-md animate-in fade-in duration-200"
+      >
         <div className="ios-glass-modal rounded-[28px] max-w-lg w-full overflow-hidden text-slate-100">
           <div className="px-6 py-4 bg-white/[0.04] border-b border-white/[0.1] flex items-center justify-between">
                               <div className="flex items-center gap-3">
@@ -729,8 +737,10 @@ const AdminHeader = ({ setIsOpen, onNavigate }) => {
                               </div>
                               <button
                                 type="button"
-                                onClick={() => setIsModalOpen(false)}
-                                className="p-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.08] text-slate-300 hover:text-white transition-all cursor-pointer"
+                                onClick={() => !submitting && setIsModalOpen(false)}
+                                disabled={submitting}
+                                aria-label="Tutup modal kategori"
+                                className="p-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.08] text-slate-300 hover:text-white transition-all disabled:opacity-40 cursor-pointer"
                                 title="Tutup"
                               >
                                 <X className="w-5 h-5" />

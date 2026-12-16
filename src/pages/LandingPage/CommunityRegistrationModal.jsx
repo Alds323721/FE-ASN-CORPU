@@ -12,7 +12,8 @@ import {
   Loader2,
   RefreshCw,
   Search,
-  Check
+  Check,
+  Lock
 } from 'lucide-react';
 import api from '../../api/axios';
 import Swal from 'sweetalert2';
@@ -215,7 +216,7 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
       postData.append('nip_ketua', formData.nip_ketua);
       postData.append('nama_admin', formData.nama_admin);
       postData.append('nip_admin', formData.nip_admin);
-      postData.append('rumpun_jabatan', formData.rumpun_jabatan);
+      postData.append('rumpun_jabatan', 'JF');
       postData.append('jumlah_anggota', formData.jumlah_anggota);
       postData.append('deskripsi', formData.deskripsi || '');
       if (thumbnailFile) {
@@ -335,7 +336,7 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
                             setFormData((prev) => ({
                               ...prev,
                               nama_komunitas: item.nama_komunitas,
-                              rumpun_jabatan: item.rumpun_jabatan || prev.rumpun_jabatan
+                              rumpun_jabatan: 'JF'
                             }));
                             setIsDropdownOpen(false);
                             if (errors.nama_komunitas) setErrors((prev) => ({ ...prev, nama_komunitas: null }));
@@ -360,21 +361,24 @@ export default function CommunityRegistrationModal({ isOpen, onClose, onSuccess 
             {/* Rumpun Jabatan & Jumlah Anggota */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#1D315F] mb-1">
+                <label
+                  htmlFor="community-modal-rumpun-jabatan"
+                  className="block text-xs font-bold text-[#1D315F] mb-1"
+                >
                   Rumpun Jabatan <span className="text-red-500">*</span>
                 </label>
-                <select
-                  name="rumpun_jabatan"
-                  value={formData.rumpun_jabatan}
-                  onChange={handleInputChange}
-                  className="w-full px-3 py-2 text-xs sm:text-sm bg-gray-50/70 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#006A63]"
-                >
-                  <option value="JF">Jabatan Fungsional (JF)</option>
-                  <option value="JA">Jabatan Administrasi (JA)</option>
-                  <option value="JPT">Jabatan Pimpinan Tinggi (JPT)</option>
-                  <option value="JP">Jabatan Pelaksana (JP)</option>
-                  <option value="UMUM">Umum Seluruh ASN</option>
-                </select>
+                <div className="relative">
+                  <input
+                    id="community-modal-rumpun-jabatan"
+                    type="text"
+                    value="JF (Jabatan Fungsional)"
+                    readOnly
+                    aria-readonly="true"
+                    className="w-full px-3 py-2 pr-9 text-xs sm:text-sm font-medium text-[#1D315F] bg-gray-100/80 border border-gray-200 rounded-xl cursor-default focus:outline-none focus:ring-2 focus:ring-[#006A63]/20"
+                  />
+                  <Lock className="w-3.5 h-3.5 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                </div>
+                <input type="hidden" name="rumpun_jabatan" value="JF" />
               </div>
 
               <div>

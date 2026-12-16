@@ -2,11 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Users, UserCheck, Award, Briefcase, Upload, Image as ImageIcon,
   CheckCircle2, AlertCircle, X, Loader2, HelpCircle, ChevronDown,
-  Search, Check, RefreshCw, Sparkles, Building2, ShieldCheck
+  Search, Check, RefreshCw, Sparkles, Building2, ShieldCheck, Lock
 } from 'lucide-react';
 import api from '../../api/axios';
 import Swal from 'sweetalert2';
-import hiasanBalinese from '../../assets/Hiasan.png';
+import hiasanBalinese from '../../assets/Hiasan-optimized.webp';
 
 // Daftar cadangan nama master JF (sesuai database master JF BKPSDM) jika backend dalam mode luring
 const FALLBACK_MASTER_NAMES = [
@@ -393,7 +393,7 @@ export default function CommunityRegistrationSection() {
     setFormData(prev => ({
       ...prev,
       nama_komunitas: item.nama_komunitas,
-      rumpun_jabatan: item.rumpun_jabatan || 'JF'
+      rumpun_jabatan: 'JF'
     }));
     setIsDropdownOpen(false);
     setNameFilterSearch('');
@@ -512,7 +512,7 @@ export default function CommunityRegistrationSection() {
       payload.append('nip_ketua', formData.nip_ketua);
       payload.append('nama_admin', formData.nama_admin.trim());
       payload.append('nip_admin', formData.nip_admin);
-      payload.append('rumpun_jabatan', formData.rumpun_jabatan);
+      payload.append('rumpun_jabatan', 'JF');
       payload.append('jumlah_anggota', formData.jumlah_anggota);
       payload.append('deskripsi', formData.deskripsi.trim());
       payload.append('thumbnail', thumbnailFile);
@@ -589,7 +589,7 @@ export default function CommunityRegistrationSection() {
     <section id="form-register-komunitas" className="py-16 sm:py-24 bg-gradient-to-b from-[#EFF5F8] via-[#F4F9FB] to-white relative overflow-hidden select-none">
       {/* Authentic Balinese Decorative Watermark Accent */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl opacity-[0.045] pointer-events-none select-none">
-        <img src={hiasanBalinese} alt="" className="w-full h-auto object-contain" />
+        <img src={hiasanBalinese} alt="" width={960} height={271} loading="lazy" decoding="async" className="w-full h-auto object-contain" />
       </div>
 
       {/* Modern Digital Dot Grid Texture */}
@@ -724,24 +724,30 @@ export default function CommunityRegistrationSection() {
                   )}
                 </div>
 
-                {/* Rumpun Jabatan (Terkunci ke JF saat nama dipilih) */}
+                {/* Rumpun Jabatan (Statis terkunci ke JF) */}
                 <div>
-                  <label className="block text-xs sm:text-sm font-bold text-[#1D315F] mb-1.5">
+                  <label
+                    htmlFor="community-section-rumpun-jabatan"
+                    className="block text-xs sm:text-sm font-bold text-[#1D315F] mb-1.5"
+                  >
                     Rumpun Jabatan Komunitas <span className="text-rose-500">*</span>
                   </label>
-                  <select
-                    name="rumpun_jabatan"
-                    value={formData.rumpun_jabatan}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-gray-800 focus:outline-none focus:bg-white focus:border-[#006A63] focus:ring-2 focus:ring-[#006A63]/20 transition-all cursor-pointer"
-                  >
-                    <option value="JF">JF (Jabatan Fungsional)</option>
-                    <option value="JP">JP (Jabatan Pelaksana)</option>
-                    <option value="JA">JA (Jabatan Administrasi)</option>
-                    <option value="JPT">JPT (Jabatan Pimpinan Tinggi)</option>
-                    <option value="UMUM">UMUM (Terbuka untuk Seluruh Rumpun ASN)</option>
-                  </select>
-                  <p className="text-[11px] text-gray-400 mt-1">Terisi otomatis mengikuti rumpun nama komunitas yang dipilih.</p>
+                  <div className="relative">
+                    <input
+                      id="community-section-rumpun-jabatan"
+                      type="text"
+                      value="JF (Jabatan Fungsional)"
+                      readOnly
+                      aria-readonly="true"
+                      aria-describedby="community-section-rumpun-hint"
+                      className="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-200 bg-slate-100/80 text-sm font-medium text-[#1D315F] cursor-default focus:outline-none focus:ring-2 focus:ring-[#006A63]/20"
+                    />
+                    <Lock className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                  </div>
+                  <input type="hidden" name="rumpun_jabatan" value="JF" />
+                  <p id="community-section-rumpun-hint" className="text-[11px] text-slate-500 mt-1">
+                    Terkunci otomatis sebagai Jabatan Fungsional (JF) sesuai daftar komunitas.
+                  </p>
                 </div>
 
                 {/* Jumlah Anggota Awal */}
@@ -1030,8 +1036,8 @@ export default function CommunityRegistrationSection() {
                       </button>
                     </>
                   ) : (
-                    <div className="text-center p-3 text-slate-400">
-                      <ImageIcon className="w-8 h-8 mx-auto mb-1 stroke-1 text-slate-300" />
+                    <div className="text-center p-3 text-slate-600">
+                      <ImageIcon className="w-8 h-8 mx-auto mb-1 stroke-1 text-slate-500" />
                       <span className="text-[11px] font-medium">Belum ada foto sampul</span>
                     </div>
                   )}

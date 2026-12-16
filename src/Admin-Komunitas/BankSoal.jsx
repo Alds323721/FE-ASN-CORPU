@@ -14,6 +14,7 @@ import {
 import AdminKomunitasShell from '../components/layout/AdminKomunitasShell';
 import AnimatedNumber from './components/AnimatedCounter';
 import { GlassQuestionListSkeleton } from './components/GlassSkeletons';
+import { useModalEscape } from '../utils/useModalEscape';
 
 const BankSoal = ({ onNavigate, onLogout }) => {
   const [activeFilter, setActiveFilter] = useState('semua'); // 'semua', 'pilihan_ganda', 'benar_salah'
@@ -23,6 +24,8 @@ const BankSoal = ({ onNavigate, onLogout }) => {
   const [postTest, setPostTest] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+
+  useModalEscape(isAddModalOpen, () => setIsAddModalOpen(false));
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 5;
 
@@ -726,7 +729,12 @@ const BankSoal = ({ onNavigate, onLogout }) => {
 
       {/* Modal Tambah Soal */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 ui-glass-modal-backdrop">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Tambah Soal Post Test"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 ui-glass-modal-backdrop"
+        >
           <div className="ui-glass-modal max-w-xl w-full p-6 overflow-hidden space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-white/75 pb-4">
               <div>

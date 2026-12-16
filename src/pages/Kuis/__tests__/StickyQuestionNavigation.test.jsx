@@ -73,6 +73,8 @@ describe('Sticky Question Navigation & Status Tests', () => {
 
       const grid = container.querySelector('.grid-cols-5');
       expect(grid.className).toContain('overflow-y-auto');
+      expect(grid.className).toContain('p-1.5');
+      expect(grid.className).toContain('pr-2');
 
       // Verify questions 1 through 15 are rendered
       for (let i = 1; i <= 15; i++) {
@@ -110,6 +112,9 @@ describe('Sticky Question Navigation & Status Tests', () => {
       expect(bar.className).toContain('sticky');
       expect(bar.className).toContain('top-[65px]');
       expect(bar.className).toContain('z-30');
+
+      const scrollRow = bar.querySelector('.overflow-x-auto');
+      expect(scrollRow.className).toContain('p-1.5');
 
       // Check header and buttons
       expect(screen.getByText('Navigasi Soal (2/8)')).toBeDefined();

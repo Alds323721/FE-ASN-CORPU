@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Layers, Package, Clock, Video, Link2, PlayCircle, Globe, ExternalLink, Eye, CheckCircle2 } from 'lucide-react';
 import { getStorageUrl } from '../../../utils/url';
+import { useModalEscape } from '../../../utils/useModalEscape';
 
 const MaterialModal = ({
   isOpen,
@@ -14,10 +15,17 @@ const MaterialModal = ({
 }) => {
   const [showLivePreview, setShowLivePreview] = useState(false);
 
+  useModalEscape(Boolean(isOpen), onClose);
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 ui-glass-modal-backdrop">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={isEdit ? 'Edit Materi Pembelajaran' : 'Tambah Materi Pembelajaran'}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 ui-glass-modal-backdrop"
+    >
       <div className="ui-glass-modal max-w-xl w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto">
         <div className="flex justify-between items-center border-b border-slate-200/70 pb-3">
           <div>
@@ -28,7 +36,12 @@ const MaterialModal = ({
               <p className="text-xs text-[#475569]">Ubah detail atau berkas materi pada modul</p>
             )}
           </div>
-          <button type="button" onClick={onClose} className="text-[#475569] hover:text-[#1E293B] p-1 rounded-[8px] hover:bg-white/75 cursor-pointer">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Tutup modal materi"
+            className="text-[#475569] hover:text-[#1E293B] p-1 rounded-[8px] hover:bg-white/75 cursor-pointer"
+          >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>

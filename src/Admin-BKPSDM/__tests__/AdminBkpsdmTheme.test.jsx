@@ -208,4 +208,40 @@ describe('Admin BKPSDM Dark/Light Theme Switch', () => {
       styleEl.remove();
     }
   });
+
+  it('remaps opacity-suffixed sky, teal, amber, and emerald text classes to high-contrast colors in light mode', () => {
+    const lightCss = fs.readFileSync(path.resolve(__dirname, '../admin-bkpsdm-light.css'), 'utf8');
+    const styleEl = document.createElement('style');
+    styleEl.textContent = lightCss;
+    document.head.appendChild(styleEl);
+
+    const shell = document.createElement('div');
+    shell.className = 'admin-dashboard-container';
+    shell.setAttribute('data-admin-theme', 'light');
+    shell.innerHTML = `
+      <div class="bg-sky-400/10">
+        <div class="text-sky-200">Mekanisme Keamanan &amp; Validasi Otomatis:</div>
+        <ul class="text-sky-200/90">
+          <li>Maksimal 60 berkas sertifikat PDF</li>
+        </ul>
+      </div>
+      <p class="text-teal-200/80">Ekstrak ZIP</p>
+      <p class="text-teal-300/90">Status TTE</p>
+      <p class="text-amber-300/90">Gagal / Dilewati</p>
+      <p class="text-emerald-200/85">Siap Diproses</p>
+    `;
+    document.body.appendChild(shell);
+
+    try {
+      expect(window.getComputedStyle(shell.querySelector('.text-sky-200')).color).toBe('rgb(29, 78, 216)');
+      expect(window.getComputedStyle(shell.querySelector('.text-sky-200\\/90')).color).toBe('rgb(30, 58, 138)');
+      expect(window.getComputedStyle(shell.querySelector('.text-teal-200\\/80')).color).toBe('rgb(29, 78, 216)');
+      expect(window.getComputedStyle(shell.querySelector('.text-teal-300\\/90')).color).toBe('rgb(29, 78, 216)');
+      expect(window.getComputedStyle(shell.querySelector('.text-amber-300\\/90')).color).toBe('rgb(180, 83, 9)');
+      expect(window.getComputedStyle(shell.querySelector('.text-emerald-200\\/85')).color).toBe('rgb(21, 128, 61)');
+    } finally {
+      shell.remove();
+      styleEl.remove();
+    }
+  });
 });

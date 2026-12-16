@@ -133,19 +133,19 @@ const NotificationDropdown = forwardRef(function NotificationDropdown(
         panelLayout ? '' : 'inset-x-3 top-[4.25rem] sm:inset-x-auto sm:right-4 sm:w-[min(420px,calc(100%-2rem))] max-h-[calc(100dvh-5.5rem)]'
       } ${
         isDark
-          ? 'rounded-[22px] sm:rounded-[24px] ios-glass-modal text-slate-100'
+          ? 'rounded-[22px] sm:rounded-[24px] notification-glass-modal text-slate-100'
           : isKms
             ? 'rounded-2xl bg-white border border-[#E5E7EB] shadow-xl text-[#111827]'
-            : 'rounded-[22px] sm:rounded-[24px] ios-glass-modal-light text-slate-900'
+            : 'rounded-[22px] sm:rounded-[24px] notification-glass-modal-light text-slate-900'
       }`}
     >
       <div
         className={`shrink-0 px-4 py-3.5 border-b ${
           isDark
-            ? 'bg-white/[0.04] border-white/[0.1]'
+            ? 'bg-slate-900/50 border-white/[0.1]'
             : isKms
               ? 'bg-[#F8FAFC] border-[#E5E7EB]'
-              : 'bg-white/40 border-slate-900/[0.08]'
+              : 'bg-white/70 border-slate-200/80'
         }`}
       >
         <div className="flex items-center justify-between gap-2">
@@ -238,10 +238,10 @@ const NotificationDropdown = forwardRef(function NotificationDropdown(
         <div
           className={`shrink-0 px-4 py-3 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 ${
             isDark
-              ? 'bg-teal-400/10 border-white/[0.1] backdrop-blur-md'
+              ? 'bg-teal-500/[0.12] border-white/[0.1]'
               : isKms
                 ? 'bg-[#F0F9FF] border-[#BAE6FD]'
-                : 'bg-teal-500/[0.08] border-teal-500/20 backdrop-blur-md'
+                : 'bg-teal-50/90 border-teal-200/75'
           }`}
         >
           <div className="flex items-start gap-2.5 min-w-0">
@@ -280,10 +280,10 @@ const NotificationDropdown = forwardRef(function NotificationDropdown(
 
       {permissionState === 'denied' && (
         <div
-          className={`shrink-0 px-4 py-2.5 border-b text-xs backdrop-blur-md ${
+          className={`shrink-0 px-4 py-2.5 border-b text-xs ${
             isDark
               ? 'bg-amber-400/15 border-amber-300/25 text-amber-200'
-              : 'bg-amber-500/10 border-amber-500/25 text-amber-900'
+              : 'bg-amber-50/95 border-amber-300/70 text-amber-900'
           }`}
         >
           Izin Web Push diblokir di browser. Notifikasi tetap tersimpan dan dapat dilihat pada daftar di bawah.
@@ -377,14 +377,14 @@ const NotificationDropdown = forwardRef(function NotificationDropdown(
                   className={`px-4 py-3.5 transition-colors ${
                     isDark
                       ? isUnread
-                        ? 'bg-teal-400/[0.08] hover:bg-teal-400/[0.14]'
+                        ? 'bg-teal-400/[0.10] hover:bg-teal-400/[0.16]'
                         : 'bg-transparent hover:bg-white/[0.05]'
                       : isKms
                         ? isUnread
                           ? 'bg-[#F0F9FF]/70 hover:bg-[#F0F9FF]'
                           : 'bg-white hover:bg-[#F8FAFC]'
                         : isUnread
-                          ? 'bg-teal-500/[0.07] hover:bg-teal-500/[0.12]'
+                          ? 'bg-teal-50/75 hover:bg-teal-50'
                           : 'bg-transparent hover:bg-slate-900/[0.03]'
                   }`}
                 >
@@ -532,10 +532,10 @@ const NotificationDropdown = forwardRef(function NotificationDropdown(
         <div
           className={`shrink-0 px-4 py-2.5 border-t text-center ${
             isDark
-              ? 'bg-white/[0.03] border-white/[0.1]'
+              ? 'bg-slate-900/50 border-white/[0.1]'
               : isKms
                 ? 'bg-[#F8FAFC] border-[#E5E7EB]'
-                : 'bg-white/40 border-slate-900/[0.08]'
+                : 'bg-white/75 border-slate-200/80'
           }`}
         >
           <button

@@ -16,6 +16,7 @@ const SearchableCommunitySelect = ({
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const containerRef = useRef(null);
+  const triggerButtonRef = useRef(null);
   const searchInputRef = useRef(null);
   const dropdownId = useId();
 
@@ -45,14 +46,19 @@ const SearchableCommunitySelect = ({
   }, []);
 
   useEffect(() => {
+    if (!isOpen) return undefined;
+
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape' && isOpen) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
         setIsOpen(false);
+        triggerButtonRef.current?.focus();
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
   }, [isOpen]);
 
   useEffect(() => {
@@ -91,6 +97,7 @@ const SearchableCommunitySelect = ({
       style={{ colorScheme: isDark ? 'dark' : 'light' }}
     >
       <button
+        ref={triggerButtonRef}
         type="button"
         id={dropdownId}
         aria-haspopup="listbox"

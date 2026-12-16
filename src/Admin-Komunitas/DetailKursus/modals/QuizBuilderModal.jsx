@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useId } from 'react';
 import {
   X, BookOpen, Grid, Layers, Star, Trash2, Plus, RefreshCw, AlertCircle
 } from 'lucide-react';
 import CrosswordBoard from '../../../components/CrosswordBoard';
 import DragDropQuiz from '../../../components/DragDropQuiz';
+import { useModalEscape } from '../../../utils/useModalEscape';
 
 const QuizBuilderModal = ({
   isOpen,
@@ -38,10 +39,28 @@ const QuizBuilderModal = ({
   handleDeleteQuiz,
   handleSaveQuiz
 }) => {
+  useModalEscape(Boolean(isOpen && targetQuizModule), onClose);
+  const dragDropFieldId = useId();
+  const dragDropDistractorsId = `${dragDropFieldId}-distractors`;
+  const dragDropDistractorsHintId = `${dragDropFieldId}-distractors-hint`;
+  const dragDropWeightId = `${dragDropFieldId}-weight`;
+
   if (!isOpen || !targetQuizModule) return null;
 
+  const modalTitleLabel =
+    targetQuizType === 'pre_test'
+      ? `Kelola Pre-Test Materi: ${targetQuizMateri?.judul_materi || ''}`
+      : targetQuizType === 'kuis_berbobot'
+      ? `Kelola Kuis Nilai Berbobot: ${targetQuizModule.judul_modul}`
+      : `Kelola Kuis Evaluasi: ${targetQuizModule.judul_modul}`;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 ui-glass-modal-backdrop">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={modalTitleLabel}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 ui-glass-modal-backdrop"
+    >
       <div className="ui-glass-modal max-w-5xl w-full p-6 sm:p-7 space-y-5 max-h-[92vh] overflow-y-auto overflow-x-hidden">
         <div className="flex justify-between items-center border-b border-slate-200/70 pb-3">
           <div>
@@ -77,7 +96,12 @@ const QuizBuilderModal = ({
                 : 'Konfigurasi soal evaluasi pemahaman modul (Pilihan Ganda, TTS, Drag & Drop, atau Pilihan Berbobot).'}
             </p>
           </div>
-          <button type="button" onClick={onClose} className="text-[#475569] hover:text-[#1E293B] p-1 rounded-[8px] hover:bg-white/75 cursor-pointer">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Tutup modal kuis"
+            className="text-[#475569] hover:text-[#1E293B] p-1 rounded-[8px] hover:bg-white/75 cursor-pointer"
+          >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
@@ -565,40 +589,50 @@ const QuizBuilderModal = ({
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                <div className="sm:col-span-8">
-                  <label className="block text-xs font-bold text-[#1E293B] mb-1">
-                    Pilihan Pengecoh / Tambahan (Opsional)
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Contoh: loyalitas, adaptif, kompeten (pisahkan dengan koma)"
-                    value={newDragDropItem.distractors}
-                    onChange={(e) => setNewDragDropItem({ ...newDragDropItem, distractors: e.target.value })}
-                    className="w-full h-10 px-3.5 bg-white/85 border border-slate-300/80 rounded-[10px] text-xs text-[#1E293B] focus:bg-white focus:ring-2 focus:ring-[#1D4ED8]/25 focus:outline-none"
-                  />
-                  <span className="text-[10px] text-[#475569] mt-0.5 block">Kata pengecoh untuk memperkaya pilihan</span>
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-x-3 gap-y-0 sm:gap-y-1">
+                <label
+                  htmlFor={dragDropDistractorsId}
+                  className="block text-xs font-bold text-[#1E293B] mb-1 sm:mb-0 sm:col-start-1 sm:col-span-8 sm:row-start-1 sm:self-end"
+                >
+                  Pilihan Pengecoh / Tambahan (Opsional)
+                </label>
+                <input
+                  id={dragDropDistractorsId}
+                  type="text"
+                  aria-describedby={dragDropDistractorsHintId}
+                  placeholder="Contoh: loyalitas, adaptif, kompeten (pisahkan dengan koma)"
+                  value={newDragDropItem.distractors}
+                  onChange={(e) => setNewDragDropItem({ ...newDragDropItem, distractors: e.target.value })}
+                  className="w-full h-10 px-3.5 bg-white/85 border border-slate-300/80 rounded-[10px] text-xs text-[#1E293B] focus:bg-white focus:ring-2 focus:ring-[#1D4ED8]/25 focus:outline-none sm:col-start-1 sm:col-span-8 sm:row-start-2"
+                />
+                <span
+                  id={dragDropDistractorsHintId}
+                  className="text-[10px] text-[#475569] mt-0.5 sm:mt-0 block sm:col-start-1 sm:col-span-8 sm:row-start-3"
+                >
+                  Kata pengecoh untuk memperkaya pilihan
+                </span>
 
-                <div className="sm:col-span-2">
-                  <label className="block text-xs font-bold text-[#1E293B] mb-1">Bobot Nilai</label>
-                  <input
-                    type="number"
-                    min="1"
-                    value={newDragDropItem.bobot_nilai}
-                    onChange={(e) => setNewDragDropItem({ ...newDragDropItem, bobot_nilai: Number(e.target.value) })}
-                    className="w-full h-10 px-3.5 bg-white/85 border border-slate-300/80 rounded-[10px] text-xs font-bold text-[#1E40AF]"
-                  />
-                </div>
+                <label
+                  htmlFor={dragDropWeightId}
+                  className="block text-xs font-bold text-[#1E293B] mt-3 mb-1 sm:mt-0 sm:mb-0 sm:col-start-9 sm:col-span-2 sm:row-start-1 sm:self-end"
+                >
+                  Bobot Nilai
+                </label>
+                <input
+                  id={dragDropWeightId}
+                  type="number"
+                  min="1"
+                  value={newDragDropItem.bobot_nilai}
+                  onChange={(e) => setNewDragDropItem({ ...newDragDropItem, bobot_nilai: Number(e.target.value) })}
+                  className="w-full h-10 px-3.5 bg-white/85 border border-slate-300/80 rounded-[10px] text-xs font-bold text-[#1E40AF] focus:bg-white focus:ring-2 focus:ring-[#1D4ED8]/25 focus:outline-none sm:col-start-9 sm:col-span-2 sm:row-start-2"
+                />
 
-                <div className="sm:col-span-2">
-                  <button
-                    type="submit"
-                    className="w-full h-10 bg-[#1D4ED8] text-white rounded-[10px] text-xs font-bold hover:bg-[#1E40AF] transition-colors flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
-                  >
-                    <Plus className="w-4 h-4" aria-hidden="true" /> Simpan Soal
-                  </button>
-                </div>
+                <button
+                  type="submit"
+                  className="w-full h-10 mt-3 sm:mt-0 bg-[#1D4ED8] text-white rounded-[10px] text-xs font-bold hover:bg-[#1E40AF] transition-colors flex items-center justify-center gap-1.5 shadow-sm cursor-pointer sm:col-start-11 sm:col-span-2 sm:row-start-2"
+                >
+                  <Plus className="w-4 h-4" aria-hidden="true" /> Simpan Soal
+                </button>
               </div>
             </form>
 

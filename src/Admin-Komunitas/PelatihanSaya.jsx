@@ -15,10 +15,13 @@ import {
 import AdminKomunitasShell from '../components/layout/AdminKomunitasShell';
 import SearchableCommunitySelect from '../components/SearchableCommunitySelect';
 import { validateThumbnailFile } from '../utils/imageValidation';
+import { useModalEscape } from '../utils/useModalEscape';
+import { useAdminKomunitasTheme } from './utils/adminKomunitasTheme';
 import AnimatedNumber from './components/AnimatedCounter';
 import { GlassCourseGridSkeleton } from './components/GlassSkeletons';
 
 const PelatihanSaya = ({ onNavigate, onLogout }) => {
+  const { isDark } = useAdminKomunitasTheme();
   const [activeTab, setActiveTab] = useState('Aktif');
   const [toastMessage, setToastMessage] = useState('');
 
@@ -39,6 +42,12 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
   });
   const [courseThumbnailFile, setCourseThumbnailFile] = useState(null);
   const [courseThumbnailPreview, setCourseThumbnailPreview] = useState('');
+
+  useModalEscape(showCreateModal, () => {
+    setShowCreateModal(false);
+    setCourseThumbnailFile(null);
+    setCourseThumbnailPreview('');
+  });
 
   const handleCourseThumbnailChange = (e) => {
     const file = e.target.files?.[0];
@@ -429,9 +438,14 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
 
       {/* Modal Buat Pelatihan */}
       {showCreateModal && (
-        <div className="fixed inset-0 ui-glass-modal-backdrop z-50 flex items-center justify-center p-4">
-          <div className="ui-glass-modal max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
-            <div className="flex justify-between items-center mb-5 pb-3 border-b border-white/75">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Buat Pelatihan Baru"
+          className="fixed inset-0 ui-glass-modal-backdrop z-50 flex items-center justify-center p-4"
+        >
+          <div className="ui-glass-modal max-w-lg w-full max-h-[90dvh] flex flex-col overflow-hidden">
+            <div className="shrink-0 px-6 py-4 border-b border-slate-200/80 flex justify-between items-center gap-3">
               <h2 className="text-lg font-bold text-[#1E293B]">Buat Pelatihan Baru</h2>
               <button 
                 type="button"
@@ -441,190 +455,193 @@ const PelatihanSaya = ({ onNavigate, onLogout }) => {
                   setCourseThumbnailFile(null);
                   setCourseThumbnailPreview('');
                 }} 
-                className="text-[#475569] hover:text-[#1E293B] hover:bg-white/70 p-1.5 rounded-[10px] transition-colors cursor-pointer"
+                className="min-h-10 min-w-10 inline-flex items-center justify-center text-[#475569] hover:text-[#1E293B] hover:bg-white/70 rounded-[10px] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
             
-            <form onSubmit={handleCreateCourse} className="space-y-4">
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">
-                  Komunitas Penyelenggara <span className="text-red-500">*</span>
-                </label>
-                <SearchableCommunitySelect
-                  komunitasList={komunitasList}
-                  value={formData.komunitas_id}
-                  onChange={(komunitasId) => {
-                    const selected = komunitasList.find(k => String(k.komunitas_id) === String(komunitasId));
-                    setFormData({
-                      ...formData,
-                      komunitas_id: komunitasId,
-                      memerlukan_tte: selected?.memerlukan_tte ? true : formData.memerlukan_tte
-                    });
-                  }}
-                  placeholder="Pilih atau cari komunitas..."
-                  required
-                />
-              </div>
-              
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Judul Pelatihan</label>
-                <input 
-                  type="text" 
-                  required
-                  value={formData.judul_pembelajaran}
-                  onChange={e => setFormData({...formData, judul_pembelajaran: e.target.value})}
-                  className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500"
-                  placeholder="Contoh: Etika Birokrasi Modern"
-                />
-              </div>
-
-              {/* Upload Thumbnail Kursus */}
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">
-                  Gambar Sampul Kursus <span className="text-gray-400 text-xs font-normal">(Opsional, Maks. 2 MB)</span>
-                </label>
-                {courseThumbnailPreview ? (
-                  <div className="relative rounded-lg overflow-hidden border border-gray-200 h-36 bg-gray-50 flex items-center justify-center">
-                    <img 
-                      src={courseThumbnailPreview} 
-                      alt="Pratinjau gambar sampul" 
-                      className="w-full h-full object-cover"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleRemoveCourseThumbnail}
-                      className="absolute top-2 right-2 p-1.5 bg-red-600 hover:bg-red-700 text-white rounded-full shadow-md transition-colors cursor-pointer"
-                      title="Hapus Gambar Sampul"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ) : (
-                  <label className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-4 cursor-pointer hover:border-teal-600 hover:bg-teal-50/30 transition-all text-center">
-                    <Upload className="w-6 h-6 text-gray-400 mb-1" />
-                    <span className="text-xs font-semibold text-gray-700">Unggah Gambar Sampul</span>
-                    <span className="text-[11px] text-gray-500 mt-0.5">Format: JPG, PNG, WEBP (Maksimal 2 MB)</span>
-                    <input
-                      type="file"
-                      accept="image/png,image/jpeg,image/jpg,image/webp"
-                      onChange={handleCourseThumbnailChange}
-                      className="hidden"
-                    />
+            <form onSubmit={handleCreateCourse} className="flex flex-col flex-1 min-h-0">
+              <div className={`flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-5 space-y-4 ${isDark ? 'ios-glass-scroll' : 'ios-glass-scroll-light'}`}>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1">
+                    Komunitas Penyelenggara <span className="text-red-500">*</span>
                   </label>
-                )}
-              </div>
+                  <SearchableCommunitySelect
+                    komunitasList={komunitasList}
+                    value={formData.komunitas_id}
+                    theme={isDark ? 'dark' : 'light'}
+                    onChange={(komunitasId) => {
+                      const selected = komunitasList.find(k => String(k.komunitas_id) === String(komunitasId));
+                      setFormData({
+                        ...formData,
+                        komunitas_id: komunitasId,
+                        memerlukan_tte: selected?.memerlukan_tte ? true : formData.memerlukan_tte
+                      });
+                    }}
+                    placeholder="Pilih atau cari komunitas..."
+                    required
+                  />
+                </div>
+                
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1">Judul Pelatihan</label>
+                  <input 
+                    type="text" 
+                    required
+                    value={formData.judul_pembelajaran}
+                    onChange={e => setFormData({...formData, judul_pembelajaran: e.target.value})}
+                    className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500"
+                    placeholder="Contoh: Etika Birokrasi Modern"
+                  />
+                </div>
 
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Kategori</label>
-                <select 
-                  required
-                  value={formData.kategori_id || formData.kategori}
-                  onChange={e => {
-                    const selectedVal = e.target.value;
-                    const catObj = categories.find(c => String(c.kategori_id) === String(selectedVal) || c.nama_kategori === selectedVal);
-                    setFormData({
-                      ...formData,
-                      kategori_id: catObj ? catObj.kategori_id : '',
-                      kategori: catObj ? catObj.nama_kategori : selectedVal
-                    });
-                  }}
-                  className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500"
-                >
-                  {categories.length > 0 ? (
-                    categories.map(c => (
-                      <option key={c.kategori_id} value={c.kategori_id}>
-                        {c.nama_kategori}
-                      </option>
-                    ))
+                {/* Upload Thumbnail Kursus */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1">
+                    Gambar Sampul Kursus <span className="text-slate-500 text-xs font-normal">(Opsional, Maks. 2 MB)</span>
+                  </label>
+                  {courseThumbnailPreview ? (
+                    <div className="relative rounded-lg overflow-hidden border border-gray-200 h-36 bg-gray-50 flex items-center justify-center">
+                      <img 
+                        src={courseThumbnailPreview} 
+                        alt="Pratinjau gambar sampul" 
+                        className="w-full h-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleRemoveCourseThumbnail}
+                        className="absolute top-2 right-2 p-1.5 bg-red-600 hover:bg-red-700 text-white rounded-full shadow-md transition-colors cursor-pointer"
+                        title="Hapus Gambar Sampul"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   ) : (
-                    <>
-                      <option value="Pengembangan Kompetensi">Pengembangan Kompetensi</option>
-                      <option value="Pendidikan Antikorupsi (KPK)">Pendidikan Antikorupsi (KPK)</option>
-                      <option value="Manajemen ASN">Manajemen ASN</option>
-                      <option value="Teknologi Informasi">Teknologi Informasi</option>
-                      <option value="Pelayanan Publik">Pelayanan Publik</option>
-                    </>
+                    <label className="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-4 cursor-pointer hover:border-teal-600 hover:bg-teal-50/30 transition-all text-center">
+                      <Upload className="w-6 h-6 text-slate-500 mb-1" />
+                      <span className="text-xs font-semibold text-gray-700">Unggah Gambar Sampul</span>
+                      <span className="text-[11px] text-gray-500 mt-0.5">Format: JPG, PNG, WEBP (Maksimal 2 MB)</span>
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/jpg,image/webp"
+                        onChange={handleCourseThumbnailChange}
+                        className="hidden"
+                      />
+                    </label>
                   )}
-                </select>
-              </div>
+                </div>
 
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Capaian Pembelajaran (Target)</label>
-                <textarea 
-                  required
-                  rows="3"
-                  value={formData.capaian_pembelajaran}
-                  onChange={e => setFormData({...formData, capaian_pembelajaran: e.target.value})}
-                  className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500"
-                  placeholder="Tuliskan kompetensi yang dicapai peserta setelah menyelesaikan pelatihan"
-                ></textarea>
-              </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1">Kategori</label>
+                  <select 
+                    required
+                    value={formData.kategori_id || formData.kategori}
+                    onChange={e => {
+                      const selectedVal = e.target.value;
+                      const catObj = categories.find(c => String(c.kategori_id) === String(selectedVal) || c.nama_kategori === selectedVal);
+                      setFormData({
+                        ...formData,
+                        kategori_id: catObj ? catObj.kategori_id : '',
+                        kategori: catObj ? catObj.nama_kategori : selectedVal
+                      });
+                    }}
+                    className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500"
+                  >
+                    {categories.length > 0 ? (
+                      categories.map(c => (
+                        <option key={c.kategori_id} value={c.kategori_id}>
+                          {c.nama_kategori}
+                        </option>
+                      ))
+                    ) : (
+                      <>
+                        <option value="Pengembangan Kompetensi">Pengembangan Kompetensi</option>
+                        <option value="Pendidikan Antikorupsi (KPK)">Pendidikan Antikorupsi (KPK)</option>
+                        <option value="Manajemen ASN">Manajemen ASN</option>
+                        <option value="Teknologi Informasi">Teknologi Informasi</option>
+                        <option value="Pelayanan Publik">Pelayanan Publik</option>
+                      </>
+                    )}
+                  </select>
+                </div>
 
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Nilai Kelulusan (0-100)</label>
-                <input 
-                  type="number" 
-                  required
-                  min="0" max="100"
-                  value={formData.nilai_kelulusan}
-                  onChange={e => setFormData({...formData, nilai_kelulusan: e.target.value})}
-                  className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500"
-                />
-              </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1">Capaian Pembelajaran (Target)</label>
+                  <textarea 
+                    required
+                    rows="3"
+                    value={formData.capaian_pembelajaran}
+                    onChange={e => setFormData({...formData, capaian_pembelajaran: e.target.value})}
+                    className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500"
+                    placeholder="Tuliskan kompetensi yang dicapai peserta setelah menyelesaikan pelatihan"
+                  ></textarea>
+                </div>
 
-              {/* Opsi Request Akses */}
-              <div className="bg-[#EFF6FF]/75 border border-white/90 rounded-[14px] p-4 transition-all">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex-1">
-                    <label htmlFor="butuh_persetujuan" className="text-sm font-bold text-[#1E293B] cursor-pointer flex items-center gap-2">
-                      <Lock className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
-                      Perlu Permintaan Akses
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-1">Nilai Kelulusan (0-100)</label>
+                  <input 
+                    type="number" 
+                    required
+                    min="0" max="100"
+                    value={formData.nilai_kelulusan}
+                    onChange={e => setFormData({...formData, nilai_kelulusan: e.target.value})}
+                    className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-teal-500"
+                  />
+                </div>
+
+                {/* Opsi Request Akses */}
+                <div className="bg-[#EFF6FF]/75 border border-blue-200/80 rounded-[14px] p-4 transition-all">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex-1 min-w-0">
+                      <label htmlFor="butuh_persetujuan" className="text-sm font-bold text-[#1E293B] cursor-pointer flex items-start gap-2">
+                        <Lock className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>Perlu Permintaan Akses</span>
+                      </label>
+                      <p className="text-xs text-[#475569] mt-1 leading-relaxed">
+                        Jika diaktifkan, peserta harus meminta akses ke kursus ini terlebih dahulu. Anda (Admin Komunitas) yang akan memvalidasi dan menyetujui sebelum peserta dapat membuka materi kursus.
+                      </p>
+                    </div>
+                    <label className="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+                      <input 
+                        id="butuh_persetujuan"
+                        type="checkbox" 
+                        checked={formData.butuh_persetujuan || false}
+                        onChange={e => setFormData({...formData, butuh_persetujuan: e.target.checked})}
+                        className="sr-only peer"
+                      />
+                      <div className="w-11 h-6 bg-slate-200 peer-focus-visible:ring-2 peer-focus-visible:ring-[#1D4ED8] peer-focus-visible:ring-offset-2 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1D4ED8]"></div>
                     </label>
-                    <p className="text-xs text-[#475569] mt-1 leading-relaxed">
-                      Jika diaktifkan, peserta harus meminta akses ke kursus ini terlebih dahulu. Anda (Admin Komunitas) yang akan memvalidasi dan menyetujui sebelum peserta dapat membuka materi kursus.
-                    </p>
                   </div>
-                  <label className="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
-                    <input 
-                      id="butuh_persetujuan"
-                      type="checkbox" 
-                      checked={formData.butuh_persetujuan || false}
-                      onChange={e => setFormData({...formData, butuh_persetujuan: e.target.checked})}
-                      className="sr-only peer"
-                    />
-                    <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1D4ED8]"></div>
-                  </label>
+                </div>
+
+                {/* Opsi Sertifikat Ber-TTE (BSrE & 2 Halaman) */}
+                <div className="bg-[#EFF6FF]/75 border border-blue-200/80 rounded-[14px] p-4 transition-all">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex-1 min-w-0">
+                      <label htmlFor="memerlukan_tte" className="text-sm font-bold text-[#1E293B] cursor-pointer flex items-start gap-2">
+                        <Award className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>Sertifikat Ber-TTE Resmi B-Sign (2 Halaman &amp; Lampiran JP)</span>
+                      </label>
+                      <p className="text-xs text-[#475569] mt-1 leading-relaxed">
+                        Jika diaktifkan, sertifikat kelulusan kursus ini memiliki masa tunggu 3 hari untuk penandatanganan elektronik resmi B-Sign BSrE dan memuat rincian materi dan JP pada Halaman 2.
+                      </p>
+                    </div>
+                    <label className="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
+                      <input 
+                        id="memerlukan_tte"
+                        type="checkbox" 
+                        checked={formData.memerlukan_tte || false}
+                        onChange={e => setFormData({ ...formData, memerlukan_tte: e.target.checked })}
+                        className="sr-only peer" 
+                      />
+                      <div className="w-11 h-6 bg-slate-200 peer-focus-visible:ring-2 peer-focus-visible:ring-[#1D4ED8] peer-focus-visible:ring-offset-2 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1D4ED8]"></div>
+                    </label>
+                  </div>
                 </div>
               </div>
 
-              {/* Opsi Sertifikat Ber-TTE (BSrE & 2 Halaman) */}
-              <div className="bg-[#EFF6FF]/75 border border-white/90 rounded-[14px] p-4 transition-all">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex-1">
-                    <label htmlFor="memerlukan_tte" className="text-sm font-bold text-[#1E293B] cursor-pointer flex items-center gap-2">
-                      <Award className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
-                      Sertifikat Ber-TTE Resmi B-Sign (2 Halaman & Lampiran JP)
-                    </label>
-                    <p className="text-xs text-[#475569] mt-1 leading-relaxed">
-                      Jika diaktifkan, sertifikat kelulusan kursus ini memiliki masa tunggu 3 hari untuk penandatanganan elektronik resmi B-Sign BSrE dan memuat rincian materi dan JP pada Halaman 2.
-                    </p>
-                  </div>
-                  <label className="relative inline-flex items-center cursor-pointer shrink-0 mt-0.5">
-                    <input 
-                      id="memerlukan_tte"
-                      type="checkbox" 
-                      checked={formData.memerlukan_tte || false}
-                      onChange={e => setFormData({ ...formData, memerlukan_tte: e.target.checked })}
-                      className="sr-only peer" 
-                    />
-                    <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1D4ED8]"></div>
-                  </label>
-                </div>
-              </div>
-
-              <div className="pt-4 flex gap-3">
+              <div className="shrink-0 px-6 py-4 border-t border-slate-200/80 flex gap-3">
                 <button 
                   type="button" 
                   onClick={() => {

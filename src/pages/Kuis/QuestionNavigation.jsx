@@ -62,7 +62,7 @@ export function MobileQuestionBar({
           {answeredCount}/{totalQuestions} Terjawab
         </span>
       </div>
-      <div className="flex items-center gap-1.5 overflow-x-auto py-1 px-0.5 no-scrollbar scroll-smooth">
+      <div className="flex items-center gap-2 overflow-x-auto p-1.5 no-scrollbar scroll-smooth">
         {questions.map((num) => {
           const isCurrent = num === currentQuestion;
           const isFlagged = Array.isArray(flaggedQuestions) && flaggedQuestions.includes(num);
@@ -114,7 +114,7 @@ export default function QuestionNavigation({
         </span>
       </div>
 
-      <div className="grid grid-cols-5 gap-2 overflow-y-auto pr-1">
+      <div className="grid grid-cols-5 gap-2.5 overflow-y-auto p-1.5 pr-2">
         {questions.map((num) => {
           const isCurrent = num === currentQuestion;
           const isFlagged = Array.isArray(flaggedQuestions) && flaggedQuestions.includes(num);
@@ -142,19 +142,19 @@ export default function QuestionNavigation({
       {/* Legend / Status Indikator di bagian bawah card navigasi */}
       <div className="mt-4 pt-3 border-t border-gray-100 shrink-0 grid grid-cols-2 gap-2 text-[11px] text-gray-600 font-medium">
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-[#006A63] ring-1 ring-[#006A63]"></span>
+          <span className="w-3 h-3 shrink-0 rounded bg-[#006A63] ring-1 ring-[#006A63]"></span>
           <span>Aktif</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-[#3FCDC1]"></span>
+          <span className="w-3 h-3 shrink-0 rounded bg-[#3FCDC1]"></span>
           <span>Terjawab</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-[#F59E0B]"></span>
+          <span className="w-3 h-3 shrink-0 rounded bg-[#F59E0B]"></span>
           <span>Ragu-ragu</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-white border border-gray-300"></span>
+          <span className="w-3 h-3 shrink-0 rounded bg-white border border-gray-300"></span>
           <span>Belum Dijawab</span>
         </div>
       </div>

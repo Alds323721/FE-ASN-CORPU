@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, ImageIcon, Upload } from 'lucide-react';
+import { useModalEscape } from '../../../utils/useModalEscape';
 
 const ModuleModal = ({
   isOpen,
@@ -13,16 +14,28 @@ const ModuleModal = ({
   handleModuleThumbnailChange,
   handleSaveModule
 }) => {
+  useModalEscape(Boolean(isOpen), onClose);
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 ui-glass-modal-backdrop">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={isEditing ? 'Edit Modul Pembelajaran' : 'Tambah Modul Pembelajaran'}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 ui-glass-modal-backdrop"
+    >
       <div className="ui-glass-modal max-w-lg w-full p-6 space-y-4">
         <div className="flex justify-between items-center border-b border-slate-200/70 pb-3">
           <h3 className="font-bold text-[#1E293B] text-base">
             {isEditing ? 'Edit Modul Pembelajaran' : 'Tambah Modul Pembelajaran'}
           </h3>
-          <button type="button" onClick={onClose} className="text-[#475569] hover:text-[#1E293B] p-1 rounded-[8px] hover:bg-white/75 cursor-pointer">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Tutup modal modul"
+            className="text-[#475569] hover:text-[#1E293B] p-1 rounded-[8px] hover:bg-white/75 cursor-pointer"
+          >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>

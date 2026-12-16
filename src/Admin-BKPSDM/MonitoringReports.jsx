@@ -10,6 +10,7 @@ import { useAdminBkpsdmTheme } from './utils/adminBkpsdmTheme';
 import logoBuleleng from '../assets/logo-removebg-preview 1.png';
 import asnCorpuLogo from '../assets/ASN-CORPU.png';
 import { logout } from '../utils/auth';
+import { useModalEscape } from '../utils/useModalEscape';
 import { getCachedAdminData, setCachedAdminData } from './utils/adminPageCache';
 import {
   Users, LayoutDashboard, ShieldCheck, BarChart3, LogOut, Bell, Settings,
@@ -1290,6 +1291,11 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
   // State Modal Preview Sertifikat Ber-TTE
   const [isPreviewCertModalOpen, setIsPreviewCertModalOpen] = useState(false);
   const [previewCertData, setPreviewCertData] = useState(null);
+
+  useModalEscape(isImportModalOpen, () => setIsImportModalOpen(false), {
+    disabled: isUploadingImport || isExtractingZip,
+  });
+  useModalEscape(isSummaryModalOpen && Boolean(importSummaryResult), () => setIsSummaryModalOpen(false));
 
   const fetchCourseParticipants = async (courseId) => {
     if (!courseId) {
@@ -3151,7 +3157,12 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
   {/* Modal Unggah Berkas Sertifikat TTE (B-Sign) */ }
   {
     isImportModalOpen && (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/55 backdrop-blur-md animate-in fade-in duration-200">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Unggah Sertifikat TTE B-Sign"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/55 backdrop-blur-md animate-in fade-in duration-200"
+      >
         <div className="ios-glass-modal rounded-[28px] w-full max-w-xl overflow-hidden flex flex-col max-h-[92vh] text-slate-100 font-urbanist animate-in fade-in zoom-in duration-200">
           {/* Header */}
           <div className="p-5 border-b border-white/[0.1] flex items-center justify-between bg-white/[0.04] text-white shrink-0">
@@ -3168,6 +3179,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
               type="button"
               onClick={() => !isUploadingImport && setIsImportModalOpen(false)}
               disabled={isUploadingImport}
+              aria-label="Tutup modal unggah sertifikat TTE"
               className="text-slate-300 hover:text-white p-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.08] transition-all disabled:opacity-40 cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -3475,7 +3487,12 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
       const failedFilesCount = importSummaryResult.failed_count ?? importSummaryResult.summary?.total_gagal ?? (importSummaryResult.failures?.length || 0);
 
       return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/55 backdrop-blur-md animate-in fade-in duration-200">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Ringkasan Hasil Impor TTE"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/55 backdrop-blur-md animate-in fade-in duration-200"
+        >
           <div className="ios-glass-modal rounded-[28px] w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh] text-slate-100 font-urbanist animate-in fade-in zoom-in duration-200">
             {/* Header */}
             <div className="p-5 border-b border-white/[0.1] flex items-center justify-between bg-white/[0.04] text-white shrink-0">
@@ -3491,6 +3508,7 @@ const MonitoringReports = ({ onNavigate, onLogout }) => {
               <button
                 type="button"
                 onClick={() => setIsSummaryModalOpen(false)}
+                aria-label="Tutup ringkasan impor TTE"
                 className="text-slate-300 hover:text-white p-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.08] transition-all cursor-pointer"
               >
                 <X className="w-5 h-5" />
