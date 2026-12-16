@@ -4,6 +4,7 @@ import adminKomunitasDarkBg from '../../assets/Gemini_Generated_Image-optimized.
 import AdminKomunitasSidebar from './AdminKomunitasSidebar';
 import AdminKomunitasHeader from './AdminKomunitasHeader';
 import { useAdminKomunitasTheme } from '../../Admin-Komunitas/utils/adminKomunitasTheme';
+import '../../Admin-Komunitas/admin-komunitas-dark.css';
 
 const AdminKomunitasShell = ({
   activeMenu = 'admin-komunitas',

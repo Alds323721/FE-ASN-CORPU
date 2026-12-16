@@ -245,7 +245,7 @@ function App() {
     return 'dashboard';
   })
   const [kmsLocation, setKmsLocation] = useState(() => `${window.location.pathname}${window.location.search}`)
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(() => !(currentRoute === 'portal' || (!isAuthenticated() && currentRoute === 'lms')))
   const [isTransitioning, setIsTransitioning] = useState(false)
   const [showLoginSuccess, setShowLoginSuccess] = useState(false)
   const [sessionTimeoutAlert, setSessionTimeoutAlert] = useState(false)

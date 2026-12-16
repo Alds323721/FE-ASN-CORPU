@@ -1,15 +1,15 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import LandingNavbar from './LandingPage/LandingNavbar';
 import HeroSection from './LandingPage/HeroSection';
-import CategoriesSection from './LandingPage/CategoriesSection';
-import CommunityRegistrationSection from './LandingPage/CommunityRegistrationSection';
-import NewsSection from './LandingPage/NewsSection';
-import HowItWorksSection from './LandingPage/HowItWorksSection';
-import LandingFooter from './LandingPage/LandingFooter';
 import { ChevronUp } from 'lucide-react';
 import { isAuthenticated } from '../utils/auth';
 
 const AuthModal = lazy(() => import('./LandingPage/AuthModal'));
+const CategoriesSection = lazy(() => import('./LandingPage/CategoriesSection'));
+const CommunityRegistrationSection = lazy(() => import('./LandingPage/CommunityRegistrationSection'));
+const NewsSection = lazy(() => import('./LandingPage/NewsSection'));
+const HowItWorksSection = lazy(() => import('./LandingPage/HowItWorksSection'));
+const LandingFooter = lazy(() => import('./LandingPage/LandingFooter'));
 
 export default function LandingPage({ onLogin, onNavigate, onLogout }) {
   const [showAuth, setShowAuth] = useState(false);
@@ -61,31 +61,33 @@ export default function LandingPage({ onLogin, onNavigate, onLogout }) {
           onSearch={handleSearch}
         />
         
-        {/* Kategori Pelatihan */}
-        <div id="kategori-pelatihan" className="scroll-reveal">
-          <CategoriesSection onSelectCategory={(catTitle) => handleSearch(catTitle)} />
-        </div>
-        
-        {/* Formulir Pendaftaran Komunitas (Mekanisme Lama) */}
-        <div id="pendaftaran-komunitas" className="scroll-reveal">
-          <CommunityRegistrationSection />
-        </div>
-        
-        {/* Berita Terbaru */}
-        <div className="scroll-reveal">
-          <NewsSection />
-        </div>
-        
-        {/* Cara Kerja Platform */}
-        <div className="scroll-reveal">
-          <HowItWorksSection 
-            onLoginClick={() => handleAuthClick('dashboard')} 
-            onExploreCourses={() => {
-              const el = document.getElementById('kategori-pelatihan');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-          />
-        </div>
+        <Suspense fallback={<div className="min-h-[400px]" aria-hidden="true" />}>
+          {/* Kategori Pelatihan */}
+          <div id="kategori-pelatihan" className="scroll-reveal">
+            <CategoriesSection onSelectCategory={(catTitle) => handleSearch(catTitle)} />
+          </div>
+          
+          {/* Formulir Pendaftaran Komunitas (Mekanisme Lama) */}
+          <div id="pendaftaran-komunitas" className="scroll-reveal">
+            <CommunityRegistrationSection />
+          </div>
+          
+          {/* Berita Terbaru */}
+          <div className="scroll-reveal">
+            <NewsSection />
+          </div>
+          
+          {/* Cara Kerja Platform */}
+          <div className="scroll-reveal">
+            <HowItWorksSection 
+              onLoginClick={() => handleAuthClick('dashboard')} 
+              onExploreCourses={() => {
+                const el = document.getElementById('kategori-pelatihan');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+            />
+          </div>
+        </Suspense>
       </main>
 
       {/* Floating Back-to-Top Button */}
@@ -102,7 +104,9 @@ export default function LandingPage({ onLogin, onNavigate, onLogout }) {
       )}
 
       {/* Footer dengan Logo LAN RI */}
-      <LandingFooter onFooterLinkClick={handleAuthClick} />
+      <Suspense fallback={null}>
+        <LandingFooter onFooterLinkClick={handleAuthClick} />
+      </Suspense>
 
       {/* 2-Panel Auth Modal untuk Login LMS */}
       {showAuth && (

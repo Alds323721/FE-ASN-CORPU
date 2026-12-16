@@ -1459,8 +1459,7 @@ body:has(.admin-komunitas-shell) .swal2-popup .swal2-html-container {
   }
 }
 
-@import "./Admin-BKPSDM/admin-bkpsdm-light.css";
-@import "./Admin-Komunitas/admin-komunitas-dark.css";
+/* Admin theme styles are imported directly inside AdminBkpsdmProfile and AdminKomunitasShell for code splitting. */
 
 /* Native Modal Dialog Scroll Containment & Backdrop (modern-web-guidance) */
 dialog:modal {

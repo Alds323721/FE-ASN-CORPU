@@ -108,14 +108,14 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
           <div className="lg:col-span-6 space-y-3 sm:space-y-6 text-left z-20 pt-1 sm:pt-4 lg:pt-0 pr-3 sm:pr-4 lg:pr-8 xl:pr-10">
 
             {/* Teks "Selamat Datang di" asli dengan font Courgette (Sejajar dengan Judul di Bawahnya) */}
-            <div key={`welcome-${heroReentryKey}`} className="block animate-entrance-slide-right [animation-delay:100ms] text-left">
+            <div key={`welcome-${heroReentryKey}`} className="block text-left">
               <span className="font-courgette text-[#1D315F] text-[1.08rem] sm:text-xl md:text-2xl lg:text-[1.75rem] xl:text-[2.15rem] 2xl:text-[2.5rem] leading-tight select-none drop-shadow-xs block font-normal tracking-normal -mb-1 sm:-mb-2">
                 Selamat Datang di
               </span>
             </div>
 
             {/* Judul Besar: BULELENG ASN CORPORATE UNIVERSITY (Mobile & Desktop) */}
-            <h1 className="text-[1.02rem] sm:text-2xl md:text-3xl lg:text-[2.15rem] xl:text-[2.65rem] 2xl:text-[3.25rem] font-black tracking-tight leading-[1.18] sm:leading-[1.1] text-[#1D315F] animate-entrance-slide-up [animation-delay:220ms] max-w-[240px] xs:max-w-[270px] sm:max-w-[350px] md:max-w-[420px] lg:max-w-none">
+            <h1 className="text-[1.02rem] sm:text-2xl md:text-3xl lg:text-[2.15rem] xl:text-[2.65rem] 2xl:text-[3.25rem] font-black tracking-tight leading-[1.18] sm:leading-[1.1] text-[#1D315F] max-w-[240px] xs:max-w-[270px] sm:max-w-[350px] md:max-w-[420px] lg:max-w-none">
               <span className="text-[#D97706]">BULELENG</span>{' '}
               <span>ASN</span>
               <br />
@@ -123,7 +123,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
             </h1>
 
             {/* Sub-judul Sesuai Gambar Banner - Responsif & Berjarak Aman dari List Kuning Arch Pojok Kanan Atas */}
-            <p className="text-gray-600 text-xs sm:text-sm md:text-base lg:text-[15px] xl:text-base leading-relaxed max-w-[240px] xs:max-w-[270px] sm:max-w-[340px] md:max-w-[420px] lg:max-w-md xl:max-w-xl font-medium animate-entrance-slide-up [animation-delay:340ms]">
+            <p className="text-gray-600 text-xs sm:text-sm md:text-base lg:text-[15px] xl:text-base leading-relaxed max-w-[240px] xs:max-w-[270px] sm:max-w-[340px] md:max-w-[420px] lg:max-w-md xl:max-w-xl font-medium">
               Sistem Pembelajaran Pengembangan Kompetensi secara Terintegrasi bagi Aparatur Sipil Negara di Lingkungan Pemerintah Kabupaten Buleleng
             </p>
 
@@ -394,7 +394,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
             {/* Slogan ASN KOMPETEN BULELENG PATEN DIPERBESAR */}
             <div
               key={`slogan-${heroReentryKey}`}
-              className="relative z-20 self-center lg:self-end pr-4 sm:pr-8 lg:pr-10 pt-3 sm:pt-4 mb-2 animate-entrance-slogan [animation-delay:380ms]"
+              className="relative z-20 self-center lg:self-end pr-4 sm:pr-8 lg:pr-10 pt-3 sm:pt-4 mb-2"
             >
               <img
                 src={sloganWhiteImg}
@@ -407,7 +407,7 @@ export default function HeroSection({ onAuthClick, onKmsClick }) {
             </div>
 
             {/* Foto Tim 4 ASN Buleleng Transparan Cutout */}
-            <div className="relative z-10 w-full flex justify-end items-end mt-auto -mr-3 sm:-mr-5 lg:-mr-7 xl:-mr-9 -mb-1 sm:-mb-2 lg:-mb-[8px] xl:-mb-[11px] animate-entrance-team [animation-delay:500ms]">
+            <div className="relative z-10 w-full flex justify-end items-end mt-auto -mr-3 sm:-mr-5 lg:-mr-7 xl:-mr-9 -mb-1 sm:-mb-2 lg:-mb-[8px] xl:-mb-[11px]">
               <div className="relative w-full lg:w-[104%] xl:w-[108%] 2xl:w-[110%]">
                 <img
                   src={asnTeamImg}

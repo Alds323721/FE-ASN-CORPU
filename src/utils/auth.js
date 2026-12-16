@@ -1,7 +1,3 @@
-import Swal from 'sweetalert2';
-import api from '../api/axios';
-import { removeCurrentFcmToken } from '../services/pushNotificationService';
-
 export const AUTH_KEYS = [
   'access_token',
   'token',
@@ -259,6 +255,7 @@ export const promptLmsExit = async ({ onSwitchToPortal, onTotalLogout } = {}) =>
 
   lmsExitDialogOpen = true;
   try {
+    const { default: Swal } = await import('sweetalert2');
     const result = await Swal.fire({
       title: 'Keluar dari LMS?',
       text: 'Pilih pindah ke Portal Utama jika ingin membuka KMS tanpa login ulang, atau keluar total dari seluruh sesi.',
@@ -307,6 +304,7 @@ export const logout = async (navigateCallback) => {
 
     ssoLogoutDialogOpen = true;
     try {
+      const { default: Swal } = await import('sweetalert2');
       const result = await Swal.fire({
         title: 'Keluar dari Sesi SSO',
         text: 'Pilih keluar dari layanan CORPU saja atau keluar total dari seluruh layanan SSO SANG BULELENG.',
@@ -330,6 +328,10 @@ export const logout = async (navigateCallback) => {
       let redirectUrl = '/';
 
       try {
+        const [{ default: api }, { removeCurrentFcmToken }] = await Promise.all([
+          import('../api/axios'),
+          import('../services/pushNotificationService'),
+        ]);
         await removeCurrentFcmToken().catch(() => {});
         const response = await api.post('/sso/logout', { mode });
         if (response?.data?.redirect_url) {
@@ -349,6 +351,10 @@ export const logout = async (navigateCallback) => {
 
   // Opsional: Beritahu backend untuk revoke token secara fire-and-forget
   try {
+    const [{ removeCurrentFcmToken }, { default: api }] = await Promise.all([
+      import('../services/pushNotificationService'),
+      import('../api/axios'),
+    ]);
     removeCurrentFcmToken().catch(() => {});
     api.post('/logout').catch(() => {});
   } catch (e) {}

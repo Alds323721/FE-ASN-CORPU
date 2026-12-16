@@ -14,6 +14,7 @@ import {
 } from '../utils/auth';
 import NotificationBell from './NotificationBell';
 import { useAdminBkpsdmTheme } from '../Admin-BKPSDM/utils/adminBkpsdmTheme';
+import '../Admin-BKPSDM/admin-bkpsdm-light.css';
 
 const AdminBkpsdmProfile = ({ currentUser, onNavigate, variant = 'sidebar', theme = 'default' }) => {
   const { isLight: isBkpsdmLight } = useAdminBkpsdmTheme();

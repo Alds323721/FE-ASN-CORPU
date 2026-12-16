@@ -49,27 +49,39 @@ describe('PageSpeed Insights Optimizations', () => {
     vi.clearAllMocks();
   });
 
-  it('sets lang="id", meta description, resized favicon, and deferred admin fonts in index.html', () => {
+  it('sets lang="id", meta description, resized favicon, and deferred font links in index.html', () => {
     const html = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
     expect(html).toContain('<html lang="id">');
     expect(html).toMatch(/<meta\s+name="description"\s+content="[^"]{40,}"/i);
     expect(html).toContain('href="/favicon-asn-corpu.png"');
+    expect(html).toMatch(/fonts\.googleapis\.com\/css2[^"]*"[^>]*media="print"/);
     expect(html).toMatch(/db\.onlinewebfonts\.com[^"]*Sk-Modernist"[^>]*media="print"/);
     expect(html).toMatch(/db\.onlinewebfonts\.com[^"]*Stretch\+Pro"[^>]*media="print"/);
   });
 
-  it('removes duplicate external font @import rules and avoids opacity: 0.15 in scrollRevealBidirectional', () => {
+  it('removes duplicate external font @import and Admin CSS @import rules, and avoids opacity: 0.15 in scrollRevealBidirectional', () => {
     const css = fs.readFileSync(path.join(ROOT_DIR, 'src/index.css'), 'utf8');
     expect(css).not.toMatch(/@import\s+url\(['"]https:\/\/fonts\.googleapis\.com/);
     expect(css).not.toMatch(/@import\s+url\(['"]https:\/\/db\.onlinewebfonts\.com/);
+    expect(css).not.toContain('admin-bkpsdm-light.css');
+    expect(css).not.toContain('admin-komunitas-dark.css');
     const match = css.match(/@keyframes\s+scrollRevealBidirectional\s*\{[\s\S]*?\n\s{4}\}/);
     expect(match?.[0]).toBeTruthy();
     expect(match?.[0]).not.toContain('opacity: 0.15');
   });
 
-  it('uses h1 and h2 without skipped h4 headings and marks HeroSection LCP images with fetchPriority="high" and explicit dimensions', () => {
+  it('keeps auth.js free of static sweetalert2, axios, and pushNotificationService imports', () => {
+    const authSrc = fs.readFileSync(path.join(ROOT_DIR, 'src/utils/auth.js'), 'utf8');
+    expect(authSrc).not.toMatch(/^import\s+.*from\s+['"]sweetalert2['"]/m);
+    expect(authSrc).not.toMatch(/^import\s+.*from\s+['"]\.\.\/api\/axios['"]/m);
+    expect(authSrc).not.toMatch(/^import\s+.*from\s+['"]\.\.\/services\/pushNotificationService['"]/m);
+  });
+
+  it('uses h1 and h2 without skipped h4 headings, renders hero LCP immediately without opacity:0 entrance delays, and marks LCP images', () => {
     const { container } = render(<HeroSection />);
+    const h1 = container.querySelector('h1');
     expect(container.querySelectorAll('h1').length).toBe(1);
+    expect(h1?.className).not.toContain('animate-entrance-slide-up');
     expect(container.querySelectorAll('h2').length).toBe(12);
     expect(container.querySelectorAll('h4').length).toBe(0);
 
@@ -83,6 +95,7 @@ describe('PageSpeed Insights Optimizations', () => {
 
     const highPriorityImgs = imgs.filter((img) => img.getAttribute('fetchpriority') === 'high');
     expect(highPriorityImgs.length).toBe(2);
+    expect(container.innerHTML).not.toContain('animate-entrance-team');
   });
 
   it('sets explicit width/height on LandingNavbar and Footer logos and fixes Footer copyright contrast', () => {
