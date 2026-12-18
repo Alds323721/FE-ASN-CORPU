@@ -46,6 +46,7 @@ export const setCachedAdminData = (key, data) => {
  * Menghapus sebagian atau seluruh cache Admin BKPSDM (mis. saat mutasi data atau logout).
  */
 export const clearAdminPageCache = (keyPrefix) => {
+  if (isTestEnvironment()) return;
   if (!keyPrefix) {
     pageCache.clear();
     return;

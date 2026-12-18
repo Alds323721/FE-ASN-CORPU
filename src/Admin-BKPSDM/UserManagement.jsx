@@ -10,7 +10,7 @@ import { useAdminBkpsdmTheme } from './utils/adminBkpsdmTheme';
 import logoBuleleng from '../assets/logo-removebg-preview 1.png';
 import asnCorpuLogo from '../assets/ASN-CORPU.png';
 import { getUser, getActiveRole, setActiveRole, logout } from '../utils/auth';
-import { getCachedAdminData, setCachedAdminData } from './utils/adminPageCache';
+import { getCachedAdminData, setCachedAdminData, clearAdminPageCache } from './utils/adminPageCache';
 import {
   Users, BookOpen, MessageSquare, Award, CheckCircle,
   TrendingUp, TrendingDown, ArrowRight, LayoutDashboard,
@@ -789,6 +789,7 @@ const UserManagement = ({ onNavigate, onLogout }) => {
       }
 
       await api.post('/admin-bkpsdm/pengguna', payload);
+      clearAdminPageCache('monitoring-reports');
       closeAddModal();
       fetchUsers();
       Toast.fire({
@@ -849,6 +850,7 @@ const UserManagement = ({ onNavigate, onLogout }) => {
         }
       }
 
+      clearAdminPageCache('monitoring-reports');
       closeEditModal();
       fetchUsers();
       Toast.fire({
