@@ -727,20 +727,21 @@
 /* SweetAlert2 Light Frosted Glassmorphism Overrides when Admin BKPSDM is in Light Mode */
 body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-container:not(.system-swal-container):not(.swal2-backdrop-hide):has(> .swal2-popup:not(.swal2-toast)),
 body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-container.swal2-container:not(.swal2-backdrop-hide):has(> .swal2-popup:not(.swal2-toast)) {
-  background: rgba(15, 23, 42, 0.28) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  background: rgba(15, 23, 42, 0.42) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
 }
 
 body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-popup:not(.system-swal-popup):not(.swal2-toast),
 body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-popup.swal2-popup {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.90) 0%, rgba(248, 250, 252, 0.96) 100%) !important;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.98) 100%) !important;
   backdrop-filter: blur(24px) saturate(165%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
   border: 1px solid rgba(255, 255, 255, 0.94) !important;
   border-radius: 24px !important;
   box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
   color: #1e293b !important;
+  color-scheme: light;
 }
 
 body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-popup.swal2-toast:not(.system-swal-toast),
@@ -796,6 +797,32 @@ body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-popup
   border: 1px solid #cbd5e1 !important;
   border-radius: 12px !important;
   color: #1e293b !important;
+  box-shadow: none !important;
+}
+
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-popup:not(.system-swal-popup) .swal2-input::placeholder,
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-popup:not(.system-swal-popup) .swal2-textarea::placeholder,
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-popup .swal2-input::placeholder,
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-popup .swal2-textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-popup:not(.system-swal-popup) .swal2-input:focus,
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-popup:not(.system-swal-popup) .swal2-textarea:focus,
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-popup:not(.system-swal-popup) .swal2-select:focus,
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-popup .swal2-input:focus,
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-popup .swal2-textarea:focus,
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-popup .swal2-select:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16) !important;
+}
+
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-popup:not(.system-swal-popup) .swal2-validation-message,
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-popup .swal2-validation-message {
+  background: #fef2f2 !important;
+  color: #991b1b !important;
+  border: 1px solid #fecaca !important;
 }
 
 body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-popup:not(.system-swal-popup) .swal2-input-label,
@@ -827,6 +854,7 @@ body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-confi
   border-color: #1e40af !important;
 }
 
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-popup:not(.system-swal-popup) .swal2-confirm.admin-swal-confirm-danger,
 body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-confirm-danger {
   background: #dc2626 !important;
   color: #ffffff !important;
@@ -834,6 +862,7 @@ body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-confi
   box-shadow: 0 6px 18px -4px rgba(220, 38, 38, 0.3) !important;
 }
 
+body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-popup:not(.system-swal-popup) .swal2-confirm.admin-swal-confirm-danger:hover,
 body:has(.admin-dashboard-container[data-admin-theme="light"]) .admin-swal-confirm-danger:hover {
   background: #b91c1c !important;
   border-color: #b91c1c !important;

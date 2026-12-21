@@ -244,4 +244,43 @@ describe('Admin BKPSDM Dark/Light Theme Switch', () => {
       styleEl.remove();
     }
   });
+
+  it('hardens Admin BKPSDM SweetAlert2 opacity, blur, padding, textarea styling, and danger button specificity in dark and light modes', () => {
+    const indexCss = fs.readFileSync(path.resolve(__dirname, '../../index.css'), 'utf8');
+    const lightCss = fs.readFileSync(path.resolve(__dirname, '../admin-bkpsdm-light.css'), 'utf8');
+
+    const darkSwalSection = indexCss.slice(
+      indexCss.indexOf('/* Apple iOS Dark Glassmorphism for SweetAlert2 Modals & Toasts inside Admin BKPSDM */'),
+      indexCss.indexOf('/* Admin BKPSDM Page Switch Component Motion')
+    );
+
+    expect(darkSwalSection).toContain('rgba(2, 6, 23, 0.78)');
+    expect(darkSwalSection).toContain('backdrop-filter: blur(16px)');
+    expect(darkSwalSection).toContain('rgba(15, 23, 42, 0.95)');
+    expect(darkSwalSection).toContain('backdrop-filter: blur(36px)');
+    expect(darkSwalSection).toContain('color-scheme: dark;');
+    expect(darkSwalSection).toContain('padding: 1.75rem 1.75rem 1.5rem !important;');
+    expect(darkSwalSection).toContain('background: rgba(30, 41, 59, 0.92) !important;');
+    expect(darkSwalSection).toContain('padding: 0.875rem 1rem !important;');
+    expect(darkSwalSection).toContain('width: 100% !important;');
+    expect(darkSwalSection).toContain('box-sizing: border-box !important;');
+    expect(darkSwalSection).toContain('color: #94a3b8 !important;');
+    expect(darkSwalSection).toContain(
+      'body:has(.admin-dashboard-container) .swal2-popup:not(.system-swal-popup) .swal2-confirm.admin-swal-confirm-danger'
+    );
+
+    // Ensure no !important font-size override breaks the global iOS >= 16px anti-zoom rule
+    expect(darkSwalSection).not.toMatch(/\.swal2-(input(?!-label)|textarea|select)[^}]*font-size\s*:/);
+
+    const lightSwalSection = lightCss.slice(
+      lightCss.indexOf('/* SweetAlert2 Light Frosted Glassmorphism Overrides')
+    );
+    expect(lightSwalSection).toContain('rgba(15, 23, 42, 0.42)');
+    expect(lightSwalSection).toContain('color-scheme: light;');
+    expect(lightSwalSection).toContain('.swal2-validation-message');
+    expect(lightSwalSection).toContain('.swal2-textarea::placeholder');
+    expect(lightSwalSection).toContain(
+      'body:has(.admin-dashboard-container[data-admin-theme="light"]) .swal2-popup:not(.system-swal-popup) .swal2-confirm.admin-swal-confirm-danger'
+    );
+  });
 });
