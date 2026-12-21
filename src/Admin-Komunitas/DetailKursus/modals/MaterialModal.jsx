@@ -562,6 +562,7 @@ const MaterialModal = ({
                   id="materi-durasi-menit"
                   type="number"
                   min="1"
+                  max="10080"
                   required
                   value={form.durasi_menit ?? 15}
                   onChange={(e) => {
@@ -575,6 +576,7 @@ const MaterialModal = ({
                   }}
                   className="w-full px-3.5 py-2 bg-white/85 border border-slate-300/80 rounded-[10px] text-sm text-[#1E293B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8]"
                 />
+                <p className="text-[11px] text-[#475569] mt-1">Minimal 1 menit, maksimal 10.080 menit (7 hari).</p>
               </div>
               <div>
                 <label htmlFor="materi-sifat-wajib" className="block text-xs font-bold text-[#475569] uppercase tracking-wider mb-1">
@@ -600,6 +602,7 @@ const MaterialModal = ({
                 id="materi-durasi-menit"
                 type="number"
                 min="1"
+                max="10080"
                 required
                 value={form.durasi_menit ?? 15}
                 onChange={(e) => {
@@ -613,6 +616,7 @@ const MaterialModal = ({
                 }}
                 className="w-full px-3.5 py-2 bg-white/85 border border-slate-300/80 rounded-[10px] text-sm text-[#1E293B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:border-[#1D4ED8]"
               />
+              <p className="text-[11px] text-[#475569] mt-1">Minimal 1 menit, maksimal 10.080 menit (7 hari).</p>
             </div>
           )}
 
@@ -658,6 +662,7 @@ const MaterialModal = ({
                         id="waktu-muncul-tombol-menit"
                         type="number"
                         min="1"
+                        max="10080"
                         required
                         value={form.durasi_menit ?? 15}
                         onChange={(e) => {

@@ -20,6 +20,9 @@ import DragDropQuiz from '../components/DragDropQuiz';
 
 import AdminKomunitasShell from '../components/layout/AdminKomunitasShell';
 import { validateThumbnailFile } from '../utils/imageValidation';
+import { getFriendlyErrorMessage } from '../utils/errorMessages';
+
+const MAX_MATERI_DURASI_MENIT = 10080;
 
 import CourseBasicInfoCard from './DetailKursus/components/CourseBasicInfoCard';
 import CourseSyllabusSection from './DetailKursus/components/CourseSyllabusSection';
@@ -708,8 +711,23 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       return;
     }
 
+    const rawCreateDurasi = materialForm.durasi_menit;
+    const parsedCreateDurasi =
+      rawCreateDurasi === '' || rawCreateDurasi === null || rawCreateDurasi === undefined
+        ? 15
+        : Number(rawCreateDurasi);
+    if (!Number.isInteger(parsedCreateDurasi) || parsedCreateDurasi < 1 || parsedCreateDurasi > MAX_MATERI_DURASI_MENIT) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Durasi Belajar Tidak Valid',
+        text: 'Estimasi durasi belajar harus berupa angka bulat antara 1 sampai 10.080 menit (7 hari). Silakan periksa kembali isian Anda.',
+        confirmButtonColor: '#1D4ED8'
+      });
+      return;
+    }
+
     try {
-      const normalizedDurasi = Math.max(1, parseInt(materialForm.durasi_menit, 10) || 15);
+      const normalizedDurasi = parsedCreateDurasi;
       const formData = new FormData();
       formData.append('judul_materi', materialForm.judul_materi);
       formData.append('deskripsi', materialForm.deskripsi || '');
@@ -855,10 +873,10 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       fetchCourseData();
     } catch (error) {
       console.error('Error creating material:', error);
-      const errorMsg =
-        error.response?.data?.message ||
-        (error.response?.data?.errors && Object.values(error.response.data.errors).flat().join('\n')) ||
-        'Terjadi kesalahan saat mengunggah materi.';
+      const errorMsg = getFriendlyErrorMessage(
+        error,
+        'Maaf, terjadi kendala saat mengunggah materi pembelajaran. Silakan periksa kembali isian Anda atau coba beberapa saat lagi.'
+      );
       Swal.fire({
         icon: 'error',
         title: 'Gagal Mengunggah Materi',
@@ -898,7 +916,10 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       Swal.fire({
         icon: 'error',
         title: 'Gagal Menghapus Materi',
-        text: error.response?.data?.message || 'Gagal menghapus materi.',
+        text: getFriendlyErrorMessage(
+          error,
+          'Maaf, terjadi kendala saat menghapus materi pembelajaran. Silakan coba kembali beberapa saat lagi.'
+        ),
         confirmButtonColor: '#1D4ED8'
       });
     }
@@ -943,6 +964,21 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       return;
     }
 
+    const rawEditDurasi = editMaterialForm.durasi_menit;
+    const parsedEditDurasi =
+      rawEditDurasi === '' || rawEditDurasi === null || rawEditDurasi === undefined
+        ? 15
+        : Number(rawEditDurasi);
+    if (!Number.isInteger(parsedEditDurasi) || parsedEditDurasi < 1 || parsedEditDurasi > MAX_MATERI_DURASI_MENIT) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Durasi Belajar Tidak Valid',
+        text: 'Estimasi durasi belajar harus berupa angka bulat antara 1 sampai 10.080 menit (7 hari). Silakan periksa kembali isian Anda.',
+        confirmButtonColor: '#1D4ED8'
+      });
+      return;
+    }
+
     if (course?.status === 'dipublikasikan') {
       const confirmResult = await Swal.fire({
         title: 'Pembaruan Materi Katalog',
@@ -967,7 +1003,7 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
     }
 
     try {
-      const normalizedDurasi = Math.max(1, parseInt(editMaterialForm.durasi_menit, 10) || 15);
+      const normalizedDurasi = parsedEditDurasi;
       const formData = new FormData();
       formData.append('judul_materi', editMaterialForm.judul_materi);
       formData.append('deskripsi', editMaterialForm.deskripsi || '');
@@ -1093,10 +1129,10 @@ const DetailKursus = ({ onNavigate, onLogout }) => {
       fetchCourseData();
     } catch (error) {
       console.error('Error updating material:', error);
-      const errorMsg =
-        error.response?.data?.message ||
-        (error.response?.data?.errors && Object.values(error.response.data.errors).flat().join('\n')) ||
-        'Terjadi kesalahan saat memperbarui materi.';
+      const errorMsg = getFriendlyErrorMessage(
+        error,
+        'Maaf, terjadi kendala saat memperbarui materi pembelajaran. Silakan periksa kembali isian Anda atau coba beberapa saat lagi.'
+      );
       Swal.fire({
         icon: 'error',
         title: 'Gagal Memperbarui Materi',
