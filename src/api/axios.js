@@ -62,7 +62,6 @@ const api = axios.create({
     headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'ngrok-skip-browser-warning': 'true'
     }
 });
 
@@ -77,6 +76,10 @@ api.interceptors.request.use(
         const activeRole = localStorage.getItem('active_role');
         if (activeRole) {
             config.headers['X-Active-Role'] = activeRole;
+        }
+
+        if (String(config.baseURL || api.defaults.baseURL || '').includes('ngrok-free.app')) {
+            config.headers['ngrok-skip-browser-warning'] = 'true';
         }
 
         if (config.data instanceof FormData) {
