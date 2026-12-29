@@ -29,7 +29,6 @@ vi.mock('../../../context/LanguageContext', () => ({
 import HeroSection from '../HeroSection';
 import LandingNavbar from '../LandingNavbar';
 import NewsSection from '../NewsSection';
-import CommunityRegistrationSection from '../CommunityRegistrationSection';
 import Footer from '../../../components/Footer';
 
 const ROOT_DIR = path.resolve(__dirname, '../../../..');
@@ -127,13 +126,6 @@ describe('PageSpeed Insights Optimizations', () => {
     labels.forEach((label) => {
       expect(label).toMatch(/^Baca berita:\s+\S+/);
     });
-  });
-
-  it('improves contrast for empty thumbnail placeholder text in CommunityRegistrationSection', async () => {
-    render(<CommunityRegistrationSection />);
-    const placeholderText = await screen.findByText('Belum ada foto sampul');
-    expect(placeholderText.parentElement?.className).toContain('text-slate-600');
-    expect(placeholderText.parentElement?.className).not.toContain('text-slate-400');
   });
 
   it('provides a valid Markdown public/llms.txt starting with an H1 heading', () => {

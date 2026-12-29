@@ -7,8 +7,7 @@ import {
   Scale,
   Banknote,
   UserPlus,
-  ShieldCheck,
-  ArrowRight
+  ShieldCheck
 } from 'lucide-react';
 import ScrollReveal from '../../components/ScrollReveal';
 import hiasanBalinese from '../../assets/Hiasan-optimized.webp';
@@ -84,15 +83,7 @@ export default function CategoriesSection({ onSelectCategory }) {
   const handleCardClick = (title) => {
     if (onSelectCategory) {
       onSelectCategory(title);
-    } else {
-      const el = document.getElementById('pendaftaran-komunitas');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
-  };
-
-  const handleCommunityScroll = () => {
-    const el = document.getElementById('pendaftaran-komunitas');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -111,7 +102,7 @@ export default function CategoriesSection({ onSelectCategory }) {
         {/* Section Header */}
         <ScrollReveal animation="fade-up" className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1D315F] tracking-tight leading-tight">
-            Komunitas & Kategori Pelatihan
+            Kategori Pelatihan
           </h2>
           <p className="text-gray-600 text-xs sm:text-sm md:text-base mt-2.5 leading-relaxed font-medium">
             Pilih topik pelatihan sesuai rumpun jabatan dan kebutuhan kompetensi kerja Anda di Pemkab Buleleng.
@@ -160,29 +151,6 @@ export default function CategoriesSection({ onSelectCategory }) {
             );
           })}
         </div>
-
-        {/* Bottom Banner Prompt (Samakan dengan Section Berita) */}
-        <ScrollReveal animation="fade-up" delay={200} className="mt-10 sm:mt-12">
-          <div className="p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-[#1D315F] via-[#10306E] to-[#006A63] text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl border border-white/10">
-            <div className="flex items-center gap-3.5 text-center sm:text-left">
-              <div className="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0 border border-white/20 shadow-xs">
-                <Users className="w-5.5 h-5.5 text-amber-300" />
-              </div>
-              <div>
-                <h4 className="text-sm sm:text-base font-bold text-white">Ingin Mendaftarkan Komunitas Belajar?</h4>
-                <p className="text-xs sm:text-sm text-blue-100/80 font-normal">Daftarkan komunitas belajar Anda sebagai wadah diskusi dan pengembangan kompetensi ASN.</p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={handleCommunityScroll}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#1D315F] hover:bg-amber-300 hover:text-[#1D315F] font-bold text-xs sm:text-sm transition-all duration-200 shrink-0 shadow-md cursor-pointer"
-            >
-              <span>Daftarkan Komunitas</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </ScrollReveal>
 
       </div>
     </section>

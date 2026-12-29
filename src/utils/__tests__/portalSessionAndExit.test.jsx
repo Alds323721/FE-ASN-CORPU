@@ -17,7 +17,6 @@ vi.mock('../../pages/LandingPage/AuthModal', () => ({
 }));
 
 vi.mock('../../pages/LandingPage/CategoriesSection', () => ({ default: () => <div /> }));
-vi.mock('../../pages/LandingPage/CommunityRegistrationSection', () => ({ default: () => <div /> }));
 vi.mock('../../pages/LandingPage/NewsSection', () => ({ default: () => <div /> }));
 vi.mock('../../pages/LandingPage/HowItWorksSection', () => ({ default: () => <div /> }));
 vi.mock('../../pages/LandingPage/LandingFooter', () => ({ default: () => <div /> }));

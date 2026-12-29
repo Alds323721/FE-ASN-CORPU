@@ -6,7 +6,6 @@ import { isAuthenticated } from '../utils/auth';
 
 const AuthModal = lazy(() => import('./LandingPage/AuthModal'));
 const CategoriesSection = lazy(() => import('./LandingPage/CategoriesSection'));
-const CommunityRegistrationSection = lazy(() => import('./LandingPage/CommunityRegistrationSection'));
 const NewsSection = lazy(() => import('./LandingPage/NewsSection'));
 const HowItWorksSection = lazy(() => import('./LandingPage/HowItWorksSection'));
 const LandingFooter = lazy(() => import('./LandingPage/LandingFooter'));
@@ -65,11 +64,6 @@ export default function LandingPage({ onLogin, onNavigate, onLogout }) {
           {/* Kategori Pelatihan */}
           <div id="kategori-pelatihan" className="scroll-reveal">
             <CategoriesSection onSelectCategory={(catTitle) => handleSearch(catTitle)} />
-          </div>
-          
-          {/* Formulir Pendaftaran Komunitas (Mekanisme Lama) */}
-          <div id="pendaftaran-komunitas" className="scroll-reveal">
-            <CommunityRegistrationSection />
           </div>
           
           {/* Berita Terbaru */}
