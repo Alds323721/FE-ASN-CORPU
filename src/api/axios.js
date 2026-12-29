@@ -46,9 +46,19 @@ const getOrCreateDeviceSessionId = () => {
     }
 };
 
+// Hapus sisa token autentikasi lama di localStorage (migrasi ke cookie HttpOnly)
+try {
+    if (typeof localStorage !== 'undefined') {
+        localStorage.removeItem('access_token');
+        localStorage.removeItem('token');
+    }
+} catch {
+    // ignore storage access errors
+}
+
 const api = axios.create({
     baseURL: getApiBaseUrl(),
-
+    withCredentials: true,
     headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
@@ -62,14 +72,6 @@ api.interceptors.request.use(
         const deviceSessionId = getOrCreateDeviceSessionId();
         if (deviceSessionId) {
             config.headers['X-Device-Session'] = deviceSessionId;
-        }
-
-        const token =
-            localStorage.getItem('access_token') ||
-            localStorage.getItem('token');
-
-        if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
         }
 
         const activeRole = localStorage.getItem('active_role');

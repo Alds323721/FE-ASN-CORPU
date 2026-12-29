@@ -1,5 +1,4 @@
 import api from '../../api/axios';
-import { getToken } from '../../utils/auth';
 
 const PUBLIC_REQUEST_CONFIG = {
   headers: {
@@ -38,12 +37,10 @@ export const kmsApi = {
     return api.get('/kms/public/guidelines', PUBLIC_REQUEST_CONFIG);
   },
 
-  // Attachment preview & download URLs or blob fetch
+  // Attachment preview & download URLs or blob fetch (autentikasi dikirim via cookie HttpOnly)
   getAttachmentPreviewUrl(attachmentId) {
     const base = getApiOriginBase();
-    const token = getToken();
-    const query = token ? `?token=${encodeURIComponent(token)}` : '';
-    return `${base}/kms/attachments/${encodeURIComponent(attachmentId)}/preview${query}`;
+    return `${base}/kms/attachments/${encodeURIComponent(attachmentId)}/preview`;
   },
   async downloadAttachment(attachmentId, fallbackFilename = 'dokumen-kms.pdf') {
     const response = await api.get(`/kms/attachments/${encodeURIComponent(attachmentId)}/download`, {

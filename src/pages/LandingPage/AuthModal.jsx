@@ -229,9 +229,13 @@ export default function AuthModal({
         password,
         recaptcha_token: loginCaptchaToken,
       });
+      if (!response.data?.user) {
+        setError('Respons login tidak lengkap. Silakan coba kembali.');
+        return;
+      }
       sessionStorage.removeItem('bkpsdm_login_lockout_until');
       setRemainingAttempts(null);
-      setAuth(response.data.access_token, response.data.user, 'local');
+      setAuth(response.data.user, 'local');
       onLogin();
     } catch (err) {
       loginRecaptchaRef.current?.reset();

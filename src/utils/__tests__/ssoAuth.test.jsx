@@ -11,6 +11,7 @@ import {
   isSsoSession,
   logout,
   getToken,
+  isAuthenticated,
 } from '../auth';
 import SsoCallback, { resetSsoCallbackCache } from '../../pages/SsoCallback';
 
@@ -64,40 +65,48 @@ describe('SSO auth utilities and callback', () => {
     });
   });
 
-  it('tracks auth_source for local and sso sessions and clears on clearAuth', () => {
-    setAuth('local-token', { nip: '123', roles: ['peserta'], active_role: 'peserta' });
+  it('tracks auth_source for local and sso sessions without storing tokens in localStorage', () => {
+    setAuth({ nip: '123', roles: ['peserta'], active_role: 'peserta' });
     expect(getAuthSource()).toBe('local');
     expect(isSsoSession()).toBe(false);
+    expect(isAuthenticated()).toBe(true);
+    expect(getToken()).toBeNull();
+    expect(localStorage.getItem('access_token')).toBeNull();
+    expect(localStorage.getItem('token')).toBeNull();
 
-    setAuth('sso-token', { nip: '456', roles: ['peserta'], active_role: 'peserta' }, 'sso');
+    setAuth('legacy-ignored-token', { nip: '456', roles: ['peserta'], active_role: 'peserta' }, 'sso');
     expect(getAuthSource()).toBe('sso');
     expect(isSsoSession()).toBe(true);
+    expect(isAuthenticated()).toBe(true);
+    expect(getToken()).toBeNull();
+    expect(localStorage.getItem('access_token')).toBeNull();
 
     clearAuth();
     expect(getToken()).toBeNull();
+    expect(isAuthenticated()).toBe(false);
     expect(getAuthSource()).toBe('local');
     expect(isSsoSession()).toBe(false);
   });
 
   it('performs local logout without Swal dialog when auth_source is local', async () => {
-    setAuth('local-token', { nip: '123', roles: ['peserta'], active_role: 'peserta' }, 'local');
+    setAuth({ nip: '123', roles: ['peserta'], active_role: 'peserta' }, 'local');
     const navigateCb = vi.fn();
 
     await logout(navigateCb);
 
     expect(Swal.fire).not.toHaveBeenCalled();
     expect(api.post).toHaveBeenCalledWith('/logout');
-    expect(getToken()).toBeNull();
+    expect(isAuthenticated()).toBe(false);
     expect(navigateCb).toHaveBeenCalledWith('landing');
   });
 
   it('handles SSO dual-tier logout for local, global, and cancelled choices', async () => {
-    setAuth('sso-token-1', { nip: '123', roles: ['peserta'] }, 'sso');
+    setAuth({ nip: '123', roles: ['peserta'] }, 'sso');
     Swal.fire.mockResolvedValueOnce({ isConfirmed: false, isDenied: false, isDismissed: true });
 
     await logout();
     expect(api.post).not.toHaveBeenCalled();
-    expect(getToken()).toBe('sso-token-1');
+    expect(isAuthenticated()).toBe(true);
 
     Swal.fire.mockResolvedValueOnce({ isConfirmed: true, isDenied: false });
     api.post.mockResolvedValueOnce({
@@ -106,12 +115,12 @@ describe('SSO auth utilities and callback', () => {
 
     await logout();
     expect(api.post).toHaveBeenCalledWith('/sso/logout', { mode: 'local' });
-    expect(getToken()).toBeNull();
+    expect(isAuthenticated()).toBe(false);
     expect(window.location.assign).toHaveBeenCalledWith(
       'https://sso.bllkom.site/layanan-berakhir?app=corpu'
     );
 
-    setAuth('sso-token-2', { nip: '123', roles: ['peserta'] }, 'sso');
+    setAuth({ nip: '123', roles: ['peserta'] }, 'sso');
     Swal.fire.mockResolvedValueOnce({ isConfirmed: false, isDenied: true });
     api.post.mockResolvedValueOnce({
       data: {
@@ -122,18 +131,18 @@ describe('SSO auth utilities and callback', () => {
 
     await logout();
     expect(api.post).toHaveBeenCalledWith('/sso/logout', { mode: 'global' });
-    expect(getToken()).toBeNull();
+    expect(isAuthenticated()).toBe(false);
     expect(window.location.assign).toHaveBeenCalledWith(
       'https://sso.bllkom.site/kc/realms/Buleleng/protocol/openid-connect/logout?id_token_hint=idt'
     );
   });
 
-  it('SsoCallback sends single callback request under StrictMode and stores sso auth', async () => {
+  it('SsoCallback sends single callback request under StrictMode and stores sso auth without access_token', async () => {
     window.location.search = '?code=auth-code-123&state=state-xyz';
     sessionStorage.setItem('sso_auto_launch_ts', String(Date.now()));
     api.post.mockResolvedValueOnce({
       data: {
-        access_token: 'sanctum-sso-token',
+        authenticated: true,
         auth_source: 'sso',
         user: {
           nip: '199001012020011001',
@@ -160,7 +169,9 @@ describe('SSO auth utilities and callback', () => {
       state: 'state-xyz',
     });
     expect(sessionStorage.getItem('sso_auto_launch_ts')).toBeNull();
-    expect(getToken()).toBe('sanctum-sso-token');
+    expect(isAuthenticated()).toBe(true);
+    expect(getToken()).toBeNull();
+    expect(localStorage.getItem('access_token')).toBeNull();
     expect(isSsoSession()).toBe(true);
   });
 
@@ -169,7 +180,7 @@ describe('SSO auth utilities and callback', () => {
     window.location.hash = '#code=hash-code-1&state=hash-state-1';
     api.post.mockResolvedValueOnce({
       data: {
-        access_token: 'sanctum-hash-token',
+        authenticated: true,
         auth_source: 'sso',
         user: {
           nip: '199001012020011001',

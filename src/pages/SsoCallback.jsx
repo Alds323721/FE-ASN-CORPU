@@ -64,13 +64,13 @@ export default function SsoCallback({ mode = 'callback', onLoginSuccess, onBackT
       requestPromise
         .then((data) => {
           if (cancelled) return;
-          if (!data?.access_token || !data?.user) {
+          if (!data?.user) {
             setStatus('error');
             setErrorMessage('Data masuk SSO yang diterima tidak lengkap. Silakan coba kembali.');
             return;
           }
 
-          setAuth(data.access_token, data.user, data.auth_source || 'sso');
+          setAuth(data.user, data.auth_source || 'sso');
           if (typeof onLoginSuccess === 'function') {
             onLoginSuccess();
           } else {

@@ -1,6 +1,7 @@
 export const AUTH_KEYS = [
   'access_token',
   'token',
+  'auth_session_active',
   'user',
   'active_role',
   'auth_source',
@@ -24,10 +25,11 @@ export const AUTH_KEYS = [
 ];
 
 /**
- * Mengambil token autentikasi yang tersimpan
+ * Token autentikasi disimpan hanya di cookie HttpOnly server,
+ * sehingga tidak pernah diekspos ke JavaScript klien.
  */
 export const getToken = () => {
-  return localStorage.getItem('access_token') || localStorage.getItem('token') || null;
+  return null;
 };
 
 /**
@@ -154,23 +156,39 @@ export const getRoleAwareDisplayName = (role, namaLengkap) => {
 };
 
 /**
- * Cek apakah user sedang login dan memiliki token valid
+ * Cek apakah user memiliki sesi login aktif (kredensial asli berada di cookie HttpOnly)
  */
 export const isAuthenticated = () => {
-  return !!getToken();
+  return Boolean(getUser()) && localStorage.getItem('auth_session_active') !== '0';
 };
 
 export const NEW_TAB_TIMEOUT_MS = 5 * 60 * 1000; // 5 menit
 
 /**
- * Simpan data autentikasi baru saat login berhasil
+ * Simpan metadata profil & peran sesi saat login berhasil.
+ * Mendukung setAuth(user, authSource) maupun signature lama setAuth(_ignoredToken, user, authSource)
+ * tanpa pernah menyimpan token ke localStorage/sessionStorage.
  */
-export const setAuth = (token, user, authSource = 'local') => {
-  if (token) localStorage.setItem('access_token', token);
+export const setAuth = (tokenOrUser, maybeUser, maybeAuthSource = 'local') => {
+  let user = null;
+  let authSource = 'local';
+
+  if (tokenOrUser && typeof tokenOrUser === 'object') {
+    user = tokenOrUser;
+    authSource = typeof maybeUser === 'string' ? maybeUser : 'local';
+  } else {
+    user = maybeUser || null;
+    authSource = typeof maybeAuthSource === 'string' ? maybeAuthSource : 'local';
+  }
+
+  localStorage.removeItem('access_token');
+  localStorage.removeItem('token');
+
   if (user) {
     localStorage.setItem('user', JSON.stringify(user));
     const initialRole = user.active_role || (Array.isArray(user.roles) && user.roles[0]) || user.peran || 'peserta';
     localStorage.setItem('active_role', initialRole);
+    localStorage.setItem('auth_session_active', '1');
   }
   localStorage.setItem('auth_source', authSource === 'sso' ? 'sso' : 'local');
   // Catat waktu login untuk faktor keamanan timeout pada tab baru

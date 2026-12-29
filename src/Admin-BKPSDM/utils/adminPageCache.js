@@ -1,4 +1,4 @@
-import { getToken } from '../../utils/auth';
+import { getActiveRole, getUser } from '../../utils/auth';
 
 const pageCache = new Map();
 const MAX_CACHE_AGE_MS = 60 * 1000;
@@ -12,8 +12,10 @@ const isTestEnvironment = () => {
 };
 
 const getScopedKey = (key) => {
-  const token = getToken() || 'anon';
-  return `${token}:${key}`;
+  const user = getUser();
+  const identity = user?.pengguna_id || user?.nip || 'anon';
+  const role = getActiveRole() || 'none';
+  return `${identity}:${role}:${key}`;
 };
 
 /**
@@ -51,9 +53,12 @@ export const clearAdminPageCache = (keyPrefix) => {
     pageCache.clear();
     return;
   }
-  const tokenPrefix = `${getToken() || 'anon'}:${keyPrefix}`;
+  const user = getUser();
+  const identity = user?.pengguna_id || user?.nip || 'anon';
+  const role = getActiveRole() || 'none';
+  const prefix = `${identity}:${role}:${keyPrefix}`;
   for (const existingKey of pageCache.keys()) {
-    if (existingKey.startsWith(tokenPrefix)) {
+    if (existingKey.startsWith(prefix)) {
       pageCache.delete(existingKey);
     }
   }

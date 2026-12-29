@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Layers, Package, Clock, Video, Link2, PlayCircle, Globe, ExternalLink, Eye, CheckCircle2 } from 'lucide-react';
 import { getStorageUrl } from '../../../utils/url';
 import { useModalEscape } from '../../../utils/useModalEscape';
+import { buildIsolatedWebEmbedUrl, sanitizeExternalWebUrl } from '../../../utils/webMaterialUrl';
 
 const MaterialModal = ({
   isOpen,
@@ -18,6 +19,10 @@ const MaterialModal = ({
   useModalEscape(Boolean(isOpen), onClose);
 
   if (!isOpen) return null;
+
+  const safeExternalPreviewUrl = sanitizeExternalWebUrl(form.tautan_atau_berkas_embed);
+  const isolatedWebPreviewUrl = buildIsolatedWebEmbedUrl(form.tautan_atau_berkas_embed);
+  const safeEditingWebUrl = sanitizeExternalWebUrl(editingMaterial?.tautan_atau_berkas);
 
   return (
     <div
@@ -373,15 +378,17 @@ const MaterialModal = ({
                   <span className="truncate max-w-xs font-medium">
                     Tautan saat ini: {editingMaterial.tautan_atau_berkas}
                   </span>
-                  <a
-                    href={editingMaterial.tautan_atau_berkas}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-sky-800 font-bold hover:underline shrink-0 ml-2 flex items-center gap-1"
-                  >
-                    <span>Buka</span>
-                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                  </a>
+                  {safeEditingWebUrl && (
+                    <a
+                      href={safeEditingWebUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sky-800 font-bold hover:underline shrink-0 ml-2 flex items-center gap-1"
+                    >
+                      <span>Buka</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               )}
 
@@ -420,15 +427,17 @@ const MaterialModal = ({
                       <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{showLivePreview ? 'Tutup Uji Tampilan' : 'Uji Tampilan Web'}</span>
                     </button>
-                    <a
-                      href={form.tautan_atau_berkas_embed}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[11px] text-[#475569] hover:text-sky-800 flex items-center gap-1"
-                    >
-                      <span>Buka di Tab Baru</span>
-                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                    </a>
+                    {safeExternalPreviewUrl && (
+                      <a
+                        href={safeExternalPreviewUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] text-[#475569] hover:text-sky-800 flex items-center gap-1"
+                      >
+                        <span>Buka di Tab Baru</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
 
                   {showLivePreview && (
@@ -442,12 +451,19 @@ const MaterialModal = ({
                         </span>
                       </div>
                       <div className="h-44 overflow-y-auto w-full bg-slate-50 relative">
-                        <iframe
-                          src={`${getStorageUrl('/api/webview-proxy')}?url=${encodeURIComponent(form.tautan_atau_berkas_embed)}`}
-                          title="Pratinjau Webview"
-                          className="w-full h-full border-0"
-                          sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals"
-                        />
+                        {isolatedWebPreviewUrl ? (
+                          <iframe
+                            src={isolatedWebPreviewUrl}
+                            title="Pratinjau Webview"
+                            className="w-full h-full border-0"
+                            sandbox="allow-popups allow-popups-to-escape-sandbox"
+                            referrerPolicy="no-referrer"
+                          />
+                        ) : (
+                          <div className="h-full w-full flex items-center justify-center p-4 text-center text-xs text-slate-600">
+                            Pratinjau hanya tersedia untuk tautan eksternal HTTPS dari domain berbeda demi keamanan (tanpa eksekusi skrip same-origin).
+                          </div>
+                        )}
                       </div>
                       <p className="text-[10px] text-[#475569] p-2 bg-slate-50/80 border-t border-slate-100 leading-normal">
                         Catatan: Jika halaman tidak muncul, situs tujuan memblokir penyematan di dalam halaman. Peserta tetap dapat membuka materi melalui tautan alternatif di ruang belajar.

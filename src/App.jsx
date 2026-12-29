@@ -7,6 +7,7 @@ import AdminLoadingSkeleton from './components/AdminLoadingSkeleton'
 import CourseReviewSkeleton from './components/CourseReviewSkeleton'
 import AdminKomunitasSkeleton from './Admin-Komunitas/AdminKomunitasSkeleton'
 import { isAuthenticated, getUserRole, getUserRoles, getActiveRole, setActiveRole, logout, promptLmsExit, clearAuth, checkNewTabTimeout } from './utils/auth'
+import api from './api/axios'
 
 const UserDashboard = lazy(() => import('./pages/UserDashboard'))
 const CourseCatalog = lazy(() => import('./pages/CourseCatalog'))
@@ -258,6 +259,15 @@ function App() {
   const adminBkpsdmRoutes = ['admin', 'user-management', 'community-management', 'category-management', 'course-validation', 'course-review', 'monitoring-reports', 'faq-management'];
 
   useEffect(() => {
+    // Bersihkan sisa token lama di localStorage (migrasi ke cookie HttpOnly)
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('token');
+
+    // Validasi sesi cookie HttpOnly di latar belakang bila profil lokal masih tersimpan
+    if (isAuthenticated()) {
+      api.get('/me').catch(() => {});
+    }
+
     // Tampilkan notifikasi jika tab baru dibuka setelah batas sesi kedaluwarsa
     if (sessionStorage.getItem('session_timeout_alert')) {
       sessionStorage.removeItem('session_timeout_alert');
@@ -348,8 +358,10 @@ function App() {
 
     // Sinkronisasi pembersihan sesi antar tab
     const handleStorageChange = (event) => {
-      if (event.key === 'access_token' && !event.newValue && isAuthenticated()) {
-        handleTotalLogout();
+      if ((event.key === 'user' || event.key === 'auth_session_active') && !event.newValue) {
+        clearAuth();
+        window.history.replaceState({ route: 'portal' }, '', '/');
+        setCurrentRoute('portal');
       }
     };
 
